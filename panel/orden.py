@@ -90,13 +90,14 @@ def asignatura(e, que):
 # ---------------------------------------------------------------------------- lo que cuenta
 
 def hoy(e, t):
-    evs = e.get("semana", {}).get("eventos") or []
-    con_hora = [x for x in evs if not x["todoElDia"] and x["inicio"][:10] == t.strftime("%Y-%m-%d")]
+    evs = e.get("semana", {}).get("eventos")
+    ciego = isinstance(evs, dict)      # sin permiso del calendario llega un error, no una lista
+    con_hora = [x for x in ([] if ciego else evs or []) if not x["todoElDia"] and x["inicio"][:10] == t.strftime("%Y-%m-%d")]
     ya = [x for x in con_hora if _hora(x["inicio"]) <= t < _hora(x["fin"])]
     luego = [x for x in con_hora if _hora(x["inicio"]) > t]
     L = ["📅 %s %s, %s" % (DIAS[t.weekday()], t.strftime("%d/%m"), t.strftime("%H:%M"))]
     L += ["▶️ Ahora: %s (hasta las %s)" % (limpio(x["titulo"]), x["fin"][11:16]) for x in ya]
-    L += ["   %s  %s" % (x["inicio"][11:16], limpio(x["titulo"])) for x in luego] or ([] if ya else ["   Nada más con hora"])
+    L += ["   %s  %s" % (x["inicio"][11:16], limpio(x["titulo"])) for x in luego] or ([] if ya else ["   No puedo ver tu calendario: en la app, en Hoy, te digo cómo se arregla" if ciego else "   Nada más con hora"])
     lista = [x for x in (e.get("hoy_por_orden") or {}).get("lista") or [] if not x.get("privada")]
     if lista:
         L += ["", "Por orden:"] + ["  %d. %s" % (i, limpio(x["titulo"])) for i, x in enumerate(lista, 1)]

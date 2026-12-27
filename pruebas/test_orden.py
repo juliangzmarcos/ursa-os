@@ -93,6 +93,13 @@ class Orden(unittest.TestCase):
         for x in ("íntima", "PROMESA", "DIARIO", "⚠️", "Navidad"):
             self.assertNotIn(x, s)
 
+    def test_hoy_sin_permiso_del_calendario(self):
+        """En un Mac recién hecho, «ursa hoy» se rompía (27 dic)."""
+        self.pon(dict(ESTADO, semana={"eventos": {"error": "permiso de Calendario denegado"}}))
+        t = self.di("hoy")
+        self.assertIn("No puedo ver tu calendario", t)
+        self.assertNotIn("Nada más con hora", t)
+
     def test_avisa_si_lo_calculado_es_viejo(self):
         self.pon(dict(ESTADO, generado="2026-12-25 09:00:00"))
         self.assertIn("Datos de hace 3 h", self.di("hoy"))
