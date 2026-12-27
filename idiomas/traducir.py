@@ -167,8 +167,10 @@ def huecos(t, swift=True):
 
 
 def huella(ruta):
+    """La de lo que dice, sea de quien sea el repositorio."""
     with open(ruta, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()[:12]
+        t = re.sub(rb"[\w-]+(/ursa-os|\.github\.io)", rb"USUARIO\1", f.read())
+    return hashlib.sha256(t).hexdigest()[:12]
 
 
 def enteros():

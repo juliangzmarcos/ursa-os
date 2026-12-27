@@ -43,6 +43,13 @@ class EnIngles(unittest.TestCase):
         for x in ("instalar.sh", "idiomas", ".github", "docs/index.html", "pruebas/test_ursa.py"):
             self.assertFalse(os.path.exists(os.path.join(self.en, x)), x)
 
+    def test_nada_por_revisar(self):
+        """Antes de subir. A quien propone un cambio allí no se le pide el inglés: lo dice la receta de GitHub al llegar a main."""
+        if self.de == URSA:
+            self.skipTest("solo donde se escribe")
+        r = orden(sys.executable, "-B", os.path.join(self.de, "idiomas", "traducir.py"), "--faltan")
+        self.assertEqual(r.returncode, 0, r.stdout[-900:])
+
     def test_se_puede_ejecutar(self):
         n = 0
         for d, _, fs in os.walk(self.en):

@@ -1,6 +1,6 @@
 # La rama `en`: UrsaOS en inglés, hecha con idiomas/traducir.py. Solo se publica si compila, si la app, el panel y el calendario se entienden, y si se
 # instala entera en un Mac limpio con la línea de su README.
-name: inglés
+name: english
 on:
   push: { branches: [main] }
   workflow_dispatch:
