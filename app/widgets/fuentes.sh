@@ -1,0 +1,3 @@
+# fuentes.sh — de qué se hacen los widgets, en el Mac y en el iPhone: lo justo de la app, porque el sistema les deja muy poca memoria.
+delwidget=(widgets/pintor.swift)
+for x in nucleo/rutas nucleo/fechas nucleo/cosas nucleo/dia nucleo/discreto nucleo/ratos nucleo/claude piezas/en-marcha piezas/osito piezas/piezas piezas/widgets paginas/huecos mundos/estilo mundos/tono mundos/dibujo mundos/pinceles mundos/avances mundos/estampas mundos/bosque/vista mundos/bosque/paisaje mundos/papel/pulso mundos/ciudad/horizonte mundos/salidas/pista mundos/carrete/fotos mundos/carrete/de-serie; do delwidget+=(fuentes/$x.swift); done

@@ -1,0 +1,20 @@
+{
+ "nombre": "I study",
+ "emoji": "🎓",
+ "frase": "Classes, notes, assignments and exams",
+ "areas": ["studies", "personal/health"],
+ "skills_en": "estudios",
+ "skills": {
+  "set-up-course": "from a photo of the timetable and the course guides: subjects, marks and dates",
+  "class-notes": "the notes for a class, with its material and what you wrote down",
+  "study": "first understand it, then exam exercises, and your own way",
+  "prepare-exam": "what comes up, sharing out the days and a mock exam",
+  "do-an-assignment": "from reading the instructions to checking it against the marking criteria"
+ },
+ "ficheros": {
+  "00-general/formats.md": ["set-up-course/formats.md", "how plans and maps are written so the app can read them"]
+ },
+ "empezar": [
+  {"titulo": "Set up your course", "detalle": "With a photo of the timetable and the course guides. You get your subjects, marks and exams.", "en": "estudios", "dile": "Let’s set up my course (set-up-course skill). Tell me what you need."}
+ ]
+}

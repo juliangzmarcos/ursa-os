@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install UrsaOS</title>
+<style>
+/* De día y de noche, como la app: papel, tinta verde y un solo color vivo (el naranja de la bufanda) */
+:root { color-scheme: light dark; --papel: #f4f3ef; --carta: #fdfdfb; --tinta: #1d2823; --suave: #5d6a63; --linea: #dcdacf; --caja: #eceae2; --verde: #24382e; --sobre: #fdfdfb; --vivo: #b8501a;
+  --mal: #a4392c; --fachada: #e3decf; --tejado: #2c4a3c; --bola: #fdfdfb; --apagada: #b9b7aa; --cielo1: #cfdcd6; --cielo2: #f4f3ef; --m1: #a9bfb3; --m2: #7d9a89; --m3: #4f7361; --m4: #2c4a3c; --camino: #e9dfc4; --astro: #fbf6e6; --estrella: rgb(36 56 46 / .38); }
+@media (prefers-color-scheme: dark) { :root { --papel: #171b19; --carta: #202623; --tinta: #e9ebe4; --suave: #a3aaa5; --linea: #363e39; --caja: #2b322e; --verde: #c3d3bd; --sobre: #171b19; --vivo: #f0a552;
+  --mal: #f0988a; --fachada: #2a322d; --tejado: #47685a; --bola: #a3aaa5; --apagada: #1b201d; --cielo1: #0e1a26; --cielo2: #1f3040; --m1: #2b4048; --m2: #23373a; --m3: #1a2c2b; --m4: #12201d; --camino: #6d6a57; --astro: #eef1e2; --estrella: rgb(255 255 255 / .75); } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 15px/1.55 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.ancho { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+.mano { font-family: "Bradley Hand", "Noteworthy", cursive; font-weight: 700; }
+/* el sendero */
+header { position: relative; height: 262px; overflow: hidden; background: linear-gradient(var(--cielo1), var(--cielo2) 78%); }
+header > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+header .ancho { position: relative; padding-top: 30px; }
+h1 { margin: 0; font-size: 31px; line-height: 1.1; letter-spacing: -.022em; font-weight: 680; text-wrap: balance; }
+#donde { margin: 5px 0 0; font-size: 19px; color: var(--suave); }
+#oso { transition: none; } #oso .pata { transform-box: fill-box; transform-origin: top; }
+#oso.anda .pata { animation: pata .42s infinite alternate ease-in-out; } #oso.anda .pata.b { animation-direction: alternate-reverse; }
+@keyframes pata { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
+.hito { fill: var(--camino); } .hito.ya { fill: var(--vivo); }
+/* cada paso */
+main.ancho { padding-top: 34px; padding-bottom: 130px; }
+h2 { font-size: 25px; letter-spacing: -.018em; line-height: 1.2; font-weight: 660; margin: 0 0 6px; text-wrap: balance; }
+h2:focus { outline: none; }
+.sub { color: var(--suave); margin: 0 0 24px; max-width: 60ch; }
+h3 { margin: 0 0 4px; font-size: 16px; font-weight: 640; }
+section { padding: 22px 0; border-top: 1px solid var(--linea); } .sub + section { border-top: 0; padding-top: 0; } section.suelta { border-top: 0; }
+label.campo { display: block; margin: 0 0 18px; font-weight: 600; } label.campo span { display: block; font-weight: 400; color: var(--suave); font-size: 13.5px; }
+input[type=text], select, textarea { width: 100%; font: inherit; font-weight: 400; color: inherit; background: var(--carta); border: 1px solid var(--linea); border-radius: 7px; padding: 9px 12px; margin-top: 6px; }
+:is(input, select, textarea, button, summary, a):focus-visible { outline: 2px solid var(--vivo); outline-offset: 2px; }
+button { font: inherit; font-weight: 600; white-space: nowrap; border: 1px solid var(--linea); border-radius: 7px; padding: 8px 15px; background: var(--carta); color: inherit; cursor: pointer; }
+button:hover { border-color: var(--suave); } button:disabled { opacity: .5; cursor: default; }
+button.fuerte { background: var(--verde); border-color: var(--verde); color: var(--sobre); padding-inline: 22px; } button.fuerte:hover { filter: brightness(1.12); }
+footer { position: fixed; inset: auto 0 0; background: var(--papel); border-top: 1px solid var(--linea); }
+footer .ancho { display: flex; gap: 12px; align-items: center; padding-top: 13px; padding-bottom: 13px; } footer .hueco { flex: 1; color: var(--mal); font-size: 14px; }
+.nota { font-size: 14px; color: var(--suave); } .aviso { color: var(--vivo); font-size: 14px; } .mal { color: var(--mal); font-size: 14px; }
+code { font: 12.5px ui-monospace, monospace; overflow-wrap: anywhere; } a { color: inherit; text-underline-offset: 3px; }
+/* lo que hay y lo que falta en el Mac */
+.falta { background: var(--carta); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; margin: 0 0 12px; display: flex; gap: 16px; align-items: flex-start; }
+.falta > div { flex: 1; } .falta p { margin: 2px 0 0; } .falta .hace { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 11px; } .falta .hace code { background: var(--caja); padding: 7px 10px; border-radius: 6px; }
+.falta .que { font-size: 12.5px; font-weight: 600; color: var(--vivo); white-space: nowrap; margin-top: 2px; } .falta.hacefalta .que { color: var(--mal); }
+.estan { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; } .estan li { display: flex; gap: 8px; align-items: center; }
+.tic { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--verde); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* elegir: dos caminos, los perfiles y los mundos */
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.elige { text-align: left; white-space: normal; padding: 18px 20px 20px; border-radius: 10px; font-weight: 400; display: flex; flex-direction: column; position: relative; }
+.elige[aria-pressed=true] { border-color: var(--verde); box-shadow: inset 0 0 0 1.5px var(--verde); }
+.elige > svg { width: 46px; height: 46px; stroke: var(--tinta); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin: 0 0 10px -3px; }
+.elige b { font-size: 17px; font-weight: 640; } .elige > span { color: var(--suave); }
+.elige ul { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea); font-size: 13.5px; line-height: 1.45; } .elige li + li { margin-top: 7px; } .elige li { color: var(--suave); } .elige li strong { color: var(--tinta); font-weight: 600; }
+.elige > .elegido { position: absolute; top: 16px; right: 18px; font-size: 18px; color: var(--vivo); transform: rotate(-5deg); visibility: hidden; } [aria-pressed=true] > .elegido { visibility: visible; }
+/* las carpetas que ya tiene, para tocarlas */
+.finder { list-style: none; margin: 0; padding: 0; background: var(--carta); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; } .finder li { display: flex; align-items: center; gap: 8px; padding-right: 10px; } .finder li + li { border-top: 1px solid var(--linea); }
+.finder [data-r] { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 0; border-radius: 0; background: none; font-weight: 400; text-align: left; } .finder [data-r]:focus-visible { outline-offset: -3px; }
+.finder svg { width: 26px; height: 26px; flex: none; stroke: var(--suave); fill: none; stroke-width: 2.4; stroke-linejoin: round; } .finder b { font-weight: 640; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; } .finder [data-r] > span { color: var(--suave); font-size: 13.5px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.finder i { font-style: normal; font-size: 16px; color: var(--vivo); } .finder li:has([aria-pressed=true]) { background: color-mix(in srgb, var(--verde) 14%, transparent); box-shadow: inset 3px 0 0 var(--verde); } .finder [aria-pressed=true] svg { stroke: var(--verde); fill: color-mix(in srgb, var(--verde) 25%, transparent); }
+.entra { font-size: 13px; padding: 4px 11px; font-weight: 500; } .migas { display: flex; gap: 10px; align-items: center; margin: 0 0 10px; font-weight: 640; } .migas button { font-size: 13.5px; padding: 4px 11px; font-weight: 500; }
+.dice { display: flex; gap: 8px; align-items: center; margin: 12px 0 18px; min-height: 24px; } .dice > span { min-width: 0; }
+input::-webkit-credentials-auto-fill-button, input::-webkit-contacts-auto-fill-button { visibility: hidden; display: none !important; }
+#ensayo { margin: 0; padding: 7px 28px; text-align: center; font-size: 13.5px; background: var(--verde); color: var(--sobre); }
+/* la oficina: un piso por carpeta */
+.edificio { background: var(--fachada); border-radius: 4px 4px 0 0; border-bottom: 9px solid var(--tejado); }
+.tejado { display: block; width: calc(100% + 28px); margin: 0 -14px -1px; } .tejado path { fill: var(--tejado); } .tejado text { fill: #fdfdfb; font-size: 17px; font-weight: 640; text-anchor: middle; }
+.piso { display: grid; grid-template-columns: 158px 1fr auto; gap: 18px; padding: 13px 16px; border-top: 5px solid color-mix(in srgb, var(--tinta) 13%, transparent); align-items: center; }
+.ventana { height: 104px; border-radius: 3px; position: relative; overflow: hidden; background: linear-gradient(color-mix(in srgb, var(--c) 78%, #fff3cf) 74%, #8a6a4c 74% 77%, color-mix(in srgb, var(--c) 55%, #7a5a3e) 77%); box-shadow: inset 0 0 0 4px var(--carta), inset 0 0 26px rgb(255 224 150 / .75); transition: filter .3s; }
+.ventana svg { position: absolute; left: 14px; bottom: 5px; width: 70px; } .ventana .cuadro { position: absolute; right: 18px; top: 15px; width: 40px; height: 40px; display: grid; place-items: center; font-size: 22px; background: #fffdf5; border: 3px solid #6d4b31; }
+.piso.no { padding-block: 9px; } .piso.no .ventana { height: 30px; background: linear-gradient(90deg, var(--apagada) 46px, transparent 0 56px, var(--apagada) 0 102px, transparent 0 112px, var(--apagada) 0); box-shadow: none; border-radius: 2px; } .piso.no .ventana > *, .piso.no .datos > :not(.vacio), .piso:not(.no) .vacio { display: none; }
+.vacio b { font-weight: 600; } .vacio span { color: var(--suave); font-size: 13.5px; margin-left: 8px; }
+.piso .linea { display: flex; gap: 7px; } .piso input, .piso select { margin: 0; padding: 5px 9px; background: color-mix(in srgb, var(--carta) 82%, transparent); border-color: transparent; } .piso input:hover, .piso select:hover { border-color: var(--suave); }
+.piso .linea input:first-child { width: 48px; flex: none; text-align: center; padding-inline: 2px; background: #fffdf5; } .piso .linea input:last-child { font-weight: 640; font-size: 16px; } .piso .para, .piso select { font-size: 13.5px; } .piso .datos { display: grid; gap: 6px; } .piso code { color: var(--suave); }
+.luz { width: 46px; height: 27px; border-radius: 14px; padding: 0; background: var(--apagada); border: 1px solid var(--suave); position: relative; } .luz::after { content: ""; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px; border-radius: 50%; background: var(--bola); transition: left .18s; } .luz[aria-checked=true] { background: var(--verde); border-color: var(--verde); } .luz[aria-checked=true]::after { left: 22px; background: var(--sobre); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; } .chips button { font-weight: 500; padding: 5px 12px; }
+.cals .fila { display: flex; gap: 14px; align-items: center; padding: 8px 0; } .cals .fila b { flex: 1; font-weight: 600; } .cals select { width: auto; margin: 0; } .cals label { font-size: 14px; white-space: nowrap; }
+details { border-top: 1px solid var(--linea); } details:last-of-type { border-bottom: 1px solid var(--linea); } summary { cursor: pointer; padding: 12px 0; font-weight: 600; } summary .nota { font-weight: 400; margin-left: 6px; } details ul { list-style: none; margin: 0 0 16px; padding: 0 0 0 18px; } details li { padding: 4px 0; } details li span { color: var(--suave); font-size: 14px; } .sitio { color: var(--suave); } li + .sitio { margin-top: 12px; }
+.barra { height: 5px; border-radius: 3px; background: var(--caja); overflow: hidden; margin: 18px 0 8px; } .barra i { display: block; height: 100%; width: 0; background: var(--verde); transition: width .5s; }
+.mundos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .mundos button { padding: 0; border: 0; background: none; text-align: left; } .mundos img { display: block; width: 100%; aspect-ratio: 620 / 410; object-fit: cover; border-radius: 7px; box-shadow: 0 0 0 1px var(--linea); }
+.mundos button[aria-pressed=true] img { box-shadow: 0 0 0 3px var(--papel), 0 0 0 6px var(--verde); } .mundos b { display: block; margin-top: 9px; }
+ol.pasos { margin: 0; padding: 0; list-style: none; counter-reset: p; } ol.pasos li { counter-increment: p; padding: 14px 0 14px 46px; position: relative; border-top: 1px solid var(--linea); } ol.pasos li::before { content: counter(p); position: absolute; left: 4px; top: 8px; font: 700 27px "Bradley Hand", "Noteworthy", cursive; color: var(--vivo); } ol.pasos b { font-weight: 640; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; background: var(--caja); padding: 12px; border-radius: 7px; margin: 6px 0 0; }
+@media (max-width: 860px) { .osa { display: none; } }
+@media (max-width: 640px) { .dos, .mundos { grid-template-columns: 1fr; } .piso.no .ventana { max-width: 158px; } .piso { grid-template-columns: 1fr auto; } .ventana { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="oso-mesa" viewBox="0 0 90 76"><g fill="#7a4e2d"><circle cx="31" cy="13" r="7"/><circle cx="57" cy="13" r="7"/><ellipse cx="44" cy="56" rx="23" ry="24"/><circle cx="44" cy="27" r="19"/></g><g fill="#c79a6b"><circle cx="31" cy="13" r="3.2"/><circle cx="57" cy="13" r="3.2"/><ellipse cx="44" cy="33" rx="9" ry="7"/></g><g fill="#2a1a10"><circle cx="37" cy="24" r="2"/><circle cx="51" cy="24" r="2"/><ellipse cx="44" cy="30" rx="3" ry="2.2"/></g><path d="M29 44q15 7 30 0l-1 7q-14 6-28 0Z" fill="#d9691e"/><path d="M4 62h82v5H4z" fill="#6d4b31"/><path d="M10 67h5v9h-5zM75 67h5v9h-5z" fill="#5a3c26"/><path d="M58 49h24v13H58z" fill="#33403a"/><path d="M60.500 51.500h19v8h-19z" fill="#cfe3d4"/></symbol>
+</defs></svg>
+<!-- ensayo -->
+<header>
+  <svg viewBox="0 0 1200 262" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="905" cy="74" r="30" fill="var(--astro)"/>
+    <g class="osa" stroke="var(--estrella)" stroke-width="1.1" fill="none"><path d="M610 92 648 66 672 65 701 60 720 78 757 54 748 27M720 78 757 54M701 60 748 27"/></g>
+    <g class="osa" fill="var(--estrella)"><circle cx="610" cy="92" r="3"/><circle cx="648" cy="66" r="3"/><circle cx="672" cy="65" r="3"/><circle cx="701" cy="60" r="2.300"/><circle cx="720" cy="78" r="3"/><circle cx="757" cy="54" r="3"/><circle cx="748" cy="27" r="3"/></g>
+    <path d="M0 150Q140 96 290 132T590 118T860 128T1200 92V262H0Z" fill="var(--m1)"/><path d="M0 176Q180 138 350 160T700 146T980 160T1200 134V262H0Z" fill="var(--m2)"/><path d="M0 204Q220 160 430 186T800 176T1200 180V262H0Z" fill="var(--m3)"/>
+    <g id="pinos" fill="var(--m3)"></g><path d="M0 226Q260 190 520 208T900 200T1200 212V262H0Z" fill="var(--m4)"/>
+    <path id="camino" d="M246 246C330 214 372 236 452 230S560,196 640,214 760,244 838,226 900,200 956,206" fill="none" stroke="var(--camino)" stroke-width="9" stroke-linecap="round"/><path d="M246 246C330 214 372 236 452 230S560,196 640,214 760,244 838,226 900,200 956,206" fill="none" stroke="var(--m4)" stroke-width="1.200" stroke-dasharray="5 7" opacity=".55"/>
+    <g id="hitos"></g>
+    <g transform="translate(958 206)"><path d="M0-34 27-52 54-34Z" fill="#6d3a22"/><path d="M5-34h44V0H5z" fill="#b98a5c"/><path d="M22-19h11V0H22z" fill="#5a3c26"/><path d="M37-26h8v8h-8zM10-26h8v8h-8z" fill="#ffe49a"/></g>
+    <g id="oso"><g transform="scale(.92)"><g fill="#6a4226"><rect class="pata" x="-15" y="-12" width="8" height="13" rx="3.500"/><rect class="pata b" x="6" y="-12" width="8" height="13" rx="3.500"/></g><ellipse cx="0" cy="-19" rx="20" ry="13" fill="#7a4e2d"/><g fill="#7a4e2d"><rect class="pata b" x="-9" y="-12" width="8" height="13" rx="3.500"/><rect class="pata" x="12" y="-12" width="8" height="13" rx="3.500"/><circle cx="19" cy="-31" r="11"/><circle cx="12" cy="-40" r="4.300"/><circle cx="24" cy="-41" r="4.300"/></g><ellipse cx="28" cy="-28" rx="5.500" ry="4.200" fill="#c79a6b"/><circle cx="32" cy="-30" r="1.800" fill="#2a1a10"/><circle cx="22" cy="-33" r="1.500" fill="#2a1a10"/><path d="M8-25q8 7 17 3l1 5q-10 5-20-3Z" fill="#d9691e"/><path d="M8-22-1-12 6-11 12-19Z" fill="#c25a16"/><path d="M-17-34h14a4 4 0 0 1 4 4v9h-22v-9a4 4 0 0 1 4-4Z" fill="#3f6b57"/><path d="M-14-29h12" stroke="#cfe3d4" stroke-width="1.600"/></g></g>
+  </svg>
+  <div class="ancho"><h1>Let’s set up your UrsaOS</h1><p id="donde" class="mano" aria-live="polite"></p></div>
+</header>
+<main class="ancho" id="main"></main>
+<footer><div class="ancho"><button id="atras">Back</button><div class="hueco" id="error" role="alert"></div><button id="sigue" class="fuerte">Continue</button></div></footer>
+<script>
+const CLAVE = '__CLAVE__', $ = id => document.getElementById(id), main = $('main');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pide = async (que, p = {}) => { try { const r = await fetch('/api/' + que, { method: 'POST', headers: { 'X-Clave': CLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(p) }); return await r.json(); } catch { return { mal: 'The installer has closed. Open it again by double-clicking install.command.' }; } };
+const TIC = '<svg class="tic" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 9.800 6.800 14 15.500 3.500"/></svg>';
+const SALAS = { recepcion: ['Reception', '#eadfcd'], biblioteca: ['Library', '#dcc7a6'], gimnasio: ['Gym', '#c6d9e4'], enfermeria: ['Infirmary', '#cbe6dd'], banco: ['Bank', '#ead9a8'], despacho: ['Study', '#cfd1dc'], garaje: ['Garage', '#c9cacf'], salon: ['Living room', '#e6c9c4'], taller: ['Workshop', '#e0cdb6'], oficina: ['Office', '#d3dcc6'] };
+const PRIV = { normal: 'Normal', discreta: 'Discreet', privada: 'Private' };
+// Los dibujos de los dos perfiles que vienen; a uno nuevo le vale su emoji
+const TRAZOS = { student: '<path d="M24 13C19 9 12 8 6 9v28c6-1 13 0 18 4 5-4 12-5 18-4V9c-6-1-13 0-18 4Zm0 0v28M11 16c3 0 6 .5 8 1.500M11 23c3 0 6 .5 8 1.500M29 17.500c2-1 5-1.500 8-1.500M34 8v12l3-2.500 3 2.500V9"/>',
+  developer: '<path d="M7 10h34v25H7zM7 16h34M11 13h.1M14.500 13h.1M13 22l5 4-5 4M22 30h8M3 40h42"/>', nueva: '<path d="M24 42V22M24 27C14 27 10 21 10 13c9 0 14 5 14 14ZM24 23c0-8 5-12 14-12 0 8-5 12-14 12ZM13 42h22"/>', tengo: '<path d="M5 13h14l4 5h20v21H5zM5 18h18M13 27h22M13 32h14"/>' };
+const skill = ([titulo, para]) => `<li><strong>${esc(titulo)}.</strong> ${esc(para[0].toUpperCase() + para.slice(1))}</li>`;
+const trazo = (id, emoji = '') => TRAZOS[id] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${TRAZOS[id]}</svg>` : `<span style="font-size:34px;line-height:1.2">${esc(emoji)}</span>`;
+const R = { nombre: '', sobre: '', perfiles: [], nueva: null, raiz: '', areas: [], estudios: '', asignaturas: '', tiempo: null, cals: null, temas: '', app: true, panel: true };
+let req = null, i = 0, instalando = false, vigila = 0;
+
+const pasos = [
+  { t: 'your Mac', pinta: pintaMac, vale: () => !req || !req.lista ? 'One moment…' : req.lista.some(r => !r.bien && r.hace_falta) ? 'Something needed is missing. As soon as it’s there, I’ll notice by myself.' : '' },
+  { t: 'you', pinta: pintaTu, vale: () => '' },
+  { t: 'your folders', pinta: pintaCarpetas, antes: () => tecla ? mira($('r').value) : mirando, vale: () => R.nueva === null ? 'Choose one of the two.' : R.mal || (R.raiz ? '' : R.nueva ? 'Give it a name.' : 'Click the folder that has everything inside.') },
+  { t: 'your office', pinta: pintaOficina, vale: () => R.areas.some(a => a.si) ? '' : 'Leave at least one switched on.' },
+  { t: 'the details', pinta: pintaDetalles, vale: () => '' },
+  { t: 'a last look', pinta: pintaRepaso, vale: () => R.malPlan || '', boton: 'Install' }];
+
+// ---- el sendero: el oso va de un hito al siguiente
+const camino = $('camino'), largo = camino.getTotalLength(), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; let aqui = 0, andando = 0;
+const parada = k => .02 + .9 * k / pasos.length;
+$('pinos').innerHTML = Array.from({ length: 46 }, (_, k) => { const x = (k * 137.5) % 1200, h = 20 + (k * 29) % 25, y = 207 - 11 * Math.sin(x / 190) + (k * 7) % 9; return `<path d="M${x} ${y - h}l${h * .3} ${h}h${-h * .6}z"/>`; }).join('');
+function ponOso(f) { const p = camino.getPointAtLength(largo * f), q = camino.getPointAtLength(largo * Math.min(1, f + .012)); $('oso').setAttribute('transform', `translate(${p.x} ${p.y - 3}) rotate(${Math.max(-14, Math.min(14, Math.atan2(q.y - p.y, q.x - p.x) * 57.3))})`); }
+function anda(hasta, ms = 1100) {
+  const desde = aqui, t0 = performance.now(), yo = ++andando; if (quieto || Math.abs(hasta - desde) < .001) { aqui = hasta; ponOso(aqui); return; } $('oso').classList.add('anda');
+  const paso = t => { if (yo !== andando) return; const k = Math.max(0, Math.min(1, (t - t0) / ms)); aqui = desde + (hasta - desde) * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2); ponOso(aqui); k < 1 ? requestAnimationFrame(paso) : $('oso').classList.remove('anda'); }; requestAnimationFrame(paso);
+}
+function hitos() { $('hitos').innerHTML = pasos.map((_, k) => { const p = camino.getPointAtLength(largo * parada(k)); return `<circle class="hito ${k <= i ? 'ya' : ''}" cx="${p.x}" cy="${p.y + 1}" r="5.500" stroke="var(--m4)" stroke-width="2"/>`; }).join(''); }
+
+function ir(n) {
+  clearInterval(vigila); i = n; $('error').textContent = ''; hitos(); anda(parada(i)); $('donde').textContent = `${i + 1} of ${pasos.length}: ${pasos[i].t}`;
+  $('atras').style.visibility = i ? 'visible' : 'hidden'; $('sigue').textContent = pasos[i].boton || 'Continue'; $('sigue').disabled = false;
+  pasos[i].pinta(); scrollTo({ top: 0 }); const h = main.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+$('atras').onclick = () => ir(i - 1);
+$('sigue').onclick = async () => { const k = i; if (pasos[i].antes) await pasos[i].antes(); if (k !== i) return; const m = pasos[i].vale(); if (m) { $('error').textContent = m; return; } i === pasos.length - 1 ? instala() : ir(i + 1); };
+
+// ---- 1. tu Mac
+async function pintaMac() { main.innerHTML = '<h2>Is everything on your Mac?</h2><p class="sub">I’ll check. If something’s missing, I’ll tell you how to add it.</p><div id="req"><p class="nota">Looking…</p></div>'; await miraMac(); if (i === 0) vigila = setInterval(() => { if (!document.hidden && req?.lista?.some(r => !r.bien)) miraMac(); }, 5000); }
+async function miraMac() {
+  const d = await pide('requisitos'); if (i !== 0) return; if (d.mal) { $('req').innerHTML = `<p class="mal">${esc(d.mal)}</p>`; clearInterval(vigila); return; }
+  const firma = x => JSON.stringify((x?.lista || []).map(r => [r.id, r.bien])), igual = firma(d) === firma(req) && $('req').dataset.ya; req = d; if (igual) return; $('req').dataset.ya = 1; $('error').textContent = '';
+  const falta = req.lista.filter(r => !r.bien), esta = req.lista.filter(r => r.bien);
+  $('req').innerHTML = falta.map(r => `<div class="falta ${r.hace_falta ? 'hacefalta' : ''}"><div><h3>${esc(r.nombre)}</h3><p class="nota">${esc(r.que)}</p>${r.orden || r.web ? `<div class="hace">${r.orden === 'xcode-select --install' ? '<button data-pon="herramientas">Install them</button><span class="nota">An Apple window opens. It takes a few minutes.</span>' : r.orden ? `<code>${esc(r.orden)}</code><button data-copia="${esc(r.orden)}">Copy</button><span class="nota">and paste it into Terminal</span>` : ''}${r.web ? `<a href="${esc(r.web)}" target="_blank" rel="noreferrer">Open the page</a>` : ''}</div>` : ''}</div><span class="que">${r.hace_falta ? 'Needed' : 'Better with it'}</span></div>`).join('')
+    + (esta.length ? `<section ${falta.length ? 'style="border:0;padding-top:12px"' : ''}><ul class="estan">${esta.map(r => `<li>${TIC}${esc(r.nombre)}</li>`).join('')}</ul></section>` : '') + (falta.length ? '' : '<p class="mano" style="font-size:20px;margin:4px 0 0">All set. Let’s go!</p>');
+  main.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(b.dataset.copia); b.textContent = 'Copied'; }); main.querySelectorAll('[data-pon]').forEach(b => b.onclick = () => { b.disabled = true; pide(b.dataset.pon); });
+  const hay = id => req.lista.find(r => r.id === id)?.bien; R.puedeApp = hay('macos') && hay('swift'); R.app = R.app && R.puedeApp;
+  if (req.otro) $('req').insertAdjacentHTML('beforeend', `<p class="aviso">There’s already an UrsaOS on this Mac, in ${esc(req.otro)}. To install this one, first remove that one from its folder: <code>python3 instalar/instalar.py --uninstall</code></p>`);
+  else if (req.ya) $('req').insertAdjacentHTML('beforeend', '<p class="nota">There are already some settings here. If you go on, I’ll keep a copy and replace them with what you choose.</p>');
+}
+
+// ---- 2. tú
+function pintaTu() {
+  main.innerHTML = `<h2>Who are you?</h2><p class="sub">To say hello, and so that Claude knows who it’s helping. It stays on this Mac.</p>
+  <section><div class="dos"><label class="campo" style="margin:0">Your name<input type="text" id="n" maxlength="40" autocomplete="off" value="${esc(R.nombre)}"></label>
+  <label class="campo" style="margin:0">What you do<input type="text" id="s" maxlength="80" autocomplete="off" placeholder="2nd-year History, night-shift nurse…" value="${esc(R.sobre)}"></label></div></section>
+  <section><h3>What do you want it for?</h3><p class="nota" style="margin:0 0 14px">One, both or neither. Each one brings its folders and its <b>skills</b>: instructions Claude follows when they’re needed. They’re just text, so you can change them later however you like.</p>
+  <div class="dos">${req.perfiles.map(p => `<button class="elige" data-p="${esc(p.id)}" aria-pressed="${R.perfiles.includes(p.id)}"><span class="elegido mano">this one</span>${trazo(p.id, p.emoji)}<b>${esc(p.nombre)}</b><span>${esc(p.frase)}</span><ul>${p.skills.map(skill).join('')}</ul></button>`).join('')}</div></section>
+  <section><label class="campo" style="margin:0">Your city <span>Only for the weather. Its centre is looked up on Open-Meteo, with no account. If you’d rather not, leave it empty.</span><input type="text" id="c" maxlength="60" autocomplete="off" value="${esc(R.tiempo?.ciudad || '')}"></label><div class="chips" id="cs"></div></section>`;
+  $('n').oninput = e => R.nombre = e.target.value; $('s').oninput = e => R.sobre = e.target.value;
+  main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = b.dataset.p; R.perfiles = R.perfiles.includes(p) ? R.perfiles.filter(x => x !== p) : R.perfiles.concat(p); b.setAttribute('aria-pressed', R.perfiles.includes(p)); });
+  let espera; $('c').oninput = e => { R.tiempo = null; clearTimeout(espera); const v = e.target.value.trim(); $('cs').innerHTML = ''; if (v.length < 3) return;
+    espera = setTimeout(async () => { const r = await pide('ciudad', { nombre: v }); if (!$('c') || $('c').value.trim() !== v) return; if (r.mal) { $('cs').innerHTML = `<span class="nota">${esc(r.mal)}</span>`; return; }
+      $('cs').innerHTML = r.lista.map((x, k) => `<button type="button" data-k="${k}">${esc(x.ciudad)} <span class="nota">${esc(x.donde)}</span></button>`).join('') || '<span class="nota">I can’t find it.</span>';
+      $('cs').querySelectorAll('button').forEach(b => b.onclick = () => { R.tiempo = r.lista[b.dataset.k]; $('c').value = R.tiempo.ciudad; $('cs').innerHTML = `${TIC}<span class="nota">${esc(R.tiempo.ciudad)}, ${esc(R.tiempo.donde)}</span>`; }); }, 450); };
+  if (R.tiempo) $('cs').innerHTML = `${TIC}<span class="nota">${esc(R.tiempo.ciudad)}</span>`;
+}
+
+// ---- 3. las carpetas
+const mias = () => { const s = req.perfiles.filter(p => R.perfiles.includes(p.id)).flatMap(p => p.areas); return s.length ? s : req.sin_perfil; };
+const CAJA = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h14l4 5h20v23H5zM5 17h18"/></svg>', y = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
+const loDentro = x => !x.cuantas ? 'no folders inside' : y(x.dentro.slice(0, x.cuantas > 4 ? 3 : 4).concat(x.cuantas > 4 ? [`${x.cuantas - 3} more`] : []));
+let sitio = '', mirando = null, tecla = 0;      // por qué carpeta va mirando, y lo que aún no ha contestado
+function pintaCarpetas() {
+  main.innerHTML = `<h2>Where does everything live?</h2><p class="sub">UrsaOS works on one of your folders, and every folder inside it is someone you can ask for things.</p>
+  <div class="dos"><button class="elige" id="nueva" aria-pressed="${R.nueva === true}"><span class="elegido mano">this one</span>${trazo('nueva')}<b>Start a new one</b><span>You choose the areas of your life and I create the folders.</span></button><button class="elige" id="tengo" aria-pressed="${R.nueva === false}"><span class="elegido mano">this one</span>${trazo('tengo')}<b>Use one I already have</b><span>I look at the names of what’s inside. I don’t open or change any file.</span></button></div>
+  <section id="cual" class="suelta"></section>`;
+  const elige = v => { if (R.nueva !== v) { R.raiz = R.mal = ''; sitio = ''; } R.nueva = v; $('error').textContent = ''; pintaCarpetas(); };
+  $('nueva').onclick = () => elige(true); $('tengo').onclick = () => elige(false);
+  if (R.nueva === true) pintaNueva(); else if (R.nueva === false) pintaCual(sitio);
+}
+/** Mira una carpeta y la deja elegida. Lo que dice va en #dice. */
+function mira(raiz) {
+  const nueva = R.nueva; R.raiz = R.mal = ''; clearTimeout(tecla); tecla = 0;
+  const yo = mirando = (async () => {
+    const d = await pide('carpeta', { raiz }); if (yo !== mirando || nueva !== R.nueva || !$('dice')) return; $('error').textContent = '';
+    const mal = d.mal || (!nueva && !d.existe ? 'That folder doesn’t exist. Click it in the list, or choose “Start a new one” and I’ll create it.' : ''); if (mal) { R.mal = mal; $('dice').innerHTML = `<span class="mal">${esc(mal)}</span>`; return; }
+    R.raiz = d.raiz; R.areas = d.areas.map(a => ({ ...a })).concat(nueva ? req.areas.filter(p => !d.areas.some(a => a.carpeta === p.carpeta)).map(p => ({ ...p, nombre: p.carpeta.split('/').pop(), nueva: true })) : []);
+    const n = d.areas.filter(a => !a.carpeta.includes('/')).length, hay = n ? `${n} folder${n > 1 ? 's' : ''}` : '', es = `<b>${esc(d.raiz.slice(req.casa.length + 1).split('/').join(' › '))}</b>`;
+    $('dice').innerHTML = nueva ? (d.existe ? `You already have it${hay ? `, with ${hay}` : ', empty'}. What’s there stays as it is.` : 'I’ll create it at the end. Until then I won’t touch anything.') : `${TIC}<span>${es}${hay ? `, with ${hay} inside` : '. It’s empty: in the next step you choose what to put in it'}</span>`;
+  })(); return yo;
+}
+function pintaNueva() {
+  $('cual').innerHTML = `<label class="campo" style="margin:0" for="r">What shall I call it? <span>It goes in your home folder, and the others will go inside. If you don’t mind, leave it as it is.</span></label><input type="text" id="r" maxlength="80" spellcheck="false" autocomplete="off" value="${esc(R.escrita || (R.perfiles.length && !R.perfiles.includes('developer') ? 'my-stuff' : 'dev'))}"><p id="dice" class="nota dice" aria-live="polite"></p>`;
+  $('r').oninput = () => { R.escrita = $('r').value; R.raiz = ''; clearTimeout(tecla); tecla = setTimeout(() => mira(R.escrita), 350); }; $('r').onkeydown = e => { if (e.key === 'Enter') $('sigue').click(); };
+  mira($('r').value);
+}
+async function pintaCual(dentro, esta = '') {      // `esta`: la que se acaba de abrir queda elegida, a falta de tocar una de dentro
+  if (!$('cual').innerHTML) $('cual').innerHTML = '<p class="nota">Looking…</p>'; const d = await pide('donde', { dentro }); if (R.nueva !== false || !$('cual')) return; if (d.mal) { $('cual').innerHTML = `<p class="mal">${esc(d.mal)}</p>`; return; } sitio = dentro;
+  const casa = req.casa, larga = r => casa + r.slice(1), migas = d.sitio === '~' ? '' : `<p class="migas"><button type="button" data-e="${esc(d.encima)}">‹ ${esc(d.encima === '~' ? 'Your home folder' : d.encima.split('/').pop())}</button><span>${esc(d.sitio.split('/').pop())}</span></p>`;
+  $('cual').innerHTML = `<h3>${d.sitio === '~' ? 'Which one is it?' : 'This one, or one inside?'}</h3><p class="nota" style="margin:0 0 12px">${d.sitio === '~' ? 'Click the one that has everything inside. These are the ones in your home folder.' : 'If it’s this one, press “Continue”. If not, click the right one.'}</p>${migas}
+  ${d.lista.length ? `<ul class="finder">${d.lista.map(x => `<li><button type="button" data-r="${esc(x.ruta)}" aria-pressed="${R.raiz === larga(x.ruta)}">${CAJA}<b>${esc(x.nombre)}</b><span>${esc(loDentro(x))}</span>${x.parece ? '<i class="mano">looks like this one</i>' : ''}</button>${x.cuantas ? `<button type="button" class="entra" data-e="${esc(x.ruta)}" aria-label="See what’s inside ${esc(x.nombre)}">Open</button>` : ''}</li>`).join('')}</ul>` : `<p class="nota">${d.sitio === '~' ? 'There’s no folder of yours here yet. Choose “Start a new one”.' : 'There are no more folders in here.'}</p>`}
+  <p id="dice" class="nota dice" aria-live="polite"></p>
+  <details><summary>Not in the list?</summary><p class="nota" style="margin:0">Folders in Documents, Desktop, Downloads and iCloud can’t be used: macOS doesn’t let background programs read there. If your things are there, move them to your home folder. And if it’s another one, type it here:</p><input type="text" id="r" spellcheck="false" autocomplete="off" aria-label="The path of your folder" placeholder="${esc(casa)}/…" style="margin:8px 0 14px"></details>`;
+  const marca = r => main.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', larga(b.dataset.r) === r));
+  main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { $('r').value = ''; marca(larga(b.dataset.r)); mira(b.dataset.r); }); main.querySelectorAll('[data-e]').forEach(b => b.onclick = () => pintaCual(b.dataset.e, b.classList.contains('entra') ? b.dataset.e : ''));
+  $('r').oninput = () => { R.raiz = ''; marca(''); clearTimeout(tecla); tecla = setTimeout(() => $('r').value.trim() && mira($('r').value), 450); }; $('r').onkeydown = e => { if (e.key === 'Enter') $('sigue').click(); };
+  const p = esta ? larga(esta) : R.raiz || (d.sitio === '~' && d.lista[0]?.parece ? larga(d.lista[0].ruta) : ''); if (p) { marca(p); mira(p); }
+}
+
+// ---- 4. la oficina: un piso por carpeta, y la recepción abajo
+const esOrg = a => a.sala === 'recepcion' || /^organiz/i.test(a.nombre);
+function pintaOficina(dicho = '') {
+  if (!R.areas.some(esOrg)) R.areas.push({ emoji: '🧭', letrero: 'Organizer', nombre: 'organizer', carpeta: 'organizer', para: 'getting organized, or if you don’t know where something goes', sala: 'recepcion', privacidad: 'normal', si: true, nueva: true });
+  // De cero, las de lo que ha elegido. Con una carpeta suya, solo se propone la principal de cada perfil, y si no tiene ya una para eso: sin ella, sus skills no tendrían dónde ir
+  if (!R.nueva) { R.areas = R.areas.filter(a => !a.propuesta || a.tocada); req.perfiles.filter(p => R.perfiles.includes(p.id)).forEach(p => { const m = req.areas.find(a => a.carpeta === p.areas[0]); if (m && !R.areas.some(a => a.carpeta === m.carpeta || a.sala === m.sala)) R.areas.unshift({ ...m, nombre: m.carpeta.split('/').pop(), nueva: true, propuesta: true, si: true }); }); }
+  else R.areas.forEach(a => { if (a.nueva && !a.tocada && !esOrg(a)) a.si = mias().includes(a.carpeta); });
+  R.areas.sort((a, b) => esOrg(a) - esOrg(b) || (b.si === true) - (a.si === true));
+  main.innerHTML = `<h2>Your office</h2><p class="sub">One floor per folder, and on each one a bear who looks after it. Switch on the ones you want and change their name, emoji or room.</p>
+  ${R.nueva === false ? `<section style="padding-bottom:26px"><h3>Shall Claude choose them?</h3><p class="nota" style="margin:2px 0 10px">I only send it the names of the folders (it uses a little of your quota). You decide afterwards.</p><button id="claude">Let Claude have a look</button> <span id="cdice" class="nota">${esc(dicho)}</span></section>` : ''}
+  <svg class="tejado" viewBox="0 0 780 62" preserveAspectRatio="none" height="58"><path d="M0 62 46 10h688l46 52Z"/><text x="390" y="42">${esc(R.nombre.trim() ? R.nombre.trim() + '’s office' : 'Your office')}</text></svg>
+  <div class="edificio">${R.areas.map((a, k) => { const s = SALAS[a.sala] || SALAS.oficina, o = esOrg(a); return `<div class="piso ${a.si ? '' : 'no'}" style="--c:${s[1]}"><div class="ventana"><svg viewBox="0 0 90 76" aria-hidden="true"><use href="#oso-mesa"/></svg><span class="cuadro">${esc(a.emoji)}</span></div>
+    <div class="datos"><div class="vacio"><b>${esc(a.letrero)}</b><span>${esc(a.para)}</span></div><div class="linea"><input type="text" aria-label="Emoji" maxlength="8" data-k="${k}" data-c="emoji" value="${esc(a.emoji)}"><input type="text" aria-label="Name" maxlength="30" data-k="${k}" data-c="letrero" value="${esc(a.letrero)}"></div><input type="text" class="para" aria-label="What for" maxlength="80" data-k="${k}" data-c="para" value="${esc(a.para)}">
+    <div class="linea"><select aria-label="Room" data-k="${k}" data-c="sala" ${o ? 'disabled' : ''}><option value="">From its name</option>${Object.entries(SALAS).filter(([v]) => v !== 'recepcion' || o).map(([v, x]) => `<option value="${v}" ${a.sala === v ? 'selected' : ''}>${x[0]}</option>`).join('')}</select><select aria-label="Who can see it" data-k="${k}" data-c="privacidad" ${o ? 'disabled' : ''}>${Object.entries(PRIV).map(([v, x]) => `<option value="${v}" ${a.privacidad === v ? 'selected' : ''}>${x}</option>`).join('')}</select></div><code>${esc(a.carpeta)}${a.nueva && !R.nueva ? ' <span style="color:var(--vivo)">(I’ll create it)</span>' : ''}</code></div>
+    ${o ? '<span class="nota">Always open</span>' : `<button class="luz" role="switch" aria-label="${esc(a.letrero)}" aria-checked="${!!a.si}" data-k="${k}"></button>`}</div>`; }).join('')}</div>
+  <section class="suelta"><label class="campo" style="margin:0" for="otra">Is one missing?</label><div style="display:flex;gap:8px;align-items:center"><input type="text" id="otra" maxlength="30" placeholder="Music, the garden, the shop…"><button id="pon" style="margin-top:6px">Build another floor</button></div>
+  <p class="nota" style="margin-top:18px"><b>Discreet:</b> you can see it exists, but not what’s inside. <b>Private:</b> UrsaOS never looks at it or searches it, and it never shows up on Telegram.</p></section>`;
+  main.querySelectorAll('[data-c]').forEach(e => e.onchange = e.oninput = () => { const a = R.areas[e.dataset.k], p = e.closest('.piso'); a[e.dataset.c] = e.value; if (e.dataset.c === 'sala') p.style.setProperty('--c', (SALAS[e.value] || SALAS.oficina)[1]); if (e.dataset.c === 'emoji') p.querySelector('.cuadro').textContent = e.value; });
+  main.querySelectorAll('.luz').forEach(b => b.onclick = () => { const a = R.areas[b.dataset.k]; a.si = !a.si; a.tocada = true; b.setAttribute('aria-checked', a.si); b.closest('.piso').classList.toggle('no', !a.si); $('error').textContent = ''; });
+  const pon = () => { const v = $('otra').value.trim(); if (!v) return; const c = v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (!c || R.areas.some(a => a.nombre === c)) { $('error').textContent = 'That one’s already there.'; return; }
+    R.areas.unshift({ emoji: '✨', letrero: v, nombre: c, carpeta: c, para: 'anything about ' + v.toLowerCase(), sala: '', privacidad: 'normal', palabras: [c.replace(/-/g, ' ')], si: true, nueva: true, tocada: true }); pintaOficina(); };
+  $('pon').onclick = pon; $('otra').onkeydown = e => { if (e.key === 'Enter') pon(); };
+  if ($('claude')) $('claude').onclick = async () => { $('claude').disabled = true; $('cdice').textContent = 'Looking at the names… (half a minute)'; const d = await pide('claude', { raiz: R.raiz }); if (i !== 3) return;
+    if (d.mal) { $('claude').disabled = false; $('cdice').textContent = d.mal; return; } R.areas = d.areas.concat(R.areas.filter(a => a.nueva)); pintaOficina('Done. Look them over.'); };
+}
+
+// ---- 5. los detalles
+function pintaDetalles() {
+  const si = R.areas.filter(a => a.si), est = si.filter(a => a.sala === 'biblioteca'), estudia = R.perfiles.includes('student'); if (!estudia) R.estudios = ''; else if (!R.sinEstudios && !si.some(a => a.carpeta === R.estudios)) R.estudios = est[0]?.carpeta || '';
+  main.innerHTML = `<h2>The details</h2><p class="sub">All of this can wait for another day.</p>
+  <section ${estudia ? '' : 'hidden'}><h3>Your studies</h3><label class="campo">Where they are <span>This is where the exam countdown, the subjects and the flashcards come from.</span><select id="est"><option value="">Nowhere</option>${si.filter(a => !esOrg(a)).map(a => `<option value="${esc(a.carpeta)}" ${R.estudios === a.carpeta ? 'selected' : ''}>${esc(a.letrero)}</option>`).join('')}</select></label>
+  <label class="campo" id="asl" style="margin:0" ${R.estudios ? '' : 'hidden'}>Your subjects right now <span>One per line. Or leave it: later, with a photo of your timetable, Claude sets them all up with their marks and exams.</span><textarea id="as" rows="4">${esc(R.asignaturas)}</textarea></label></section>
+  <section class="cals"><h3>Your calendar</h3><p class="nota" style="margin:0 0 10px">To show you your day. macOS will ask for permission now and, when the app opens, once more in the name of “python3”: that’s UrsaOS. Where you tick “can write”, UrsaOS will be able to add and move things, always asking you first.</p><div id="cl">${R.cals ? '' : '<button id="ver">Choose my calendars</button>'}</div></section>
+  <section><h3>News</h3><label class="campo" style="margin:0"><span>Topics you’re interested in, separated by commas. It looks at headlines from public sites, without using any of your Claude quota.</span><input type="text" id="tm" maxlength="300" value="${esc(R.temas)}" placeholder="archaeology, Formula 1, energy"></label></section>
+  <section><h3>The Mac app</h3><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="app" ${R.app ? 'checked' : ''} ${R.puedeApp ? '' : 'disabled'} style="margin-top:5px"><span>Build it and start it <span class="nota" style="display:block">${R.puedeApp ? 'It takes a few minutes: it’s made right here, from code you can read.' : 'This Mac can’t (see the first step). I’ll leave you the folders and the skills, to use with Claude Code.'}</span></span></label></section>`;
+  $('est').onchange = e => { R.estudios = e.target.value; R.sinEstudios = !R.estudios; $('asl').hidden = !R.estudios; }; $('as').oninput = e => R.asignaturas = e.target.value; $('tm').oninput = e => R.temas = e.target.value; $('app').onchange = e => R.app = e.target.checked;
+  const cals = () => { $('cl').innerHTML = R.cals.map((c, k) => `<div class="fila"><b>${esc(c.nombre)}</b><select aria-label="What ${esc(c.nombre)} is" data-k="${k}">${[['personal', 'Personal'], ['uni', 'Studies'], ['clase', 'Class timetable'], ['familia', 'Family'], ['festivo', 'Holidays']].map(([v, x]) => `<option value="${v}" ${c.tipo === v ? 'selected' : ''}>${x}</option>`).join('')}</select><label><input type="checkbox" data-k="${k}" ${c.puede ? 'checked' : ''} ${['clase', 'festivo'].includes(c.tipo) ? 'disabled' : ''}> can write</label></div>`).join('');
+    $('cl').querySelectorAll('select').forEach(s => s.onchange = () => { const c = R.cals[s.dataset.k]; c.tipo = s.value; if (['clase', 'festivo'].includes(c.tipo)) c.puede = false; cals(); }); $('cl').querySelectorAll('input').forEach(x => x.onchange = () => R.cals[x.dataset.k].puede = x.checked); };
+  if (R.cals) cals(); else $('ver').onclick = async () => { $('ver').disabled = true; $('ver').textContent = 'See if macOS asks you for permission…'; const d = await pide('calendarios'); if (i !== 4) return; if (d.mal) { $('cl').innerHTML = `<p class="mal" style="margin:0">${esc(d.mal)}</p>`; return; } R.cals = d.lista; cals(); };
+}
+
+// ---- 6. el repaso
+const respuestas = () => ({ nombre: R.nombre, sobre: R.sobre, perfiles: R.perfiles, raiz: R.raiz, areas: R.areas.filter(a => a.si).map(({ si, nueva, tocada, ...a }) => a), estudios: R.estudios || '', asignaturas: R.asignaturas.split('\n').map(x => x.trim()).filter(Boolean), tiempo: R.tiempo || {}, calendarios: Object.fromEntries((R.cals || []).map(c => [c.nombre, c.tipo])), cambiar: (R.cals || []).filter(c => c.puede).map(c => c.nombre), temas: R.temas.split(',').map(x => x.trim()).filter(Boolean), app: R.app });
+async function pintaRepaso() {
+  main.innerHTML = '<h2>This is what I’m going to do</h2><p class="sub">Nothing you already have gets changed or deleted. Press “Install” once you’ve seen it.</p><div id="pl"><p class="nota">Getting the list ready…</p></div>';
+  $('sigue').disabled = true; const d = await pide('plan', respuestas()); if (i !== 5) return; $('sigue').disabled = false; R.malPlan = d.mal || '';
+  if (d.mal) { $('pl').innerHTML = `<p class="mal" style="margin:0">${esc(d.mal)}</p>`; return; }
+  const hay = (que, nuevo) => d.pasos.filter(p => que.includes(p.que) && p.nuevo === nuevo), n = hay(['skills'], true).reduce((s, p) => s + p.lista.length, 0), c = hay(['carpeta'], true), f = hay(['fichero'], true), ya = d.pasos.filter(p => !p.nuevo), otros = hay(['ajustes', 'app', 'marcha'], true);
+  const fila = p => `<li><code>${esc(p.ruta)}</code> <span>${esc(p.texto)}</span></li>`, grupo = (t, nota, dentro, abierto) => dentro ? `<details ${abierto ? 'open' : ''}><summary>${t}<span class="nota">${nota}</span></summary><ul>${dentro}</ul></details>` : '', cuantas = (k, una, mas) => `${k} ${k === 1 ? una : mas}`;
+  $('pl').innerHTML = grupo(cuantas(n, 'skill', 'skills'), 'what Claude will know how to do', hay(['skills'], true).map(p => `<li class="sitio"><code>${esc(p.ruta)}</code></li>` + p.lista.map(skill).join('')).join(''), true)
+    + grupo(cuantas(c.length, 'empty folder', 'empty folders'), 'for your things', c.map(fila).join('')) + grupo(cuantas(f.length, 'file', 'files'), 'instructions and lists, all of it text', f.map(fila).join('')) + grupo('The app and the settings', '', otros.map(fila).join('')) + grupo('You already have it, and I won’t touch it', cuantas(ya.length, 'thing', 'things'), ya.map(fila).join(''));
+}
+
+// ---- se instala, y mientras se elige cómo se ve
+async function instala() {
+  if (instalando) return; instalando = true; $('sigue').disabled = true; $('atras').style.visibility = 'hidden';
+  const r = await pide('hacer', respuestas()); if (r.mal) { instalando = false; $('sigue').disabled = false; $('atras').style.visibility = 'visible'; $('error').textContent = r.mal; return; }
+  document.querySelector('footer').hidden = true; $('donde').textContent = 'almost home'; scrollTo({ top: 0 });
+  main.innerHTML = `<h2>Building your UrsaOS</h2><div class="barra" role="progressbar" aria-label="Installing"><i id="b"></i></div><p class="nota" id="tx" style="overflow-wrap:anywhere;margin:0 0 30px">Starting</p>
+  ${R.app ? `<section><h3>Meanwhile, choose how it looks</h3><p class="nota" style="margin:0 0 16px">They aren’t just colours: each one draws your day in its own way. You can change it later in Settings.</p><div class="mundos">${req.mundos.map(m => `<button data-m="${esc(m.nombre)}" aria-pressed="false"><img src="${esc(m.foto)}" alt=""><b>${esc(m.nombre)}</b></button>`).join('')}</div></section>` : ''}`;
+  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { main.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); pide('mundo', { nombre: b.dataset.m }); });
+  for (;;) { await new Promise(z => setTimeout(z, 700)); const m = await pide('marcha'); if (m.mal) { $('tx').textContent = m.mal; return; } const k = (m.va + 1) / (m.pasos + 1); $('b').style.width = Math.round(100 * k) + '%'; $('tx').textContent = m.texto; if (!m.fin) anda(parada(5) + (1 - parada(5)) * k * .8); else return acaba(m.fin); }
+}
+function acaba(f) {
+  const av = f.avisos.map(x => `<p class="aviso">${esc(x)}</p>`).join('');
+  if (!f.bien) { main.innerHTML = `<h2>It stopped halfway</h2><p class="sub">What’s already done won’t be repeated: fix this and try again.</p>${av}<button class="fuerte" id="rein">Back to the last look</button>`; $('rein').onclick = () => { instalando = false; document.querySelector('footer').hidden = false; ir(5); }; return; }
+  anda(1, 1600); $('donde').textContent = 'home!'; const si = R.areas.filter(a => a.si), suyos = req.perfiles.filter(p => R.perfiles.includes(p.id)).flatMap(p => p.empezar).filter(x => x.en === 'estudios' ? R.estudios : si.some(a => a.carpeta === ({ organizador: 'organizer', proyectos: 'projects' }[x.en] || x.en)));
+  main.innerHTML = `<h2>All done${R.nombre.trim() ? ', ' + esc(R.nombre.trim()) : ''}</h2><p class="sub">${R.app ? 'The app opens by itself, and it’s in Applications too. These steps are waiting for you in “Today”, with a button each:' : 'Your folders and your skills are in place: open a folder with Claude Code and ask in your own words. To get started:'}</p>${av}
+  <ol class="pasos">${suyos.concat({ titulo: 'Tell your organizer what you have this week', detalle: 'It sets up your schedule and your lists by asking you.' }, { titulo: 'If you like, take it in your pocket', detalle: 'With your own Telegram bot: how to do it is in docs/telegram.md.' }).map(x => `<li><b>${esc(x.titulo)}</b><div class="nota">${esc(x.detalle)}</div></li>`).join('')}</ol>
+  <section><p class="nota" style="margin:0">Not convinced? This removes all of it, and your folders stay as they are:</p><pre>python3 instalar/instalar.py --uninstall</pre></section><p class="nota">You can close this page now.</p>`; scrollTo({ top: 0 });
+}
+ponOso(aqui = parada(0) - .02); ir(0);
+</script>
+</body>
+</html>

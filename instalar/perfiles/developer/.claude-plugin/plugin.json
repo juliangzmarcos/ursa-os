@@ -1,0 +1,17 @@
+{
+ "name": "developer",
+ "version": "1.0.0",
+ "description": "Code with a clear head: start a project right, find a bug with a method, check before you push, understand code written by an AI and know how to explain it.",
+ "author": {
+  "name": "UrsaOS"
+ },
+ "homepage": "https://github.com/juliangzmarcos/ursa-os",
+ "license": "MIT",
+ "keywords": [
+  "coding",
+  "git",
+  "debugging",
+  "portfolio",
+  "learning"
+ ]
+}

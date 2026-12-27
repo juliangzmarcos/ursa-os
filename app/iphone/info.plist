@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.ursaos.movil</string>
+  <key>CFBundleName</key><string>UrsaOS</string>
+  <key>CFBundleDisplayName</key><string>UrsaOS</string>
+  <key>CFBundleExecutable</key><string>UrsaOS</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.8</string>
+  <key>CFBundleVersion</key><string>7</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string></array>
+  <key>MinimumOSVersion</key><string>26.0</string>
+  <key>UIDeviceFamily</key><array><integer>1</integer></array>
+  <key>UILaunchScreen</key><dict/>
+  <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+  <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>icono</string></array></dict></dict>
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+  <key>CFBundleDocumentTypes</key><array><dict><key>CFBundleTypeName</key><string>WhatsApp chat</string><key>LSHandlerRank</key><string>Alternate</string><key>LSItemContentTypes</key><array><string>public.zip-archive</string><string>public.plain-text</string></array></dict></array>
+  <key>LSSupportsOpeningDocumentsInPlace</key><false/>
+  <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>UrsaOS</string><key>CFBundleURLSchemes</key><array><string>ursaos</string></array></dict></array>
+</dict>
+</plist>

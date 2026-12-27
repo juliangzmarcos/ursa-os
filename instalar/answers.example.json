@@ -1,0 +1,19 @@
+{
+ "nombre": "Ada",
+ "sobre": "2nd-year History",
+ "perfiles": ["student"],
+ "raiz": "~/dev",
+ "areas": [
+  {"nombre": "organizer", "sala": "recepcion"},
+  {"nombre": "university", "letrero": "University", "emoji": "🎓", "carpeta": "university", "para": "studying, notes and exams", "sala": "biblioteca", "palabras": ["study", "studi", "notes", "exam", "class", "essay"]},
+  {"nombre": "money", "emoji": "💶", "carpeta": "personal/money", "para": "spending and saving", "sala": "banco", "privacidad": "privada"}
+ ],
+ "estudios": "university",
+ "asignaturas": ["Art History", "Palaeography"],
+ "tiempo": {"ciudad": "Soria", "lat": 41.764, "lon": -2.468, "zona": "Europe/Madrid"},
+ "calendarios": {"University": "uni", "Personal": "personal"},
+ "cambiar": ["Personal", "University"],
+ "temas": ["archaeology"],
+ "mundo": "Paper",
+ "app": true
+}
