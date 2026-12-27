@@ -123,7 +123,6 @@ def todo(lunes=None, reusar=None):
     hoy = t.date()
     lunes = lunes or agenda.semana_de(hoy)
     domingo = lunes + timedelta(days=6)
-    # Se lee de hoy al final de la semana que se enseña (para el modo del momento y la semana)
     desde = min(hoy, lunes)
     evs = _seguro("calendario", agenda.calendario, desde, domingo + timedelta(days=7))   # +7: la próxima clase, aunque sea el lunes
     pl = _seguro("plazos", agenda.plazos, hoy)

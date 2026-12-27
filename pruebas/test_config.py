@@ -83,21 +83,49 @@ print(json.dumps({"persona": d["persona"], "errores": errores, "mesas": [(m["nom
 """
 
 
+SIETE_DIAS = r"""
+import json, os, sys
+from datetime import date, timedelta
+sys.path[:0] = ["panel", "automaticas"]
+import agenda, datos, noticias, nucleo
+nucleo.ejecutar = lambda a, *b, **k: ""
+noticias.al_dia = lambda *a, **k: None
+agenda.calendario = lambda desde, hasta: [dict(inicio="%s 10:00" % d, fin="%s 11:00" % d, todoElDia=False, festivo=False, repite=False, titulo="Dentista", titulo_corto="Dentista", lugar="", notas="",
+    calendario="", tipo="personal", asignatura=None) for d in (desde + timedelta(days=i) for i in range((hasta - desde).days + 1))]
+sale = []
+for i in range(7):
+    hoy = date(2027, 5, 10) + timedelta(days=i)
+    os.environ["URSA_AHORA"] = "%s 09:00" % hoy
+    s = datos.todo()["semana"]
+    de = lambda l, d: sum(e["inicio"][:10] == d.isoformat() for e in l)
+    sale.append([s["lunes"], de(s["eventos"], hoy), de(s["eventos"] + s["siguiente"], hoy + timedelta(days=1)), len(s["eventos"])])
+print(json.dumps(sale))
+"""
+
+
 class OtraPersona(unittest.TestCase):
     """Un Mac limpio: sin estudios, sin Telegram, sin la app de Claude y con otras carpetas."""
+    def test_cada_dia_se_ve_lo_de_hoy_y_lo_de_manana(self):
+        """El 27 dic, domingo, la app decía «Hoy no tienes nada con hora»: el panel daba ya la semana que empezaba al día siguiente."""
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self.en_su_mac(os.path.realpath(t), SIETE_DIAS), [["2027-05-10", 1, 1, 7]] * 7)
+
+    def en_su_mac(self, t, programa):
+        for c in ("organizador", "trabajo/guardias", "vida/cuentas", "cosas", "estado"):
+            os.makedirs(os.path.join(t, c))
+        with open(os.path.join(t, "ursaos.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(OTRA, raiz=t), f)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("URSA_")}
+        env.update(URSA_CONFIG=os.path.join(t, "ursaos.json"), URSA_ESTADO=os.path.join(t, "estado"), URSA_TELEGRAM=os.path.join(t, "telegram.json"), URSA_FICHAS=os.path.join(t, "no"),
+                   URSA_TRANSCRIPCIONES=os.path.join(t, "no"), URSA_INDICE=os.path.join(t, "actividad.json"), URSA_HECHOS=os.path.join(t, "hechos.json"), URSA_CLAUDE="/usr/bin/false")
+        r = subprocess.run([sys.executable, "-c", programa], cwd=RAIZ, env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
     def test_todo_arranca(self):
         with tempfile.TemporaryDirectory() as t:
             t = os.path.realpath(t)
-            for c in ("organizador", "trabajo/guardias", "vida/cuentas", "cosas", "estado"):
-                os.makedirs(os.path.join(t, c))
-            with open(os.path.join(t, "ursaos.json"), "w", encoding="utf-8") as f:
-                json.dump(dict(OTRA, raiz=t), f)
-            env = {k: v for k, v in os.environ.items() if not k.startswith("URSA_")}
-            env.update(URSA_CONFIG=os.path.join(t, "ursaos.json"), URSA_ESTADO=os.path.join(t, "estado"), URSA_TELEGRAM=os.path.join(t, "telegram.json"), URSA_FICHAS=os.path.join(t, "no"),
-                       URSA_TRANSCRIPCIONES=os.path.join(t, "no"), URSA_INDICE=os.path.join(t, "actividad.json"), URSA_HECHOS=os.path.join(t, "hechos.json"), URSA_CLAUDE="/usr/bin/false")
-            r = subprocess.run([sys.executable, "-c", MAC_LIMPIO], cwd=RAIZ, env=env, capture_output=True, text=True, timeout=60)
-            self.assertEqual(r.returncode, 0, r.stderr[-1500:])
-            d = json.loads(r.stdout.strip().splitlines()[-1])
+            d = self.en_su_mac(t, MAC_LIMPIO)
             self.assertEqual((d["persona"]["nombre"], d["persona"]["estudios"], d["persona"]["raiz"]), ("Ada", "", t))
             self.assertEqual([a["texto"] for a in d["persona"]["accesos"]], ["Guardias", "Cuentas"])
             self.assertTrue(d["area"][0] and "guardias" in d["area"][1])

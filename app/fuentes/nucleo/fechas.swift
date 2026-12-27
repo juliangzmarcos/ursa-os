@@ -91,6 +91,8 @@ enum Texto {
     }
     static func coma(_ n: Double) -> String { String(format: "%.1f", n).replacingOccurrences(of: ".", with: ",") }
     static func sinTildes(_ s: String) -> String { s.folding(options: .diacriticInsensitive, locale: Fechas.es) }
+    /// ¿Es un examen? Lo dice cómo empieza: «Examen de Óptica».
+    static func esExamen(_ s: String) -> Bool { s.range(of: #"^examen"#, options: [.regularExpression, .caseInsensitive]) != nil }
     static func normal(_ s: String) -> String { s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Fechas.es) }
     /// ¿Es una pregunta para Claude o algo que apuntar?
     /// Algo que se le pide a Claude, no que se apunta: «recuérdame…», «pasa Álgebra a las cinco».

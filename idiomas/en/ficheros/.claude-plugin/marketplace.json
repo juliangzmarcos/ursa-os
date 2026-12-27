@@ -1,0 +1,21 @@
+{
+ "name": "ursaos",
+ "owner": {
+  "name": "UrsaOS"
+ },
+ "metadata": {
+  "description": "UrsaOS’s skills on their own: they work on any computer, without installing the app."
+ },
+ "plugins": [
+  {
+   "name": "student",
+   "source": "./instalar/perfiles/student",
+   "description": "Studying with Claude: it sets up the course from a photo of your timetable, writes up the notes, prepares the exams and studies with you without handing you the answer straight away."
+  },
+  {
+   "name": "developer",
+   "source": "./instalar/perfiles/developer",
+   "description": "Coding with your head: start a project well, find a bug methodically, check before you push, understand an AI’s code and know how to explain it."
+  }
+ ]
+}

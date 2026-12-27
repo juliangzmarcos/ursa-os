@@ -1,0 +1,1657 @@
+== panel/acciones.py
+Terminal
+	=
+command -v claude
+	=
+Vamos a organizarnos (skill organizar).
+	Let’s get organized (skill organize).
+Quiero hacer los apuntes de {asig} (skill apuntes-de-clase).
+	I want to write up my notes for {asig} (skill class-notes).
+Quiero estudiar {asig} (skill estudiar).
+	I want to study {asig} (skill study).
+Pasa inventario de 
+	Take stock of 
+el campus virtual
+	the virtual campus
+ (skill inventario).
+	 (skill inventory).
+Mira mis notas de voz: qué grabaciones hay y de qué clase es cada una, 
+	Look at my voice memos: which recordings there are and which class each one is from, 
+búscalas en el Escritorio, Descargas y entrada/, conviértelas, renómbralas 
+	find them on the Desktop, in Downloads and in inbox/, convert them, rename them 
+(AAAA-MM-DD-asignatura) y déjalas en los audios del transcriptor. No transcribas 
+	(YYYY-MM-DD-subject) and leave them in the transcriber’s audio folder. Don’t transcribe 
+nada: eso lo lanzo yo (skills organizar § 4 y transcribir § 1).
+	anything: I start that myself (skills organize § 4 and transcribe § 1).
+Estoy en clase de {asig}: sin check-in, ayúdame a tomar notas.
+	I’m in class for {asig}: no check-in, help me take notes.
+Modo examen: repasemos {asig} para el {examen} ({cuando}) (skill estudiar).
+	Exam mode: let’s review {asig} for “{examen}” ({cuando}) (skill study).
+Hazme un simulacro del {examen} de {asig}, con preguntas tipo examen 
+	Give me a mock exam for “{examen}”, {asig}, with exam-style questions 
+(skill preparar-examen § 4).
+	(skill prepare-exam § 4).
+Cuéntame lo de «{texto}» (está en RECORDATORIOS.md) y qué me toca hacer.
+	Tell me about “{texto}” (it’s in DEADLINES.md) and what I have to do.
+Colocamos juntos lo que se quedó sin hacer (tareas con fecha pasada en 
+	Let’s find a place together for what didn’t get done (tasks with a past date in 
+), sin agobios (skill organizar).
+	), no stress (skill organize).
+Quiero apuntar una nota de {asig} en la sección «Notas» de su README 
+	I want to write down a mark for {asig} in the “Marks” section of its README 
+(una tabla «Parte | Peso | Nota | Mínimo», con una fila por parte: de ahí sale qué necesito en lo que falta).
+	(a “Part | Weight | Mark | Minimum” table, one row per part: that’s where what I need in the rest comes from).
+Cierre del día (skill cierre-del-dia): lo que he hecho hoy, mi promesa, cómo ha ido y 
+	End of the day (skill end-of-day): what I did today, my promise, how it went and 
+mañana. Pregúntame antes de colocar nada.
+	tomorrow. Ask me before you schedule anything.
+Quiero hacerme una promesa para hoy: ayúdame a que sea pequeña, concreta y con hora 
+	I want to make myself a promise for today: help me keep it small, concrete and with a time 
+(reglas en CLAUDE.md).
+	(rules in CLAUDE.md).
+¿Qué hago ahora? Mira el estado del panel en 
+	What do I do now? Look at the state of the panel in 
+(la uni, lo de fuera de la uni, los proyectos y la captura) y mi promesa de hoy 
+	(my studies, everything else, the projects and the quick notes) and at today’s promise 
+), y dímelo en corto: si la promesa está por hacer, 
+	), and tell me in short: if the promise is still to do, 
+tenla en cuenta. Si hay que 
+	take it into account. If something has to 
+cambiar algo, antes lee el CLAUDE.md de la carpeta que toque (universidad, personal…) y 
+	change, first read the CLAUDE.md of the folder it belongs to (studies, personal…) and 
+sigue sus reglas, sobre todo la de cambiar a la vez el original y su espejo de Apple. 
+	follow its rules, above all the one about changing the original and its Apple mirror at the same time. 
+No crees ficheros en la raíz de 
+	Don’t create files at the top of 
+: cada cosa, en su carpeta.
+	: everything in its folder.
+Vamos a estudiar {asig} (skill estudiar): el tipo de ejercicio «{texto}». Primero la teoría que 
+	Let’s study {asig} (skill study): the exercise type “{texto}”. First the theory it 
+necesita, corta, y luego un ejercicio que intento yo. Si hay plan de examen vigente, míralo antes.
+	needs, short, and then an exercise I try myself. If there’s an exam plan running, look at it first.
+Diario de hoy (skill diario): tres preguntas cortas y lo guardas en 
+	Today’s diary (skill diary): three short questions, and save it in 
+/{hoy}.md. Sin sermones.
+	/{hoy}.md. No lectures.
+Vamos a empezar un proyecto nuevo{idea} (skill nuevo-proyecto).
+	Let’s start a new project{idea} (skill new-project).
+El latido de esta mañana ha encontrado cosas que mirar (estado/latido.json). Cuéntame 
+	This morning’s health check found things to look at (estado/latido.json). Tell me 
+qué pasa y cómo lo arreglarías, y pregúntame antes de cambiar nada.
+	what’s going on and how you’d fix it, and ask me before changing anything.
+^\(skills?|\bskills?\b|§ \d+
+	=
+una asignatura
+	a subject
+local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+	=
+esa sesión ya no está abierta
+	that session isn’t open any more
+la app de Claude no responde
+	the Claude app isn’t answering
+no sé qué clase es esa
+	I don’t know which class that is
+acción desconocida
+	unknown action
+no es uno de tus proyectos
+	that isn’t one of your projects
+no conozco esa área
+	I don’t know that area
+no existe la carpeta 
+	the folder doesn’t exist: 
+%s-%s-%s.command
+	=
+Panel · 
+	=
+remoto: cd %s && %s
+	remote: cd %s && %s
+#!/bin/zsh -l\n# Lanzado desde el panel de UrsaOS\ncd %s || exit 1\n%s\n
+	#!/bin/zsh -l\n# Started from the UrsaOS panel\ncd %s || exit 1\n%s\n
+ de {asig}
+	 for {asig}
+: «%s»
+	: “%s”
+
+== panel/adelanto.py
+/api/baraja?asig=%s&de=hojas
+	=
+
+== panel/agenda.py
+estudi|repas|bloque|simulacro|vispera|segunda vuelta|\bpasos? \d|📚
+	\bstud(?:y|ying|ies)\b|\brevis(?:e|ion|ing)\b|\breview|\bblocks? \d|\bmock\b|\bday before\b|second pass|\bsteps? \d|📚
+JavaScript
+	=
+no se pudo leer el Calendario
+	the Calendar couldn’t be read
+\W*examen\b
+	\W*(?:(?:final|practical|oral|midterm|mid-term) )?(?:exam|midterm|mid-term)\b|(?!\W*(?:stud|revis|review|prep|practi[cs]|mock)\w*\b).*\b(?:exam|midterm|mid-term)$
+^(examen|exam|final exam|mid-?term|partial|parcial|in-class test|class test|test \d|quiz)\b
+	^(?:(?:final|practical|oral|written) )?(?:exam|mid-?term|in-class test|class test|test \d|quiz)\b|^(?!(?:stud|revis|review|prep|practi[cs]|book|regist|sign|print|mark|check|buy|pay|mock)\w*\b).*\b(?:exam|mid-?term|quiz)$
+^(control|prueba|test|oral|final|recuperacion)(?: \w+)? (de|del)\b
+	^(?:test|oral|final|resit|assessment)(?: \w+)?(?: (?:on|in|of|for)\b|:)|^(?!(?:stud|revis|review|prep|practi[cs]|book|regist|sign|print|mark|check|buy|pay|mock)\w*\b).*\b(?:test|oral|final|resit|assessment)$
+[Vv]ale\s+\*{0,2}([\d,.]+\s*(?:%|puntos?(?:\s+de\s+10)?))
+	[Ww]orth\s+\*{0,2}([\d,.]+\s*(?:%|points?(?:\s+(?:out\s+)?of\s+10)?))
+no encuentro RECORDATORIOS.md
+	I can’t find DEADLINES.md
+\s*\(teor[ií]a\)\s*$
+	\s*\((?:theory|lecture)\)\s*$
+
+== panel/al_dia.py
+tras cambiar: %s\n
+	after a change: %s\n
+primer cálculo: %s\n
+	first calculation: %s\n
+recalcular: %s\n
+	recalculate: %s\n
+/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+	=
+al abrir el Mac: %s\n
+	when the Mac woke up: %s\n
+
+== panel/buscador.py
+Vocabulario
+	Vocabulary
+Apuntes
+	Notes
+Plazo
+	Deadline
+Idea
+	=
+Tarea
+	Task
+Diario
+	Diary
+Nota
+	Note
+Historial
+	History
+Sistema
+	System
+fuera de ~/dev o no existe
+	outside ~/dev, or it doesn’t exist
+desde el panel solo se abren notas de texto (.md, .txt)
+	only text notes (.md, .txt) can be opened from the panel
+»"material", "fotos", "cache", "audios",
+	»"material", "photos", "cache", "recordings",
+»"transcripciones", "procesado", "backups", "copias"
+	»"transcripts", "processed", "backups", "copies"
+simulacro|banco-de-preguntas
+	\bmock\b|question-bank
+/apuntes/
+	/notes/
+vocabulario.md
+	vocabulary.md
+recordatorios.md
+	deadlines.md
+historial.md
+	history.md
+tareas.md
+	tasks.md
+captura.md
+	capture.md
+proyectos-ideas
+	project-ideas
+/diario/
+	/diary/
+
+== panel/buzon.py
+Idea
+	=
+Guardado en el buzón
+	Saved in the mailbox
+Fallo
+	Bug
+Recomendación
+	Suggestion
+# Buzón de UrsaOS\n\nIdeas, fallos y recomendaciones, lo último abajo. Al mirar una, `[x]` y qué se hizo.\n\n
+	# UrsaOS suggestion box\n\nIdeas, bugs and suggestions, newest at the bottom. When one has been looked at, `[x]` and what was done.\n\n
+no sé qué es «%s»
+	I don’t know what “%s” is
+cuéntamelo con alguna palabra más
+	tell me in a few more words
+ (app %s)
+	=
+no he podido guardarlo (%s)
+	I couldn’t save it (%s)
+%s\n\n---\nUrsaOS %s · macOS %s
+	=
+https://%s/issues/new?%s
+	=
+/(Users|home)/[^/\s\"'»]+
+	=
+El buzón está vacío.
+	The suggestion box is empty.
+
+== panel/camino.py
+\b(\d{1,2})(?:\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b)?
+	\b(\d{1,2})(?:\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b)?
+\b(?:paso|bloque)s?\s+(\d{1,2})\b
+	\b(?:step|block)s?\s+(\d{1,2})\b
+(\d+)\s*h(?:\s*(\d{1,2}))?|(\d+)\s*min
+	=
+el resto
+	the rest
+^\S+\s+((?:\d{1,2}|el resto)(?:, (?:\d{1,2}|el resto))*)(?: \(app|$)
+	^\S+\s+((?:\d{1,2}|the rest)(?:, (?:\d{1,2}|the rest))*)(?: \(app|$)
+sin estudi
+	no study
+ese bloque no lo conozco
+	I don’t know that block
+ya estaba así
+	it was already like that
+la fila del plan no está como espero
+	that row of the plan isn’t how I expected it
+Claude está escribiendo en ese plan ahora mismo: prueba en un momento
+	Claude is writing in that plan right now: try again in a moment
+¡Bloque hecho! 💪
+	Block done! 💪
+Vuelve a estar por hacer
+	Back on the list
+no encuentro ese bloque en el plan
+	I can’t find that block in the plan
+»_col(cab, "bloque", "paso"), _col(cab, "tiempo")
+	»_col(cab, "block", "step"), _col(cab, "length")
+»q = _col(cab, "bloque", "paso")
+	»q = _col(cab, "block", "step")
+»cab[0].startswith("dia")
+	»cab[0].startswith("day")
+»_col(cab, "tiempo") or q + 1, _col(cab, "hora")
+	»_col(cab, "length") or q + 1, _col(cab, "time")
+»and "soluciones" not in f
+	»and "solutions" not in f
+
+== panel/capturas.py
+# Captura rápida\n\nLo que se apunta al vuelo desde el panel de UrsaOS. Claude lo coloca después\nen su sitio (tarea, idea, calendario…) y lo quita de aquí.\n\n
+	# Quick notes\n\nWhat gets jotted down on the fly from the UrsaOS panel. Claude files each one later\n(task, idea, calendar…) and takes it off this list.\n\n
+vacío
+	empty
+
+== panel/cierre.py
+Buenas noches
+	Good evening
+borrador-%s.json
+	=
+Bien
+	Good
+# Diario · %s\n
+	# Diary · %s\n
+^\*\*Bien:\*\*
+	^\*\*Good:\*\*
+^\*\*Bien:\*\*[ \t]*(.*)$
+	^\*\*Good:\*\*[ \t]*(.*)$
+**Bien:** 
+	**Good:** 
+^## Cierre del d[ií]a[ \t]*$
+	^## End of the day[ \t]*$
+^(## Cierre del d[ií]a[ \t]*)$
+	^(## End of the day[ \t]*)$
+\n\n## Cierre del día\n**Bien:** %s\n
+	\n\n## End of the day\n**Good:** %s\n
+Ha cambiado el día. Vuelve a abrirlo
+	The day has changed. Open it again
+
+== panel/clases.py
+~/Library/Group Containers/group.com.apple.VoiceMemos.shared/Recordings
+	=
+\d{8} \d{6}\b[^/]*\.(?:qta|m4a)
+	=
+file:%s?mode=ro
+	=
+CloudRecordings.db
+	=
+SELECT ZPATH, ZDURATION, ZEVICTIONDATE IS NOT NULL FROM ZCLOUDRECORDING WHERE ZPATH IS NOT NULL
+	=
+(\d{8}) (\d{6})\b.*\.(?:qta|m4a)$
+	=
+Sacando el audio…
+	Getting the audio…
+Pasándolo a texto: unos %d min
+	Turning it into text: about %d min
+Se cortó a medias. Prueba otra vez.
+	It was cut off halfway. Try again.
+Para coger el audio solo, UrsaOS tiene que poder mirar en Notas de Voz. macOS te lo preguntará.
+	To pick up the audio by itself, UrsaOS needs to be able to look in Voice Memos. macOS will ask you.
+El Calendario no contesta. Prueba en un momento.
+	The Calendar isn’t answering. Try again in a moment.
+No sé qué clase es esa.
+	I don’t know which class that is.
+Esa clase no está en tu calendario.
+	That class isn’t in your calendar.
+Ya estoy con ella.
+	I’m already on it.
+No encuentro la grabación. Si la acabas de hacer, espera a que iCloud la traiga, o suelta el audio encima.
+	I can’t find the recording. If you’ve just made it, wait for iCloud to bring it, or drop the audio on top.
+Preparándola.
+	Getting it ready.
+Me pongo con ella. El Mac se va a calentar un rato: mejor enchufado.
+	I’m on it. The Mac is going to run hot for a while: better plugged in.
+no se puede leer %s
+	%s can’t be read
+.%s.haciendo.m4a
+	=
+el audio no ha salido entero
+	the audio didn’t come out whole
+No he podido comprobar cómo ha salido.
+	I couldn’t check how it turned out.
+No se oye nada: mira el audio.
+	Nothing can be heard: check the audio.
+thank you
+	=
+thanks for watching
+	=
+Se queda en el minuto %d de %d.
+	It stops at minute %d of %d.
+Se oía mal: %d de %d min no valen. Apóyate más en el cuaderno.
+	The sound was bad: %d of %d min are no use. Lean more on the notebook.
+no hay audio
+	there’s no audio
+sin salida
+	no output
+Parte %d: 
+	Part %d: 
+macOS no me deja ver tus grabaciones.
+	macOS won’t let me see your recordings.
+No ha salido (%s). Prueba otra vez o díselo a Claude.
+	It didn’t work (%s). Try again or tell Claude.
+creation: (\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)
+	=
+lun mar mié jue vie sáb dom
+	Mon Tue Wed Thu Fri Sat Sun
+la transcripción (%s)
+	the transcript (%s)
+en entrada/%s/: %s
+	in inbox/%s/: %s
+fichero más
+	other file
+ficheros más
+	other files
+Apuntes de %s, con el botón (skill apuntes-de-clase, § El botón).%s%s%s%s
+	Notes for %s, from the button (skill class-notes, § The button).%s%s%s%s
+ Ya está: %s.
+	 It’s ready: %s.
+ No hay audio ni fotos: tira del material y de mis notas.
+	 There’s no audio and no photos: use the course material and my own notes.
+ No hay cuaderno.
+	 There’s no notebook.
+ Ojo: %s
+	 Careful: %s
+ También %s %s, por si van juntas.
+	 Also %s %s, in case they go together.
+está lista la de
+	ready is the one for
+están listas las de
+	ready are the ones for
+%d sin apuntes
+	%d without notes
+No está puesto (clases, en ursaos.json)
+	Not set up (clases, in ursaos.json)
+%s · %-10s · %3d min · %d fotos · %d cuadernos %s
+	%s · %-10s · %3d min · %d photos · %d notebooks %s
+%s del %s
+	%s, %s
+»" y ".join(hay)
+	»" and ".join(hay)
+»" y ".join(otras)
+	»" and ".join(otras)
+»n(f["fotos"], "foto", "fotos") + n(f["hojas"], "cuaderno", "cuadernos")
+	»n(f["fotos"], "photo", "photos") + n(f["hojas"], "notebook", "notebooks")
+»os.path.join(nucleo.UNI, "entrada")
+	»os.path.join(nucleo.UNI, "inbox")
+»"audios", cid
+	»"recordings", cid
+»os.path.join(TRANS, "audios")
+	»os.path.join(TRANS, "recordings")
+»"audios", a)
+	»"recordings", a)
+»"audios", x))
+	»"recordings", x))
+transcripciones
+	transcripts
+procesado
+	processed
+glosarios
+	glossaries
+
+== panel/config.py
+Uni
+	=
+Recordatorios
+	Reminders
+organizarte, contar algo, o si no sabes dónde va
+	getting organized, telling me something, or if you don’t know where it goes
+organiz|planific|agenda|calendario|recordatorio|mi dia|la semana|horario|cita|quedar
+	organi[sz]|plan(?:s|n|\\b)|schedule|agenda|calendar|remind|my day|the week|timetable|appointment|meet(?:ing|\\b)
+¿Qué hago esta tarde?
+	What do I do this afternoon?
+%s: no se entiende «%s» (%s); se busca tal cual
+	%s: “%s” isn’t a valid pattern (%s); it’s searched for as it is
+%s: «%s» tiene que ser una carpeta de dentro de la raíz; no se usa
+	%s: “%s” has to be a folder inside the root; it isn’t used
+áreas: la %d no tiene nombre; se salta
+	areas: number %d has no name; skipped
+área %s
+	area %s
+área %s: privacidad «%s» no existe; se deja en privada
+	area %s: there’s no “%s” privacy; it stays private
+área %s: no hay sala «%s»
+	area %s: there’s no “%s” room
+no es un objeto
+	it isn’t an object
+no hay %s: UrsaOS va con lo de por defecto (el instalador lo escribe)
+	there’s no %s: UrsaOS runs with the defaults (the installer writes it)
+%s: no se puede leer (%s); va con lo de por defecto
+	%s: it can’t be read (%s); running with the defaults
+%s: tendría que ser %s
+	%s: it should be %s
+un texto
+	a text
+una lista
+	a list
+un objeto
+	an object
+repositorio: tiene que ser github.com/quien/que
+	repositorio: it has to be github.com/who/what
+tiempo: faltan «lat» y «lon»
+	tiempo: “lat” and “lon” are missing
+quien usa este Mac
+	the person who uses this Mac
+CORREO_BUSCA
+	=
+una fecha que se mueve, una cita, un plazo, o que alguien te pida algo que no puede esperar
+	a date that moves, an appointment, a deadline, or someone asking you for something that can’t wait
+CORREO_URGENTE
+	=
+CORREO_OTRO
+	=
+la persona
+	the person
+Duda suelta
+	Quick question
+(sin nombre)
+	(no name)
+(por su nombre)
+	(from its name)
+   ⚠️ la carpeta no existe
+	   ⚠️ the folder doesn’t exist
+»"organizador": "organizador",
+	»"organizador": "organizer",
+»"proyectos": "proyectos",
+	»"proyectos": "projects",
+pruebas/dudas
+	sandbox/questions
+TAREAS.md
+	TASKS.md
+CAPTURA.md
+	CAPTURE.md
+personal/diario
+	personal/diary
+viaje|✈️|🚆
+	trip|travel|✈️|🚆
+»"ingles": "B1-B2",  
+	»"ingles": "",       
+»["campeonato", "torneo", "competicion"]
+	»["championship", "tournament", "competition"]
+»{"nombre": "organizador", "emoji": "🧭", "carpeta": "organizador",
+	»{"nombre": "organizer", "emoji": "🧭", "carpeta": "organizer",
+»("para", "sobre", "introduccion", "general", "basica")
+	»("with", "from", "about", "introduction", "general", "basic")
+
+== panel/constelacion.py
+[^A-Za-z0-9]
+	=
+([A-Za-z_-]+):\s*(.*)$
+	=
+De 
+	About 
+De todo
+	Everything
+»GENERAL = "memoria"
+	»GENERAL = "memory"
+LEEME.md
+	README.md
+
+== panel/cuatri.py
+%s.%d.tmp
+	=
+
+== panel/cupo.py
+jan feb mar apr may jun jul aug sep oct nov dec
+	=
+lunes martes miércoles jueves viernes sábado domingo
+	Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+^\s*Current (session|week)(?: \(([^)]+)\))?:\s*(\d+(?:\.\d+)?)\s*% used(?:\W+resets? ([^(\n]+))?
+	=
+(?:([a-z]{3})[a-z]* (\d{1,2})(?:, (\d{4}))?(?:,| at)* )?(\d{1,2})(?::(\d{2}))?\s?([ap])m
+	=
+a la%s %d:%02d
+	=
+mañana 
+	tomorrow 
+Claude se ha acabado por esta semana
+	You’ve run out of Claude for this week
+Vuelve %s.
+	It’s back %s.
+Claude se ha acabado por ahora
+	You’ve run out of Claude for now
+Te queda el %d %% de Claude
+	%d%% of Claude left
+A este ritmo se acaba %s, y vuelve %s.
+	At this rate it runs out %s, and it’s back %s.
+Se renueva %s.
+	It renews %s.
+De la semana, el %d %%, hasta %s.
+	=
+a la
+	=
+ A este paso no llega: se acabaría %s.
+	 At this pace it won’t last: it would run out %s.
+Ahora mismo Claude no me dice cuánto te queda. Con un plan de suscripción, prueba otra vez en un rato.
+	Claude isn’t telling me how much you have left right now. With a subscription plan, try again in a while.
+»return "a la%s %d:%02d" % ("" if d.hour == 1 else "s", d.hour, d.minute)
+	»return "at %d:%02d" % (d.hour, d.minute)
+el %s %s
+	on %s %s
+»"De la semana, el %d %%, hasta %s." % (semana, _cuando(vs, t).replace("a la", "la", 1) if vs.date() == t.date() else _cuando(vs, t))
+	»"%d%% for the week, until %s." % (semana, re.sub(r"^(?:at|on) ", "", _cuando(vs, t)))
+
+== panel/datos.py
+%s lento: %s tardó %.0f s\n
+	%s slow: %s took %.0f s\n
+UrsaOS · %s
+	=
+Modo: %s
+	Mode: %s
+Hoy (%s):
+	Today (%s):
+Semana %s: %d eventos, %d plazos
+	Week %s: %d events, %d deadlines
+Exámenes próximos: 
+	Next exams: 
+Plazos: %d abiertas · %d por colocar · %d sin fecha
+	Deadlines: %d open · %d to place · %d without a date
+  %-26s %d clases · %d con apuntes · %d temas · vocab %d
+	  %-26s %d classes · %d with notes · %d topics · vocab %d
+Proyectos: 
+	Projects: 
+Ideas: %d · Tareas: %d · Captura: %d
+	Ideas: %d · Tasks: %d · Quick notes: %d
+Hecho esta semana: %d · commits %s
+	Done this week: %d · commits %s
+Repaso: %d tarjetas de %d · palabra: %s
+	Review: %d cards out of %d · word: %s
+Claude hoy: %s tokens · semana %s
+	Claude today: %s tokens · week %s
+Tiempos: %s
+	Times: %s
+
+== panel/duda.py
+\b[a-z]\([a-z]\)|[a-zñ0-9]+
+	=
+<<<
+
+a al algo algun alguna alguno ante antes apuntes are aqui as asi at aun aunque be bien but by cada can como con cosa cosas cual cuales cualquier cuando cuanto cuantos
+cuenta da dan dar de del dice dijo do does doy donde dos duda el ella ellos en entiendo entonces era es esa ese eso esta estaba estan este esto estos explica explicar
+explicame fue ha hace hacen hacer hacia hago han has hay he how into it la las le les lo los mas me mi mis mucho muy nada ni no nos nunca of on otra otro para pasa pasan paso pasos
+pero poco pone ponen poner pones pongo por porque profe profesor puede pueden puedo pues que quiere quiero quien recuerdo sabe saber sabes saco sacar sale salen se sea ser si sido siempre sin sirve sobre solo
+son soy su sus tal tambien tan te tema temas tenemos tener tengo that the their then there these they this tiene tienen to toda todas todo todos tu tus un una uno unos
+usa usar va vale van ver vez viene voy was what when where which who why y ya yo you your
+aclarar acuerdo ahora ahi alli aqui bueno claro cuales dicho dicha digo dije entendi entendido entendia entender entiende eso esos esq esque etc gracias hecho hola idea ja jaja
+jajaja lia liando liar lio llama llaman nose osea oye parece plantea plantean plantear porfa pregunta quedo recordar recuerda recuerdame sabia solo sirven tonta tonto unico
+
+===
+
+a about after again all also always am an and any are as at be because been before being but by can cant come comes could d did do does doesnt doing dont each else every explain explained explains explaining
+for from get gets getting give gives given go goes going got had has have having he her here him his how i if im in into is isnt it its just know let lets like ll look me mean means meant might more most
+much must my need needs never no not now of off ok okay on once one only or other our out over own please put quite re really remember s said same say says see she should show so some something still stuck such
+t take tell than thanks that the their them then there these they thing things think this those to too topic topics understand understood up us use used uses using ve very want wants was way we well went were
+what whats when where whether which while who why will with without work works would yes yet you your notes note class teacher professor question exactly actually bit confused confusing forgot forget hi hello hey idea
+
+>>>
+\bpor ?que\b
+	\bwhy\b
+\bpor que|demostra|de donde sale|intuicion
+	\bwhy|proof|prove|where it comes from|intuition
+\bpara que\b
+	\bwhat\b.*\bfor\b
+\bpara que|usos
+	\bwhat\b.*\bfor\b|\buses?\b
+diferencia|frente a|contra| vs|≠| y no 
+	differen|versus| vs|≠| and not 
+\bque (es|son|era|significa)\b|esto que|^[^ ]+( [^ ]+)?$
+	\bwhat (is|are|was|does)\b|what.s an?\b|^[^ ]+( [^ ]+)?$
+\bque (es|son)|definicion|definition
+	\bwhat (is|are)|definition
+definicion definition ejemplo ejemplos example concepto problema teorema theorem regla rule ley law receta pasos general propiedades basico
+	definition example examples concept problem theorem rule law recipe steps general properties basic basics
+^(erratas|vocabulario|lo que te sirve|material|preguntas? (que )?(quedan|pendientes)|dudas|d[óo]nde sigue|lo que (viene|vino|queda)|¿lo tienes)
+	^(errata|vocabulary|what you can use|material|questions? (left|pending|to ask)|open questions|where (it|this) goes next|what.?s (next|left)|got it)
+^(resumen|para (el examen|practicar)|lo que hay que saber|puntos clave|tus fallos)
+	^(summary|for (the exam|practice)|what you need to know|key points|your mistakes)
+✍|✏|\b\d+\.\d+ ?\(\w{1,3}\)|^[^\w¿¡]*([\d.]+\s+)?[^\w¿¡]*((el|los|un|la|tres|dos) )?((exercises?|ejercicios?|problems?|guided|ejemplos?|correcci[óo]n)\b|\d+\.\d+[:,])
+	✍|✏|\b\d+\.\d+ ?\(\w{1,3}\)|^[^\w¿¡]*([\d.]+\s+)?[^\w¿¡]*((the|a|an|three|two) )?((exercises?|problems?|guided|worked|examples?|corrections?)\b|\d+\.\d+[:,])
+^\W*(lo (que|de)|si|no|ni|algo|así|quiero|donde|cu[áa]nt[ao]s?)\b
+	^\W*(what|if|no|nor|something|so|i want|where|how (?:much|many))\b
+^> .*Esto te costó(?:.*\n?)(?:^>.*\n?)*
+	^> .*This was hard for you(?:.*\n?)(?:^>.*\n?)*
+(?:\*{2,3}|(?<!\*)\*|`)_?([^*`\n|]{3,48}?)_?(?:\*{1,3}|`)\*{0,2}(?:\s*\(([^)\n]{3,60})\))?(?:\s+(?:de|en|of)\s+\S+)?\s*(?::\s|=|→|—\s|(?:es|son|is|are|significa|means|si)\s)
+	(?:\*{2,3}|(?<!\*)\*|`)_?([^*`\n|]{3,48}?)_?(?:\*{1,3}|`)\*{0,2}(?:\s*\(([^)\n]{3,60})\))?(?:\s+(?:of|in)\s+\S+)?\s*(?::\s|=|→|—\s|(?:is|are|means|if)\s)
+\b(de|en) clase\b
+	\b(from|in) class\b
+\b(en|de|del) %s\b|^%s:
+	\b(in|of|from|for) %s\b|^%s:
+\s*[·—–-]?\s*\(([^()]*(?:\d{1,2}:\d{2}|\b(?:slides?|p[áa]gs?|pp?|min|fotos?|parte|part|audio|cuaderno|pdf|ref\.? ?\d+|resuelto|hoja)\b)[^()]*)\)
+	\s*[·—–-]?\s*\(([^()]*(?:\d{1,2}:\d{2}|\b(?:slides?|pages?|pp?|min|photos?|part|audio|recording|notebook|pdf|ref\.? ?\d+|solved|sheet)\b)[^()]*)\)
+(?<=[.?!:])\s+(?=[^\w]*[A-ZÁÉÍÓÚÑ¿¡])
+	=
+ese apunte no está
+	that note isn’t there
+\bcuando\b
+	\bwhen\b
+\bcuando|condicion|hipotesis|criterio
+	\bwhen|condition|hypothes|criteri
+\bcomo\b
+	\bhow\b
+\bcomo|metodo|receta|algoritmo|pasos|estrategia
+	\bhow|method|recipe|algorithm|steps|strategy
+\bdiferencia|distingu|identificar
+	\bdifferen|distinguish|tell .*apart|identify
+\bcuant[oa]s?\b
+	\bhow (?:much|many|far|long|often)\b
+\bcuant[oa]
+	\bhow (?:much|many|far|long|often)
+\b(ejercicio|ejemplo|problema?|exercise|example|hoja)\b|\b\d+\.\d+\b
+	\b(exercise|example|problem|sheet)\b|\b\d+\.\d+\b
+ suma 
+	 sum 
+ raiz 
+	 root 
+ inversa 
+	 inverse 
+apuntes
+	notes
+vocabulario.md
+	vocabulary.md
+
+== panel/entrada.py
+no sé qué clase es esa
+	I don’t know which class that is
+nombre no válido
+	invalid name
+vacío o de más de 2 GB
+	empty, or over 2 GB
+no existe la carpeta entrada/
+	there’s no inbox/ folder
+la copia se cortó a medias
+	the copy was cut off halfway
+»os.path.join(nucleo.UNI, "entrada")
+	»os.path.join(nucleo.UNI, "inbox")
+
+== panel/estudios.py
+sin salida
+	no output
+what it asks for
+	=
+\*\*Estado del tema:\*\*\s*(.+)
+	\*\*Topic status:\*\*\s*(.+)
+sin marcar
+	not marked
+estado-clases.sh no respondió en 15 s, dos veces seguidas
+	estado-clases.sh didn’t answer in 15 s, twice in a row
+estado-clases.sh no arrancó
+	estado-clases.sh didn’t start
+estado-clases.sh falló: %s
+	estado-clases.sh failed: %s
+(\d+) sin audio
+	=
+»COL_EN = ("ingles", "english", "word", "verb", "term", "termino")
+	»COL_EN = ("term", "word", "concept", "verb", "english")
+»COL_ES = ("espanol", "en espanol", "spanish", "significado", "meaning", "what it asks for")
+	»COL_ES = ("meaning", "in your words", "definition", "translation", "what it asks for", "spanish")
+»asig, "apuntes", "vocabulario.md"
+	»asig, "notes", "vocabulary.md"
+»asig, "apuntes", "tarjetas.md"
+	»asig, "notes", "flashcards.md"
+»asig, "apuntes", fichero
+	»asig, "notes", fichero
+»asig, "apuntes", "*.md"
+	»asig, "notes", "*.md"
+»asig, "examenes", "*"
+	»asig, "exams", "*"
+»!= "pregunta":
+	»!= "question":
+»normal(nota).startswith("cerrado")
+	»normal(nota).startswith("closed")
+^(abierto|cerrado)\s*[—-]\s*
+	^(open|closed)\s*[—-]\s*
+^##\s+Notas\s*$(.*?)(?=^##\s|\Z)
+	^##\s+Marks\s*$(.*?)(?=^##\s|\Z)
+»["peso", "nota"]
+	»["weig", "mark"]
+»"solution" not in p and "solucion" not in p
+	»"solution" not in p
+estudio.md
+	study.md
+
+== panel/hecho.py
+UrsaOS
+	=
+JavaScript
+	=
+no encuentro el fichero
+	I can’t find the file
+esa tarea ya no está igual en el fichero: recarga el panel
+	that task isn’t the same in the file any more: reload the panel
+esa tarea ya está %s
+	that task is already %s
+el fichero estaba cambiando: prueba otra vez
+	the file was changing: try again
+^(\d{4}-\d{2}-\d{2}) \S+ \| (.+?) \| (.+?)(?: ⚠ vencido)?$
+	^(\d{4}-\d{2}-\d{2}) \S+ \| (.+?) \| (.+?)(?: ⚠ overdue)?$
+cada d[ií]a|todos los d[ií]as
+	every ?day|each day|\bdaily\b
+petición rara
+	odd request
+eso es de cada día y así lo cerrarías del todo; si ya ha terminado, díselo a Claude
+	that one is for every day, and this would close it for good; if it’s really over, tell Claude
+sin cuadrar
+	=
+»"hecha" if de == "[ ]" else "pendiente"
+	»"done" if de == "[ ]" else "open"
+»r.startswith("Hecho")
+	»r.startswith("Done")
+
+== panel/hojas.py
+^(resumen|en una hoja|lo que hay que saber|para el examen|lo que sale en el examen|formulas?\b|formulario|chuleta|puntos clave|
+	^(in short|in a nutshell|for the exam|what comes up in the exam|formulas?\b|formula sheet|
+summary|on one page|cheat ?sheet|what you need to know|key (points|formulas|ideas))
+	=
+So
+	=
+Sk
+	=
+Zs
+	=
+Mn
+	=
+Cf
+	=
+Po
+	=
+Pd
+	=
+^([①-⑳]) [\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]+ 
+	=
+Lo que hay detrás
+	What’s behind it
+Lab 
+	=
+Pr. 
+	=
+no conozco esa asignatura
+	I don’t know that subject
+^(esquema|formulario|tabla|chuleta|resumen|mapa)
+	^(sketch|formulas?|table|cheat-?sheet|summary|map|mind-?map|diagram)
+^(donde|aqui|§|slide|pag|apartado|ref|where)
+	^(where|here|§|slide|page|section|ref)
+minutos
+	minutes
+vocabulario.md
+	vocabulary.md
+tarjetas.md
+	flashcards.md
+^(tema|chapter|units?|unidad|week|laboratorio|lab|modulo|module|practica)-(\d+(?:-\d+)?)-?(.*?)(?:\.md)?$
+	^(topic|chapter|units?|week|lecture|laboratory|lab|module|practical)-(\d+(?:-\d+)?)-?(.*?)(?:\.md)?$
+»{"laboratorio": "Lab ", "lab": "Lab ", "practica": "Pr. "}
+	»{"laboratory": "Lab ", "lab": "Lab ", "practical": "Pr. "}
+»("lab", "practica")
+	»("lab", "practical")
+»"material", "propio", "*"
+	»"material", "own", "*"
+»asig, "apuntes", "*.md"
+	»asig, "notes", "*.md"
+
+== panel/ingles.py
+Mi inglés
+	My English
+<<<
+
+
+MODO INGLÉS. Quiere practicar inglés contigo (nivel «NIVEL»), y esto manda sobre lo de arriba en el idioma y en cómo acabas:
+- Contéstale en inglés sencillo y natural, de 1 a 3 frases, a lo que te dice: una conversación de verdad, no una clase. Acaba con UNA pregunta corta para que siga él.
+- Si te escribe en español, dile cómo se diría en inglés y anímale a decirlo así.
+- Si propones un cambio, la frase va en inglés y la línea CAMBIO, igual que siempre.
+- Lo que haya dicho mal no lo comentes en la respuesta: ponlo al final, cada fallo en UNA línea aparte y DOS como mucho, solo lo que de verdad suena mal
+  (ni estilo, ni comas, ni mayúsculas, ni palabras con varias opciones buenas):
+  ARREGLO {"mal": "el trozo tal cual lo ha escrito", "bien": "cómo se dice", "por": "por qué, en español y en diez palabras"}
+  Si no hay nada que corregir, ninguna línea.
+===
+
+
+ENGLISH MODE. They want to practise their English with you (level “NIVEL”), and this overrides the above on the language and on how you finish:
+- Answer in simple, natural English, 1 to 3 sentences, to what they tell you: a real conversation, not a lesson. End with ONE short question so they keep going.
+- If they write in another language, tell them how to say it in English and encourage them to say it that way.
+- If you propose a change, the sentence goes in English and the CAMBIO line, as always.
+- Don’t comment in your answer on what they got wrong: put it at the end, each mistake on ONE separate line and TWO at most, only what really sounds wrong
+  (not style, nor commas, nor capitals, nor words with several good options):
+  ARREGLO {"mal": "the bit exactly as they wrote it", "bien": "how to say it", "por": "why, in ten simple words"}
+  If there’s nothing to correct, no line at all.
+>>>
+^[ \t`*\-]*ARREGLO:?\s*(\{.*?\})[ \t`*]*$
+	=
+«NIVEL»
+	=
+^[ \t`*\-]*ARREGLO\b.*$
+	=
+¿Cómo se dice bien?
+	How do you say it properly?
+
+== panel/lectores/calendario.js
+'uso: calendario.js AAAA-MM-DD AAAA-MM-DD'
+	'usage: calendario.js YYYY-MM-DD YYYY-MM-DD'
+'permiso de Calendario denegado: Ajustes del Sistema → Privacidad y seguridad → Calendarios'
+	'Calendar permission denied: System Settings → Privacy & Security → Calendars'
+'sin acceso al Calendario (permiso de macOS)'
+	'no access to the Calendar (macOS permission)'
+
+== panel/lectores/recordatorios.js
+ERROR: Recordatorios no ha respondido
+	ERROR: Reminders hasn’t answered
+⚠ vencido
+	⚠ overdue
+`(sin fecha: ${sinFecha})`
+	`(no date: ${sinFecha})`
+'(ninguno sin fecha)'
+	'(none without a date)'
+`ERROR: no existe la lista "${lista}"`
+	`ERROR: there’s no list called "${lista}"`
+'ERROR: faltan el título o la fecha'
+	'ERROR: the title or the date is missing'
+`Creado en ${lista}: ${titulo} · ${cuando}`
+	`Created in ${lista}: ${titulo} · ${cuando}`
+'ERROR al guardar el recordatorio'
+	'ERROR saving the reminder'
+`ERROR: ${hits.length} ${hechos ? 'completados' : 'pendientes'} contienen "${texto}"; no toco nada`
+	`ERROR: ${hits.length} ${hechos ? 'completed' : 'pending'} with "${texto}"; I’m not touching anything`
+'\n  (si son copias exactas: recordatorios.js repetidos borrar)'
+	'\n  (if they’re exact copies: recordatorios.js repetidos borrar)'
+`Hecho: ${r.title.js}`
+	`Done: ${r.title.js}`
+'ERROR al guardar'
+	'ERROR saving'
+`Borrado: ${desc}`
+	`Deleted: ${desc}`
+'ERROR al borrar'
+	'ERROR deleting'
+${ok ? 'Arreglado' : 'ERROR'} (−${previas.length} aviso previo)
+	${ok ? 'Fixed' : 'ERROR'} (−${previas.length} earlier alert)
+'Ningún aviso previo que quitar'
+	'No earlier alerts to remove'
+`Reabierto: ${r.title.js}`
+	`Reopened: ${r.title.js}`
+'sin fecha' : [
+	'no date' : [
+`${g.length} copias: ${desc}`
+	`${g.length} copies: ${desc}`
+`${g.length} copias, borradas ${n}, queda 1: ${desc}`
+	`${g.length} copies, ${n} deleted, 1 left: ${desc}`
+'Sin repetidos'
+	'No duplicates'
+
+== panel/maquina.py
+Correo
+	Email
+Resumen de la mañana
+	Morning summary
+por la mañana
+	in the morning
+Borrador de mañana
+	Draft for tomorrow
+Revisión semanal
+	Weekly review
+dom 20:00
+	Sun 20:00
+Latido
+	Health check
+Bot de Telegram
+	Telegram bot
+# Correo · (\d{4}-\d{2}-\d{2})
+	# Email · (\d{4}-\d{2}-\d{2})
+(?m)^- NORMAL\|([^|\n]+)\|(.+)$
+	=
+%d que mirar
+	%d to look at
+todo bien
+	all good
+siempre
+	always
+
+== panel/momento.py
+borrador-%s.json
+	=
+ a las 
+	 at 
+Hoy
+	Today
+Apuntes
+	Notes
+Organizar
+	Organize
+Nuevo
+	New
+Vence %s%s
+	Due %s%s
+Plazo · %s
+	Deadline · %s
+A las %s, en tu calendario
+	At %s, in your calendar
+Hoy, en tu calendario
+	Today, in your calendar
+Hoy%s
+	Today%s
+Examen %s%s
+	Exam %s%s
+Examen · %s
+	Exam · %s
+%d días
+	%d days
+la asignatura
+	the subject
+\s+de\s+%s\b.*$
+	\s*(?::|\b(?:in|of|on|for))\s*%s\b.*$
+Repasar %s para el %s
+	Review %s for the %s
+^EXAMEN\b
+	=
+Examen en %d días%s
+	Exam in %d days%s
+Modo examen
+	Exam mode
+Apuntes de %s
+	Notes for %s
+%d clases sin apuntes: mejor de una tanda
+	%d classes without notes: better all in one go
+Pasar los audios al Mac
+	Bring the recordings to the Mac
+%d grabaciones siguen solo en el iPhone
+	%d recordings are still only on the iPhone
+Audios
+	Recordings
+Colocar con Claude lo que se quedó sin hacer
+	Find a new time with Claude for what didn’t get done
+%d tareas con fecha pasada, sin agobios: se recolocan juntos
+	%d tasks with a past date, no stress: you move them together
+»("hoy" if e["dias"] == 0
+	»("today" if e["dias"] == 0
+»cual.lower() if cual.isupper() else re.sub(r"^EXAMEN\b", "examen", cual)
+	»cual[:1].lower() + cual[1:]
+»e["titulo"], flags=re.I)
+	»re.sub(r"^%s\s+(?=\S)" % re.escape(nombre), "", e["titulo"], flags=re.I), flags=re.I)
+
+== panel/noticias.py
+Xataka
+	The Verge
+Genbeta
+	Ars Technica
+Applesfera
+	9to5Mac
+El País
+	MIT Technology Review
+Microsiervos
+	TechCrunch
+Claude Code
+	=
+Simon Willison
+	=
+Hugging Face
+	=
+Hacker News
+	=
+es lo que mueve UrsaOS
+	it’s what drives UrsaOS
+agentes? de ia|ai agents?|agentic|coding agents?|\bmcp\b|vibe coding
+	=
+UrsaOS va justo de esto
+	it’s exactly what UrsaOS is about
+inteligencia artificial|\bia\b|\bai\b|\bllms?\b|chatgpt|openai|gemini|machine learning|deep learning|redes? neuronal|modelos? de lenguaje|language models?|hugging face
+	artificial intelligence|\bai\b|\bllms?\b|chatgpt|openai|gemini|machine learning|deep learning|neural networks?|language models?|hugging face
+va de IA
+	it’s about AI
+python|swift(ui)?\b|github|programador(es|as?)?\b|programar\b|lenguajes? de programacion|programming|codigo abierto|open[- ]source|desarrollador(es)?|developers?|\bapis?\b
+	python|swift(ui)?\b|github|programmers?\b|programming|\bcoding\b|open[- ]source|developers?|\bapis?\b
+para tus proyectos
+	for your projects
+\bmac(os|book| mini)?\b|iphone|\bios\b|xcode
+	=
+es lo que usas
+	it’s what you use
+vulnerabilidad|ciberataque|phishing|malware|security flaw|data breach
+	vulnerabilit|cyber ?attack|phishing|malware|security flaw|data breach
+por si te afecta
+	in case it affects you
+noticias: un tema es [nombre, emoji, puntos, palabras, porqué]; se salta %s
+	noticias: a topic is [name, emoji, points, words, why]; skipped %s
+noticias: una fuente es [nombre, https://…, true si está en español]; se salta %s
+	noticias: a source is [name, https://…, true if it’s in your language]; skipped %s
+\bofertas?\b|\bchollos?\b|rebaj|black friday|mejor precio|\bdescuento|horoscopo|loteria|sorteo|por menos de|cupon
+	\bdeals?\b|\bdiscounts?\b|black friday|best price|\bsave \$|horoscope|lottery|giveaway|\bfor under\b|coupon|% off
+<!ENTITY
+	=
+<!DOCTYPE
+	=
+no parece una lista de noticias
+	it doesn’t look like a news feed
+Claude Code %s: %s
+	=
+versión nueva
+	new version
+User-Agent
+	=
+Mozilla/5.0 (compatible; lector-rss/1.0)
+	Mozilla/5.0 (compatible; rss-reader/1.0)
+Accept
+	=
+application/rss+xml, application/atom+xml, application/xml, text/xml
+	=
+noticias: %s: %s
+	=
+ninguna contesta
+	none of them answers
+en %.1f s
+	in %.1f s
+de %s · %d titulares · fallan: %s · anda con: %s
+	from %s · %d headlines · failing: %s · busy with: %s
+https://www.xataka.com/tag/inteligencia-artificial/rss2.xml
+	https://www.theverge.com/rss/index.xml
+https://www.genbeta.com/index.xml
+	https://feeds.arstechnica.com/arstechnica/index
+https://www.applesfera.com/index.xml
+	https://9to5mac.com/feed/
+https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada
+	https://www.technologyreview.com/feed/
+https://www.microsiervos.com/index.xml
+	https://techcrunch.com/feed/
+»releases.atom", False
+	»releases.atom", True
+»simonwillison.net/atom/everything/", False
+	»simonwillison.net/atom/everything/", True
+»huggingface.co/blog/feed.xml", False
+	»huggingface.co/blog/feed.xml", True
+»news.ycombinator.com/rss", False
+	»news.ycombinator.com/rss", True
+agente|ursa|mcp|automati
+	agent|ursa|mcp|automat
+python|swift|\bapp\b|codigo|script|github
+	python|swift|\bapp\b|\bcode\b|script|github
+\bia\b|inteligencia
+	\bai\b|intelligence
+»"bajadas" if
+	»"downloaded" if
+ninguna
+	none
+
+== panel/nucleo.py
+lunes martes miércoles jueves viernes sábado domingo
+	Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+%s.%d.tmp
+	=
+%s curso.json: no se puede leer (%s); sigue el cuatrimestre de antes
+	%s curso.json: it can’t be read (%s); the previous term stays
+ene feb mar abr may jun jul ago sep oct nov dic
+	Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre
+	January February March April May June July August September October November December
+^(?:\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b|(?:el|lun|mar|mi[eé]|jue|vie|s[aá]b|dom) \d
+	^(?:\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b|(?:on|mon|tue|wed|thu|fri|sat|sun) \d
+|movid[ao]\b|de las \d|del \d)
+	|moved\b|from \d|it was \d)
+\b(?:%s)[/:]|\bmi diario\b|\bdiario de hoy\b
+	\b(?:%s)[/:]|\bmy diary\b|\btoday.?s diary\b
+\b(?:medic[oa]s?\b|medicament|medicinas\b|doctor|psic|psiq|terap|analitic|analisis de (?:sangre|orina)|dentist|ginec|urolog|dermat|hospital|urgencias
+	\b(?:medic(?:al|ine|ation)|doctor|psych|therap|blood test|urine test|dentist|gyna?ec|urolog|dermat|hospital|emergency room
+|receta|pastilla|tratamiento|vacuna|banco\b(?! de )|nomina|transferencia|prestamo|hipoteca|deuda|multa\b|abogad)
+	|prescription|\bpills?\b|treatment|vaccin|\bbank\b|payslip|payroll|wire transfer|\bloans?\b|mortgage|\bdebts?\b|parking ticket|speeding ticket|lawyer|solicitor|attorney)
+Algo personal (míralo en el panel)
+	Something personal (see it in the panel)
+»["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+	»["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+»"skills", "organizar", "scripts"
+	»"skills", "organize", "scripts"
+»"00-general", "RECORDATORIOS.md"
+	»"00-general", "DEADLINES.md"
+»"00-general", "HISTORIAL.md"
+	»"00-general", "HISTORY.md"
+estudio.md
+	study.md
+»return "hoy"
+	»return "today"
+»return "mañana"
+	»return "tomorrow"
+»c[1].lower() == "fecha"
+	»c[1].lower() == "date"
+»{"el", "la", "los", "las", "de", "del", "en", "por", "y", "a", "con", "para", "un", "una"}
+	»{"the", "a", "an", "of", "in", "on", "at", "for", "and", "to", "with", "by", "is", "my"}
+<<<
+»("entregad", "enviad", "leid", "hech", "bajad", "sacad", "preguntad", "resuelt",
+           "cerrad", "comprobad", "subid", "decidid", "contestad", "confirmad", "apuntad")
+===
+»("handed in", "submitted", "sent", "done", "finished", "downloaded", "printed", "asked", "solved",
+           "closed", "checked", "uploaded", "decided", "answered", "confirmed", "noted")
+>>>
+
+== panel/orden.py
+sin estudi
+	no study
+El panel aún no ha calculado nada. ¿Está en marcha?
+	The panel hasn’t worked anything out yet. Is it running?
+⚠️ Datos de hace %s: el panel no se está actualizando.
+	⚠️ Data from %s ago: the panel isn’t updating.
+▶️ Ahora: %s (hasta las %s)
+	▶️ Now: %s (until %s)
+   No puedo ver tu calendario: en la app, en Hoy, te digo cómo se arregla
+	   I can’t see your calendar: in the app, in Today, I tell you how to fix it
+   Nada más con hora
+	   Nothing else with a time
+Por orden:
+	In order:
+Se quedó atrás:
+	Left behind:
+  · %s, bloque %d: %s
+	  · %s, block %d: %s
+Exámenes: 
+	Exams: 
+%s en %d días
+	%s in %d days
+Dime qué no te sale. Por ejemplo: ursa duda cuándo una matriz es diagonalizable
+	Tell me what you’re stuck on. For example: ursa question when is a matrix diagonalizable
+No lo encuentro en tus apuntes.
+	I can’t find it in your notes.
+No sale tal cual. Lo más parecido:
+	Not in those words. The closest:
+ · 💡 aquí ya te costó
+	 · 💡 this was hard for you before
+🎓 %s · examen en %d días (%s) · %d de %d bloques hechos
+	🎓 %s · exam in %d days (%s) · %d of %d blocks done
+Se quedó atrás
+	Left behind
+Toca
+	Next
+bloque %d, 
+	block %d, 
+   🔒 Hay un simulacro sin hacer. Ni el enunciado ni la solución se abren ni se comentan antes.
+	   🔒 There’s a mock exam still to do. Neither the paper nor the solution gets opened or talked about before then.
+No tengo un plan de examen%s.
+	There’s no exam plan%s.
+   Tipos de ejercicio: 🟢 %d solos · 🟡 %d casi · 🔴 %d no · ⬜ %d sin ver
+	   Exercise types: 🟢 %d on your own · 🟡 %d almost · 🔴 %d no · ⬜ %d not seen
+   Falla en los tests:
+	   Missed in the tests:
+Dime cuánto rato, entre 10 y 300 minutos.
+	Tell me how long, between 10 and 300 minutes.
+El Calendario no contesta: no sé qué ratos tienes libres.
+	The Calendar isn’t answering: I don’t know when you’re free.
+· %s, de %s a %s
+	· %s, from %s to %s
+🕳️ Ratos de %s:
+	🕳️ Slots of %s:
+No hay ningún rato de %s en los próximos días.
+	There’s no free slot of %s in the next few days.
+Puedo darte el de hoy, el de ayer o el de la semana: ursa parte ayer
+	I can give you today’s, yesterday’s or the week’s: ursa report yesterday
+Esta carpeta es privada: de aquí no sale nada.
+	This folder is private: nothing leaves it.
+Dime qué ha cambiado.
+	Tell me what has changed.
+sin apuntar
+	not written down
+No he podido escribir en el buzón del organizador.
+	I couldn’t write to the organizer’s inbox.
+🧭 El organizador lo verá: %s
+	🧭 The organizer will see it: %s
+%s %s, bloque %s · %s
+	%s %s, block %s · %s
+No lo he apuntado: 
+	I didn’t save it: 
+📝 Apuntado. El organizador lo coloca en su sitio.
+	📝 Saved. The organizer puts it where it belongs.
+No sé qué es «%s».
+	I don’t know what “%s” is.
+🧭 No está claro: cuéntaselo al organizador (%s) y él te dice.
+	🧭 It’s not clear: tell the organizer (%s) and it’ll sort it out.
+   Carpeta: %s
+	   Folder: %s
+quién
+	=
+¿Qué? Por ejemplo: ursa %s \"…\"
+	What? For example: ursa %s \"…\"
+Dime la asignatura y el número del bloque: ursa %s algebra 3
+	Tell me the subject and the block number: ursa %s algebra 3
+área
+	=
+No sé qué es «%s». Con «ursa» a secas te digo todo lo que sé hacer.
+	I don’t know what “%s” is. With just “ursa” I tell you everything I can do.
+No conozco esa asignatura. Están: %s.
+	I don’t know that subject. There are: %s.
+»("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
+	»("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+»{-1: "ayer", 0: "hoy", 1: "mañana"}
+	»{-1: "yesterday", 0: "today", 1: "tomorrow"}
+%d/%m
+	%-d %b
+»" a las " + b["hora"]
+	»" at " + b["hora"]
+ de 
+	 for 
+»a[0].lower() if a else "ayuda"
+	»a[0].lower() if a else "help"
+»("ayuda", "-h", "--help", "help")
+	»("help", "-h", "--help")
+»("novedad", "apunta", "idea", "fallo", "quien", "quién")
+	»("update", "note", "idea", "bug", "who")
+»que == "novedad"
+	»que == "update"
+»que == "apunta"
+	»que == "note"
+<<<
+»que in ("idea", "fallo"):
+        return buzon_(que, texto)
+===
+»que in ("idea", "bug"):
+        return buzon_({"bug": "fallo"}.get(que, que), texto)
+>>>
+»que in ("quien", "quién"):
+	»que == "who":
+»que in ("hecho", "deshecho"):
+	»que in ("done", "undone"):
+»int(resto[-1]), que == "hecho")
+	»int(resto[-1]), que == "done")
+»que in ("asignatura", "area", "área", "calendario"):
+	»que in ("subject", "area", "calendar"):
+»if que == "asignatura":
+	»if que == "subject":
+»if que == "calendario":
+	»if que == "calendar":
+<<<
+»que == "parte":
+        return parte_de(nucleo.normal(texto) or "hoy", t)
+===
+»que == "report":
+        return parte_de({"": "hoy", "today": "hoy", "yesterday": "ayer", "week": "semana"}.get(nucleo.normal(texto), texto), t)
+>>>
+»que == "cupo"
+	»que == "quota"
+»que == "duda"
+	»que == "question"
+»que not in ("hoy", "examen", "hueco")
+	»que not in ("today", "exam", "gap")
+»que == "hoy":
+	»que == "today":
+»que == "examen":
+	»que == "exam":
+<<<
+»k in ("discreta", "privada"):
+            op["privacidad"] = k
+===
+»k in ("discreet", "private"):
+            op["privacidad"] = {"discreet": "discreta", "private": "privada"}[k]
+>>>
+<<<
+»k == "estudios":
+            op[k] = True
+===
+»k == "studies":
+            op["estudios"] = True
+>>>
+<<<
+»k in ("emoji", "palabras", "sala", "carpeta") and i + 1 < len(a):
+            op[k] = a[i + 1]
+===
+»k in ("emoji", "words", "room", "folder") and i + 1 < len(a):
+            op[{"words": "palabras", "room": "sala", "folder": "carpeta"}.get(k, k)] = a[i + 1]
+>>>
+<<<
+
+UrsaOS desde la terminal, y para el Claude de cualquier carpeta (25 dic 2026).
+
+  ursa hoy                        qué toca ahora, lo de hoy por orden y lo que se quedó atrás
+  ursa examen [asignatura]        los días que faltan, el bloque que toca, lo que falla y los repasos
+  ursa hueco [minutos] [asig.]    los próximos ratos libres de tu calendario (con asignatura, antes de su examen)
+  ursa parte [ayer|semana]        lo que has hecho hoy, ayer o esta semana, listo para mandárselo a alguien
+  ursa hecho <asignatura> <n>     pone el ✓ de ese bloque en su plan (y «ursa deshecho», lo quita)
+  ursa novedad <qué> [dónde está] una línea para el organizador, con su formato
+  ursa apunta <texto>             a la captura rápida; el organizador lo coloca luego
+  ursa quien <lo que sea>         qué carpeta lo lleva
+  ursa duda <lo que no te sale>   en qué apunte está, con tus palabras; si dices «en álgebra», solo mira ahí primero
+  ursa cupo                       cuánto te queda de Claude y cuándo se renueva
+  ursa idea|fallo <texto>         al buzón de UrsaOS
+
+Para cambiar cómo está montado:
+
+  ursa asignatura <nombre>        su carpeta, y que la app la reconozca
+  ursa area <nombre> <para qué>   una carpeta con su habitación: --emoji 🥕 --palabras "huerto, riego" --sala taller --carpeta personal/huerto
+                                  --discreta (se ve que existe, no lo que hay) o --privada (UrsaOS no la mira nunca)
+  ursa calendario <nombre> <qué>  si es de clase, uni, personal, familia o festivo
+
+Lee lo que el panel ya tiene calculado, así que contesta al momento y no gasta cupo. Escribe solo lo que se le pide. Lo de las áreas
+privadas no sale nunca, y desde una de ellas no se manda nada fuera.
+
+===
+
+UrsaOS from the terminal, and for the Claude of any folder (25 Dec 2026).
+
+  ursa today                       what’s next, today in order and what was left behind
+  ursa exam [subject]              the days left, the next block, what you keep missing and the reviews
+  ursa gap [minutes] [subject]     the next free slots in your calendar (with a subject, before its exam)
+  ursa report [yesterday|week]     what you’ve done today, yesterday or this week, ready to send to someone
+  ursa done <subject> <n>          ticks that block off in its plan (and “ursa undone” takes the tick away)
+  ursa update <what> [where]       a line for the organizer, in its own format
+  ursa note <text>                 to the quick notes; the organizer files it later
+  ursa who <whatever>              which folder looks after it
+  ursa question <what stumps you>  which of your notes has it, in your own words; say “in algebra” and it looks there first
+  ursa quota                       how much Claude you have left and when it renews
+  ursa idea|bug <text>             to the UrsaOS suggestion box
+
+To change how it’s set up:
+
+  ursa subject <name>              its folder, and the app recognizes it
+  ursa area <name> <what for>      a folder with its own room: --emoji 🥕 --words "garden, watering" --room workshop --folder personal/garden
+                                   --discreet (you can see it’s there, not what’s in it) or --private (UrsaOS never looks at it)
+  ursa calendar <name> <kind>      whether it’s for class, uni, personal, family or holidays
+
+It reads what the panel has already worked out, so it answers straight away and doesn’t use any quota. It only writes what you ask for. Anything
+from the private areas never comes out, and nothing is sent anywhere from one of them.
+
+>>>
+
+== panel/organizador.py
+%s.%d.tmp
+	=
+"type":"text"
+	=
+^## Ten en cuenta\s*\n(.*?)(?=^## |\Z)
+	^## Keep in mind\s*\n(.*?)(?=^## |\Z)
+dijo que sí: ya está hecho
+	said yes: it’s already done
+dijo que no
+	said no
+lo hizo y lo deshizo
+	did it and undid it
+[chat] Desde la última vez, %s te ha escrito por Telegram o la app. Eras tú: tenlo en cuenta y no se lo vuelvas a preguntar.
+	[chat] Since last time, %s has written to you on Telegram or in the app. That was you: keep it in mind and don’t ask again.
+ Lo que pone «ya está hecho», está en Apple y en los ficheros.
+	 Whatever says “it’s already done” is in Apple and in the files.
+- %s · %s: %s\n  Tú: %s
+	- %s · %s: %s\n  You: %s
+  (propuesto: %s. %s)
+	  (proposed: %s. %s)
+aún no ha contestado
+	hasn’t answered yet
+organizador.md
+	organizer.md
+novedades.md
+	updates.md
+
+== panel/parte.py
+Terminado: 
+	Finished: 
+Semana del %s al %s
+	Week from %s to %s
+no sé de cuándo
+	I don’t know when you mean
+- y %d más
+	- and %d more
+Estudio: 
+	Study: 
+Nada apuntado.
+	Nothing noted down.
+»("%s %s" % (nucleo.DIAS_LARGOS[desde.weekday()], largo(desde))).capitalize()
+	»"%s %s" % (nucleo.DIAS_LARGOS[desde.weekday()], largo(desde))
+%d de %s
+	%d %s
+cambio
+	change
+
+== panel/repasar.py
+lun mar mié jue vie sáb dom
+	Mon Tue Wed Thu Fri Sat Sun
+sale siempre|siempre el problema|for sure|cae siempre|casi todos los|(?<![\d,.])\d(?: \+ \d)? puntos\b
+	always comes up|always the problem|for sure|every exam|almost every|(?<![\d,.])\d(?: \+ \d)? points?\b
+muy (?:de|t[ií]pico)|quite common|lo m[aá]s de examen|🎯
+	very (?:common|likely|typical)|quite common|exam favou?rite|🎯
+(?:^|\W)poco\b|no entra|no ha ca[ií]do
+	(?:^|\W)rarely\b|not in the exam|never comes? up|hasn.?t come up
+(?:examen|final|test|parcial|partial)(?: \w+)? (?:el |del )?(?:\w{3} )?\d{1,2} \w{3}\b
+	(?:exam|final|test|midterm)(?: \w+)? (?:on |of )?(?:\w{3} )?\d{1,2} \w{3}\b
+\b(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b
+	\b(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b
+\b(\d{1,2}) de (\d{1,2})\b
+	\b(\d{1,2}) (?:out )?of (\d{1,2})\b
+^\| *Estado *\|
+	^\| *Status *\|
+cae mucho
+	it comes up a lot
+suele caer
+	it usually comes up
+cae poco
+	it rarely comes up
+%s y llevas %d días sin tocarlo
+	%s and you haven’t touched it for %d days
+ y aún se atasca
+	 and you still get stuck
+ y está por ver
+	 and you haven’t seen it yet
+ y casi te sale
+	 and you’ve almost got it
+ y ya te sale: un repaso
+	 and you’ve got it: a quick review
+nada\b|por (?:hacer|decidir)
+	nothing\b|(?:to|not) (?:do|be decided|decided)
+\b(paso|bloque)s? (\d+)\b
+	\b(step|block)s? (\d+)\b
+^\*\*Examen:\*\* *(\d{4}-\d\d-\d\d)
+	^\*\*Exam:\*\* *(\d{4}-\d\d-\d\d)
+^## ▶️ Hoy toca *\n+(.+)
+	^## ▶️ Today *\n+(.+)
+\**(?:pendiente de antes|despu[eé]s)\b
+	\**(?:left over from before|after that)\b
+hoy, según tu plan
+	today, according to your plan
+mañana, según tu plan
+	tomorrow, according to your plan
+%s, según tu plan
+	%s, according to your plan
+se quedó pendiente %s
+	left over from %s
+No hay exámenes en %d días con mapa de estudio.
+	No exams in the next %d days with a study map.
+%s — %s, en %d días
+	%s — %s, in %d days
+Sin mapa de estudio.
+	No study map.
+»("practicar", "apuntes")
+	»("practi", "notes")
+el %s %d
+	on %s %d
+     practicar: 
+	     practise: 
+     luego: 
+	     then: 
+»and "soluciones" not in f
+	»and "solutions" not in f
+estudio.md
+	study.md
+
+== panel/rutas.py
+vacío
+	empty
+petición rara
+	odd request
+no conozco esa asignatura
+	I don’t know that subject
+Claude ha tardado demasiado: prueba otra vez
+	Claude took too long: try again
+Claude no ha podido contestar ahora
+	Claude couldn’t answer just now
+Claude no ha podido ordenarlo ahora
+	Claude couldn’t put it in order just now
+Eso ya no está donde estaba. Mira otra vez la semana
+	That isn’t where it was any more. Look at the week again
+esa pregunta ya ha pasado
+	that question has passed
+esa pregunta ya no está
+	that question is gone
+Ya lo estoy ordenando
+	I’m already putting it in order
+
+== panel/servidor.py
+UrsaOS
+	=
+X-Ursa-Token
+	=
+X-Ursa-Cartero
+	=
+petición rara
+	odd request
+Host
+	=
+Origin
+	=
+Sec-Fetch-Site
+	=
+Content-Type
+	=
+application/json; charset=utf-8
+	=
+Cache-Control
+	=
+Content-Length
+	=
+no permitido
+	not allowed
+import servidor
+	=
+%s hay código nuevo pero no arranca, sigo con el de antes: %s
+	%s there’s new code but it doesn’t start, I’m staying with the old one: %s
+%s hay código nuevo: vuelvo a arrancar
+	%s there’s new code: starting again
+El puerto %d ya está en uso: ¿el panel ya estaba abierto?
+	Port %d is already in use: was the panel already open?
+UrsaOS · el panel, en http://127.0.0.1:%d  (Ctrl+C para pararlo)
+	UrsaOS · the panel, at http://127.0.0.1:%d  (Ctrl+C to stop it)
+
+== panel/sesiones.py
+Claude
+	=
+local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+	=
+%s.%d.tmp
+	=
+Library
+	=
+Application Support
+	=
+no puedo leer las sesiones de la app de Claude
+	I can’t read the Claude app’s sessions
+Sin título
+	Untitled
+otros proyectos
+	other projects
+lo demás que tienes a medias
+	everything else you have halfway
+hace %d días
+	%d days ago
+✅ Ninguna sesión espera nada de ti (%d abiertas).
+	✅ No session is waiting for you (%d open).
+🙋 Te esperan %d:
+	🙋 %d waiting for you:
+🗃️ Terminadas y sin tocar, se pueden archivar: 
+	🗃️ Finished and untouched, they can be archived: 
+⏱️ Hoy con Claude, unas %s: %s
+	⏱️ Today with Claude, about %s: %s
+»{0: "hoy", 1: "ayer"}
+	»{0: "today", 1: "yesterday"}
+uni|escuela|clase|estudi|apunte|curso|libro|tesis
+	uni|college|school|class|stud|notes|course|book|thesis
+coche|moto|taller|garaje|bici
+	cars?\\b|motor|garage|bike
+deport|gym|gimnas|entren|judo|futbol
+	sport|gym|training|judo|football|soccer|fitness
+salud|medic|dieta
+	health|medic|diet
+econom|dinero|banco|finanz|factura|gasto
+	econom|money|bank|financ|invoice|expense|budget
+trabajo|laboral|empleo|client|empresa
+	work|jobs?\\b|career|client|company|business
+mente|diario|personal|casa|familia
+	mind|diary|journal|personal|home|family
+proyecto|codigo|app|web|dev|software|bot
+	project|code|app|web|dev|software|bot
+
+== panel/simulacros.py
+\b(\d{1,2})\s*h\b(?:\s*(\d{1,2})\b)?|\b(\d{2,3})\s*min\b
+	=
+\b(\d{1,3}) (?:puntos|preguntas)\b
+	\b(\d{1,3}) (?:points|marks|questions)\b
+reparto del tiempo:\W*(.+?)(?:\.\s|\.$|\n\s*\n|\n\d+\.|\Z)
+	how to split the time:\W*(.+?)(?:\.\s|\.$|\n\s*\n|\n\d+\.|\Z)
+([^·\n]+?)\s+(\d{1,3})(?:\s*min)?\s*(?=·|$)
+	=
+\d{4}-\d\d-\d\d-simulacro.*final
+	\d{4}-\d\d-\d\d-mock.*final
+\bcon (?:los |tus |sus )?apuntes\b
+	\bwith (?:your |their |my |the )?notes\b
+^##\s+[^\n]*simulacro[^\n]*\n(.*?)(?=^##\s|\Z)
+	^##\s+[^\n]*\bmock\b[^\n]*\n(.*?)(?=^##\s|\Z)
+\]\((examenes/[^)#\s]+)
+	\]\((exams/[^)#\s]+)
+soluc|solution|resuelt|answer|clave
+	solution|solved|answer|\bkey\b
+»f != "LEEME.md" and f != "README.md"
+	»f != "README.md"
+LEEME.md
+	README.md
+enunciado|exam
+	paper|exam|questions
+examenes
+	exams
+»"simulacro" in nucleo.normal
+	»"mock" in nucleo.normal
+
+== panel/ventanas.py
+no conozco esa asignatura
+	I don’t know that subject
+fecha no válida
+	invalid date
+fuera de rango
+	out of range
+mes no válido
+	invalid month
+--since=%d.weeks
+	=
+revision-%s.md
+	=
+
+== panel/vida.py
+no encuentro proyectos-ideas.md
+	I can’t find the ideas file
+Prioridad\s+para\s+documentar\s+bien:(.+?)(?:\n\s*\n|\Z)
+	Priority\s+to\s+write\s+up:(.+?)(?:\n\s*\n|\Z)
+ya trasteado
+	already tinkered with
+idea nueva
+	new idea
+Bien|Ha ido bien
+	Good|It went well
+Cost[oó]|Me ha costado
+	Hard|It was hard
+Mejorar|A mejorar
+	Improve|To improve
+^\s*a las (\d{1,2})[:.](\d{2}),?\s*
+	^\s*at (\d{1,2})[:.](\d{2}),?\s*
+--since=%s 00:00
+	=
+»("repo", "gist", "write-up", "subir", "reconstruir")
+	»("repo", "gist", "write-up", "publish", "rebuild")
+»== "cosa":
+	»== "thing":
+»normal(c[0]) == "fecha"
+	»normal(c[0]) == "date"

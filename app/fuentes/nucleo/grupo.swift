@@ -377,7 +377,7 @@ enum Grupo {
         ),
         barras = regla(#"(?<![\d./:-])(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?(?![\d/.-])"#),
         semana = regla(
-            #"\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado|sunday|monday|tuesday|wednesday|thursday|friday|saturday|(?:lun|mar|mie|jue|vie|sab|dom)\b\.?(?! de))(?: dia)?"#
+            #"\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado|sunday|monday|tuesday|wednesday|thursday|friday|saturday|(?:lun|mar|mie|jue|vie|sab|dom)\b\.?(?! de)|(?:mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b\.?(?= (?:the )?\d))(?: dia)?"#
                 + #"(?: (?:the )?(\d{1,2})(?:st|nd|rd|th)?\b(?![:.]\d))?"#),
         elDia = regla(
             #"\b(?:el dia|dia|el|para el|on the) (\d{1,2})(?:st|nd|rd|th)?\b(?![:.,]\d|\s*(?:de la|h\b|%|/|puntos|ejercicios|hojas|temas))"#
@@ -391,7 +391,10 @@ enum Grupo {
 
     /// Cuándo es lo que dice un mensaje, contado desde el día en que se escribió. true si lleva hora.
     static func fecha(_ texto: String, desde t: Date) -> (Date, Bool)? {
-        let s = Texto.normal(texto).replacingOccurrences(of: "pasado manana", with: "pasadomanana"), n = s as NSString,
+        let
+            s = Texto.normal(texto).replacingOccurrences(
+                of: #"\bpasado manana\b|\b(?:the )?day after tomorrow\b"#, with: "pasadomanana", options: .regularExpression),
+            n = s as NSString,
             todo = NSRange(location: 0, length: n.length)
         let g = { (m: NSTextCheckingResult, i: Int) -> String? in
             m.range(at: i).location == NSNotFound ? nil : n.substring(with: m.range(at: i))
@@ -430,7 +433,8 @@ enum Grupo {
             }.first { $0 >= hoy }
         }
         if dia == nil, let m = semana.firstMatch(in: s, range: todo),
-            let k = dias.firstIndex(where: { $0.hasPrefix(g(m, 1)!.prefix(6)) }) ?? diasEn.firstIndex(of: g(m, 1)!)
+            let dicho = g(m, 1).map({ $0.replacingOccurrences(of: ".", with: "") }),  // «sáb. 16»
+            let k = dias.firstIndex(where: { $0.hasPrefix(dicho.prefix(6)) }) ?? diasEn.firstIndex(where: { $0.hasPrefix(dicho.prefix(3)) })
         {
             if let d = g(m, 2).flatMap({ Int($0) }), let x = suelto(d), Fechas.cal.component(.weekday, from: x) == k + 1 {
                 dia = x

@@ -48,6 +48,7 @@ extension Pruebas {
             ("el martes 12 de 12:00 a 13:00", "2027-01-12 12:00"),
             ("para el 15/1", "2027-01-15"), ("15/01/2027 a las 10h", "2027-01-15 10:00"), ("el 9 de febrero", "2027-02-09"),
             ("el 3 de enero", "2027-01-03"),
+            ("sáb. 16", "2027-01-16"), ("the day after tomorrow at 9", "2027-01-08 09:00"), ("Thu 14 at 9:00", "2027-01-14 09:00"),
             ("Jan 22nd, 11:59 pm", "2027-01-22 23:59"), ("next Monday at 10am", "2027-01-11 10:00"), ("tomorrow", "2027-01-07"),
             ("los viernes de 9 a 11", "2027-01-08 09:00"),
             ("a las 9 de la mañana del lunes", "2027-01-11 09:00"), ("mañana por la mañana", "2027-01-07"),

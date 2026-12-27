@@ -191,7 +191,7 @@ def marcar(asig, bid, hecho, hoy=None):
             corte = fila.rstrip("|").rindex("|") + 1 if fila.endswith("|") else None
             if corte is None:
                 return False, "la fila del plan no está como espero"
-            fecha = "app, %d %s" % (hoy.day, [k for k, v in repasar.MESES.items() if v == hoy.month][0])
+            fecha = "app, %d %s" % (hoy.day, nucleo.MES[hoy.month - 1])
             nuevo = "" if not si else "✓ (%s)" % fecha if len(si) == len(misma) else "✓ %s (%s)" % (", ".join(str(x["n"]) if x["n"] else RESTO for x in si), fecha)
             L[b["linea"]] = "%s %s |" % (fila[:corte], nuevo) if nuevo else fila[:corte] + " |"
             _copia(ruta, asig, hoy)

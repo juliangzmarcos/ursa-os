@@ -1,0 +1,11 @@
+[
+ {"carpeta": "studies", "letrero": "Studies", "emoji": "🎓", "para": "studying, notes, exams and assignments", "sala": "biblioteca", "palabras": ["study", "studi", "notes", "exam", "class", "exercise", "homework", "subject", "teacher", "lecture", "assignment"]},
+ {"carpeta": "projects", "letrero": "Projects", "emoji": "🛠️", "para": "what you’re building", "sala": "taller", "palabras": ["project", "code", "coding", "program", "repo", "website"]},
+ {"carpeta": "work", "letrero": "Work", "emoji": "💼", "para": "work, clients and meetings", "sala": "despacho", "palabras": ["work", "job", "meeting", "client", "boss", "resume", "linkedin", "interview"]},
+ {"carpeta": "personal/health", "letrero": "Health", "emoji": "🩺", "para": "doctors, medicines and how your health is", "sala": "enfermeria", "privacidad": "discreta", "palabras": ["health", "doctor", "medic", "pill", "dentist", "physio", "blood test", "sleep"]},
+ {"carpeta": "personal/money", "letrero": "Money", "emoji": "💶", "para": "spending, saving and paperwork", "sala": "banco", "privacidad": "privada", "palabras": ["money", "spend", "spent", "saving", "bank", "invoice", "budget", "taxes"]},
+ {"carpeta": "personal/sport", "letrero": "Sport", "emoji": "🏋️", "para": "training and routines", "sala": "gimnasio", "palabras": ["sport", "training", "gym", "running", "weights", "routine", "workout"]},
+ {"carpeta": "personal/home", "letrero": "Home", "emoji": "🏠", "para": "the home, shopping and repairs", "sala": "salon", "palabras": ["home", "house", "apartment", "shopping", "groceries", "mortgage", "repair", "plumber"]},
+ {"carpeta": "personal/car", "letrero": "Car", "emoji": "🚗", "para": "the car", "sala": "garaje", "palabras": ["the car", "my car", "garage", "mechanic", "car insurance", "parking"]},
+ {"carpeta": "personal/mind", "letrero": "Mind", "emoji": "🧠", "para": "how you feel", "sala": "salon", "privacidad": "privada", "palabras": ["i feel", "mood", "anxi", "overwhelm", "stressed"]}
+]

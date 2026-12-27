@@ -1,0 +1,17 @@
+{
+ "nombre": "For everyone",
+ "emoji": "🧭",
+ "frase": "The day, the week and your folders",
+ "siempre": true,
+ "areas": ["work", "personal/home", "personal/health"],
+ "skills_en": "organizador",
+ "skills": {
+  "organize": "what to do now, the week and what didn’t get done",
+  "end-of-day": "what you’ve done and the first thing for tomorrow, in five minutes",
+  "new-area": "a new folder, with its instructions and its own room",
+  "new-skill": "turning something you repeat into a skill"
+ },
+ "empezar": [
+  {"titulo": "Tell your organizer what you have this week", "detalle": "It sets up your schedule and your lists by asking you.", "en": "organizador", "dile": "Hi! I’ve just installed UrsaOS. Ask me what I have on this week and help me get organized."}
+ ]
+}

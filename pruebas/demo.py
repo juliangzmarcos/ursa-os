@@ -121,8 +121,9 @@ def eventos(hoy):
 def plan(hoy, examen, bloques):
     """Un plan de examen, como los que escribe Claude: la tabla de días y la de los bloques."""
     corto = lambda n: (lambda d: "%d %s" % (d.day, "ene feb mar abr may jun jul ago sep oct nov dic".split()[d.month - 1]))(hoy + timedelta(days=n))
-    return "# Plan\n**Examen:** %s\n\n| Día | Hora | Bloque | Tiempo | ✓ |\n|---|---|---|---|---|\n%s\n\n| # | Bloque | Tiempo |\n|---|---|---|\n%s\n" % (
-        (hoy + timedelta(days=examen)).strftime("%Y-%m-%d"), "\n".join("| %s | %s | **%d** · %s | %d min | %s |" % (corto(d), h, i, q, m, "✓" if si else "") for i, (d, h, q, m, si) in enumerate(bloques, 1)),
+    i, toca = next((i, b) for i, b in enumerate(bloques, 1) if b[0] >= 0 and not b[4])
+    return "# Plan\n**Examen:** %s\n\n## ▶️ Hoy toca\n\n**Bloque %d** · %s, %s\n\n| Día | Hora | Bloque | Tiempo | ✓ |\n|---|---|---|---|---|\n%s\n\n| # | Bloque | Tiempo |\n|---|---|---|\n%s\n" % (
+        (hoy + timedelta(days=examen)).strftime("%Y-%m-%d"), i, corto(toca[0]), toca[1], "\n".join("| %s | %s | **%d** · %s | %d min | %s |" % (corto(d), h, i, q, m, "✓" if si else "") for i, (d, h, q, m, si) in enumerate(bloques, 1)),
         "\n".join("| **%d** | %s | %d min |" % (i, q, m) for i, (_, _, q, m, _) in enumerate(bloques, 1)))
 
 
@@ -184,7 +185,7 @@ def ser_ada(carpeta):
         return datos, sesiones, nucleo
     fichas = [dict(x, cwd=os.path.expanduser(x["cwd"])) for x in mesas(hoy)]
     sesiones.fichas = lambda *a, **k: fichas
-    sesiones.bandeja = lambda *a, **k: {"esperan": [{"id": "demo-2", "area": "telescopio", "emoji": "🔭", "titulo": "Elegir el espejo", "pide": "¿De 15 o de 20 cm?", "hace": "hace 25 min"}], "cerrables": []}
+    sesiones.bandeja = lambda *a, **k: {"esperan": [{"id": "demo-2", "area": "telescopio", "emoji": "🔭", "titulo": "Elegir el espejo", "pide": "¿De 15 o de 20 cm?", "hace": "hace 25 min", "dias": 0}], "cerrables": []}
     hace = lambda n: (hoy - timedelta(days=n)).strftime("%Y-%m-%d")
     repos = [{"nombre": n, "area": "proyectos", "ruta": "proyectos/" + n, "cambios": c, "ultimo": hace(d), "mensaje": m, "github": g, "remoto": g} for n, c, d, m, g in (
         ("telescopio", 2, 0, "Medidas del tubo y lista de piezas", True), ("cuaderno-de-rutas", 0, 4, "Mapa con las vías del cañón", True), ("franjas", 0, 12, "Dibuja el patrón de una red de difracción", False))]

@@ -14,7 +14,7 @@ struct Evento: Identifiable, Equatable {
         calendario = j["calendario"].s; repite = j["repite"].b; deSerie = j["tipo"].s
         crudo = j["titulo_corto"].s.isEmpty ? j["titulo"].s : j["titulo_corto"].s
         // El panel los llama «uni»: aquí el examen se ve distinto
-        tipo = Texto.sinEmoji(crudo).lowercased().hasPrefix("examen") ? "examen" : j["tipo"].s
+        tipo = Texto.esExamen(Texto.sinEmoji(crudo)) ? "examen" : j["tipo"].s
         let p = Texto.partir(crudo); titulo = Texto.sinGritar(p.0); detalle = p.1
     }
     /// «📚 Química, bloque 1: enlaces y geometría (1 h 30)» → «Química, bloque 1» y «enlaces y geometría»
@@ -172,7 +172,7 @@ struct Plazo: Identifiable, Equatable {
         emoji = j["emoji"].s; nota = j["detalle"].s; peso = j["peso"].s; asignatura = asig; entrega = j["entrega"].b; self.crudo = crudo
         let sitio = uni ? j["donde"].s : ""
         donde = sitio.lowercased() == "con claude" ? "" : sitio
-        tipo = j["examen"].b || t.lowercased().hasPrefix("examen") ? "examen" : uni ? "uni" : "personal"
+        tipo = j["examen"].b || Texto.esExamen(t) ? "examen" : uni ? "uni" : "personal"
         let conClaude = (sitio + crudo).lowercased().contains("claude")
         carpeta =
             tipo == "examen"

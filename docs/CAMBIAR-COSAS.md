@@ -84,6 +84,14 @@ ve hasta que la abre.
 
 `python3 pruebas/todo.py perfiles` comprueba que la cabecera se entiende, que no citan nada que no exista y que llegan a su sitio.
 
+## El inglés
+
+| Quiero… | Toca |
+|---|---|
+| Cambiar un texto que ya tiene traducción | El texto, y el suyo en `idiomas/en/textos/`. `python3 idiomas/traducir.py --faltan` dice cuáles faltan |
+| Ver la edición inglesa | `python3 idiomas/traducir.py CARPETA`, y ahí dentro, como siempre. La rama `en` la rehace GitHub |
+| Otro idioma | Otra carpeta como `idiomas/en`: [cómo se hace](../idiomas/en/LEEME.md) |
+
 ## Algo no va
 
 | Pasa que… | Mira |

@@ -1,0 +1,24 @@
+== actualizar.command
+# Doble clic para poner UrsaOS al día. Trae lo nuevo de GitHub y, si la app cambia, la construye otra vez. Tus ajustes y tus carpetas no se tocan.
+	# Double-click to bring UrsaOS up to date. It gets what’s new from GitHub and, if the app changes, builds it again. Your settings and your folders stay untouched.
+instalar/instalar.py --actualizar
+	instalar/instalar.py --update
+
+== instalar.command
+echo "Faltan las herramientas de Apple. Se abre una ventana para instalarlas; cuando acabe, vuelve a hacer doble clic aquí."
+	echo "Apple’s tools are missing. A window opens to install them; when it’s done, double-click here again."
+# Doble clic para instalar UrsaOS: abre el instalador en el navegador. No cambia nada hasta que se lo digas al final.
+	# Double-click to install UrsaOS: it opens the installer in your browser. It doesn’t change anything until you say so at the end.
+
+== probar.command
+echo "Faltan las herramientas de Apple. Se abre una ventana para instalarlas; cuando acabe, vuelve a hacer doble clic aquí."
+	echo "Apple’s tools are missing. A window opens to install them; when it’s done, double-click here again."
+<<<
+# Doble clic para ver UrsaOS sin instalarlo: la app de verdad con los datos de Ada, una persona inventada.
+# No lee nada tuyo, y al cerrarla no queda nada.
+===
+# Double-click to see UrsaOS without installing it: the real app with the data of Ada, a made-up person.
+# It doesn’t read anything of yours, and when you close it nothing is left behind.
+>>>
+pruebas/demo.py --ver
+	pruebas/demo.py --view

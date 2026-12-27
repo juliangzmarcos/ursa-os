@@ -1,0 +1,17 @@
+{
+ "nombre": "I code",
+ "emoji": "🛠️",
+ "frase": "Projects, git and showing what you make",
+ "areas": ["projects", "work"],
+ "skills_en": "siempre",
+ "skills": {
+  "new-project": "starting it right: the folder, git, the README and the smallest version that’s already useful",
+  "find-the-bug": "why it fails, with a method, and a test so it doesn’t come back",
+  "before-you-push": "keys, leftovers, tests and a message people can understand",
+  "understand-the-code": "a map, following one piece of data and being able to explain it, even what an AI wrote",
+  "present-the-project": "the README, the portfolio entry and the CV, without making anything up"
+ },
+ "empezar": [
+  {"titulo": "Bring a project, or start one", "detalle": "Anything with git in your folder shows up in Projects by itself.", "en": "proyectos", "dile": "I want to start a project, or tidy up one I already have (new-project skill)."}
+ ]
+}

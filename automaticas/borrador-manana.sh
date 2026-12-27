@@ -1,7 +1,8 @@
 #!/bin/zsh
 # borrador-manana.sh — a las 22:30 prepara el BORRADOR del plan de mañana y avisa del Cierre del día. No toca el calendario ni
 # confirma nada: el cierre lo hace la persona, y la promesa de mañana la elige ella. Lo privado no se lee.
-# Con la skill «cierre-del-dia» en su organizador, la sigue. Sin ella, lo ordena Claude sin herramientas (reordenar.py --manana).
+# Si la skill «cierre-del-dia» de su organizador dice cómo se hace el borrador, la sigue. Si no (la que viene con UrsaOS no lo dice), lo ordena Claude
+# sin herramientas (reordenar.py --manana).
 # Si esa noche ya se hizo el cierre con el botón, no hace nada y no gasta cupo.
 TAREA=borrador
 source "$(dirname "$0")/lib.sh"
@@ -17,7 +18,7 @@ CIERRE="$ORGANIZADOR/.claude/skills/cierre-del-dia/SKILL.md"
 aviso_del_cierre() {   # haya salido el borrador o no: el cierre se puede hacer igual. Si se repite, ya se avisó la primera vez
   [ $TARDE = 1 ] || [ "${URSA_OTRA_VEZ:-0}" -gt 0 ] || avisar cierre "🌙 Cierre del día" "Dos minutos: lo de hoy, y mañana ya preparado. Está en la app; y si prefieres hablarlo, en el organizador."
 }
-if [ ! -f "$CIERRE" ]; then
+if ! grep -qs "El borrador automático de las 22:30" "$CIERRE"; then
   log "empieza"
   esperar_despierto; esperar_api
   if r=$(/usr/bin/python3 "$URSA/automaticas/reordenar.py" --manana "$MANANA" 2>>"$LOG"); then marcar borrador; log "${r:-borrador guardado}"

@@ -86,8 +86,8 @@ def refrescar_curso():
     CUATRI, ASIGNATURAS, CLAVES_ASIG = cuatri, {a: n for a, n, _ in asig}, [(a, k) for a, _, k in asig]
 
 
-MESES = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6, "jul": 7, "ago": 8,
-         "sep": 9, "oct": 10, "nov": 11, "dic": 12}
+MES = "ene feb mar abr may jun jul ago sep oct nov dic".split()      # como se enseñan
+MESES = {m.lower(): i for i, m in enumerate(MES, 1)}                  # y como se buscan en un texto
 DIAS_SEMANA = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 DIAS_LARGOS = "lunes martes miércoles jueves viernes sábado domingo".split()
 MESES_LARGOS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -241,8 +241,7 @@ def fecha_humana(d, hoy):
         return "hoy"
     if d == hoy + timedelta(days=1):
         return "mañana"
-    mes = [k for k, v in MESES.items() if v == d.month][0]
-    return "%s %d %s" % (DIAS_SEMANA[d.weekday()], d.day, mes)
+    return "%s %d %s" % (DIAS_SEMANA[d.weekday()], d.day, MES[d.month - 1])
 
 
 def ejecutar(cmd, timeout=20, cwd=None, env=None):

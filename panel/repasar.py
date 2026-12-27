@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import agenda   # noqa: E402
 import nucleo   # noqa: E402
 
-MESES = {m: i for i, m in enumerate("ene feb mar abr may jun jul ago sep oct nov dic".split(), 1)}
+MESES = nucleo.MESES
 FALTA = {"🔴": 1.0, "⬜": 0.85, "🟡": 0.6, "🟢": 0.15}
 AGUANTA = {"🟡": 7, "🟢": 21}            # días que aguanta sin repaso, más o menos
 HORIZONTE = 45                          # exámenes a tantos días o menos

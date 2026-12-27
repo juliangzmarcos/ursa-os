@@ -350,7 +350,7 @@ enum Foto {
             MainActor.assumeIsolated { Panel.enFotos = op("--panel") }
             if a.contains("--discreto") { m.discreto = true; m.dia = m.dia.paraEnsenar; m.avisos = [] }
             UserDefaults.standard.register(defaults: ["caminoEntero": a.contains("--todo")])
-            m.seccion = Modelo.Seccion.allCases.first { $0.rawValue.lowercased() == que } ?? (que == "duda" ? .uni : .hoy)
+            m.seccion = Modelo.Seccion.allCases.first { "\($0)" == que } ?? (que == "duda" ? .uni : .hoy)
             if que == "sin-dia" { m.hayDatos = false }  // los primeros segundos, antes de que el panel saque nada
             m.asignatura = op("--asignatura"); m.mazo = nil
             if a.contains("--pide") { av.permiso = .sinPedir }

@@ -5,6 +5,7 @@ Pruebas del orden de «Hoy» a lo largo del día (25 dic 2026): lo nuevo entra s
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -227,6 +228,29 @@ class Reordenar(Base):
         lejos = (T + timedelta(days=40)).date().isoformat()
         r = reordenar.manana(lejos, lambda *_: self.fail("no hacía falta"))
         self.assertEqual((r["ok"], "ordenar para mañana" in r["info"]), (True, True))
+
+    def test_el_de_las_22_30_solo_sigue_la_skill_si_dice_como(self):
+        """La skill del cierre que viene con UrsaOS no lleva la receta del borrador: por seguirla, quien acababa de instalarlo se quedaba sin plan."""
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t)
+        suya = os.path.join(t, "org", ".claude", "skills", "cierre-del-dia", "SKILL.md")
+        for d in (os.path.dirname(suya), os.path.join(t, "automaticas"), os.path.join(t, "estado")):
+            os.makedirs(d)
+        guion = os.path.join(t, "automaticas", "borrador-manana.sh")
+        shutil.copy(os.path.join(RAIZ, "automaticas", "borrador-manana.sh"), guion)
+        with open(os.path.join(t, "automaticas", "reordenar.py"), "w") as f:
+            f.write("print('con las reglas')")
+        with open(os.path.join(t, "automaticas", "lib.sh"), "w") as f:
+            f.write("ORGANIZADOR='%s/org' ESTADO='%s/estado' URSA='%s' LOG=/dev/null NOMBRE=Ada PRIVADO=''\nlog() { echo \"$*\"; }\n" % (t, t, t)
+                    + "".join("%s() { return 0; }\n" % x for x in ("marcar", "avisar", "avisar_sesion", "esperar_despierto", "esperar_api"))
+                    + "sin_cupo() { return 1; }\nes_de_la_sesion() { return 1; }\nclaude_dos_intentos() { echo '{\"lista\": []}'; }\n")
+        corre = lambda: subprocess.run(["/bin/zsh", guion], capture_output=True, text=True).stdout      # noqa: E731
+        shutil.copy(os.path.join(RAIZ, "instalar", "perfiles", "base", "skills", "cierre-del-dia", "SKILL.md"), suya)
+        self.assertEqual((corre().split("\n")[1], os.listdir(os.path.join(t, "estado"))), ("con las reglas", []))
+        with open(suya, "a", encoding="utf-8") as f:
+            f.write("\n## El borrador automático de las 22:30\n")
+        self.assertNotIn("con las reglas", corre())
+        self.assertEqual(len(os.listdir(os.path.join(t, "estado"))), 1)
 
     def test_deshacer(self):
         antes = self.titulos()

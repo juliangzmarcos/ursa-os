@@ -1,0 +1,47 @@
+# La rama `en`: UrsaOS en inglés, hecha con idiomas/traducir.py. Solo se publica si compila, si la app, el panel y el calendario se entienden, y si se
+# instala entera en un Mac limpio con la línea de su README.
+name: inglés
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ingles
+jobs:
+  rama:
+    name: Hacerla, instalarla y publicarla
+    runs-on: macos-26
+    timeout-minutes: 30
+    env: { EN: /tmp/ursa-en }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Que no falte ningún texto
+        run: python3 idiomas/traducir.py --faltan
+      - name: Hacerla, encima de la que ya hay
+        run: |
+          git fetch --depth 1 origin +en:refs/remotes/origin/en
+          git worktree add -B en "$EN" origin/en
+          python3 idiomas/traducir.py "$EN"
+          cd "$EN"; git add -A; git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q --allow-empty -m "English edition of ${GITHUB_SHA::7}"
+      - name: Que compile y funcione
+        run: |
+          cd "$EN"; app/construir.sh --rapido
+          python3 pruebas/demo.py --clicks
+      - name: Ponerla, como quien llega a su README
+        run: |
+          URSA_REPO="file://$EN" sh "$EN/install.sh" --do "$EN/instalar/answers.example.json"
+          cd ~/ursa-os; [ "$(git branch --show-current)" = en ]
+          for i in $(seq 12); do sleep 10; python3 instalar/instalar.py --check > ~/check.txt || true; [ "$(grep -v '^✅' ~/check.txt | grep -vc 'Claude Code')" = 0 ] && break; done
+          cat ~/check.txt; ./ursa today
+          [ "$(grep -c '^✅' ~/check.txt)" -ge 9 ] && [ "$(grep -v '^✅' ~/check.txt | grep -vc 'Claude Code')" = 0 ]
+      - name: Quitarla
+        run: |
+          python3 ~/ursa-os/instalar/instalar.py --uninstall < /dev/null; sleep 3
+          if pgrep -fl "UrsaOS.app|ursa-os/(automaticas|panel)"; then exit 1; fi
+          [ ! -e ~/Applications/UrsaOS.app ] && [ -f ~/dev/TASKS.md ] && [ -d ~/dev/university ]
+      - name: Publicarla
+        run: |
+          if git diff --quiet origin/en en; then echo "No ha cambiado nada"; else git push origin en; fi

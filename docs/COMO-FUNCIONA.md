@@ -59,7 +59,7 @@ Encima de la lista pone quién la ha ordenado. Manda el primero de estos que hay
 1. **Tú**, en el cierre del día de anoche.
 2. **Claude**, si has pulsado «Reordenar» después. Tiene en cuenta la hora que es, lo que ya has hecho y lo que ha salido nuevo. Gasta un mensaje
    corto, y con «Deshacer» vuelves a lo de antes.
-3. **Claude, anoche**, si tienes puesto algo que deje preparado `estado/borrador-AAAA-MM-DD.json`. No viene con la instalación.
+3. **Claude, anoche**, si tienes encendido «Ordenar mañana», que lo deja en `estado/borrador-AAAA-MM-DD.json`.
 4. **Unas reglas**, si no hay nada de eso: los exámenes en tres días o menos, lo que vence hasta pasado mañana, tus tareas de hoy, repasar para
    el examen más cercano, y los apuntes atrasados. Cinco cosas como mucho, no cuesta nada y, si no te convence, cambias una regla.
 

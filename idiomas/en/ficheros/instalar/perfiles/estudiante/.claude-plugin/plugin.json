@@ -1,0 +1,17 @@
+{
+ "name": "student",
+ "version": "1.0.0",
+ "description": "Study with Claude: it sets up your course from a photo of the timetable, writes your class notes, prepares your exams and studies with you without giving away the answer first.",
+ "author": {
+  "name": "UrsaOS"
+ },
+ "homepage": "https://github.com/juliangzmarcos/ursa-os",
+ "license": "MIT",
+ "keywords": [
+  "study",
+  "university",
+  "notes",
+  "exams",
+  "learning"
+ ]
+}

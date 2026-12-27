@@ -1,0 +1,651 @@
+== pruebas/demo.py
+Óptica
+	Optics
+Termodinámica
+	Thermodynamics
+Laboratorio
+	Lab
+Clases
+	Classes
+Universidad
+	University
+Personal
+	=
+¿Qué hago esta tarde?
+	What do I do this afternoon?
+Vamos a estudiar
+	Let’s study
+Estudio
+	Study
+Mañana
+	Tomorrow
+ene feb mar abr may jun jul ago sep oct nov dic
+	Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+[^A-Za-z0-9]
+	=
+La semana
+	The week
+idea nueva
+	new idea
+COSAS:
+	THINGS:
+borrador-%s.json
+	=
+revision-%s.md
+	=
+Contents
+	=
+UrsaOS
+	=
+Resources
+	=
+UrsaRaiz
+	=
+Content-Type
+	=
+X-Ursa-Token
+	=
+UrsaOS de Ada.app
+	UrsaOS for Ada.app
+Ada
+	=
+2.º de Física
+	2nd-year Physics
+astronomía
+	astronomy
+Soria
+	=
+estudiar, apuntes y exámenes
+	studying, notes and exams
+escalar y las rutinas
+	climbing and routines
+médicos y cómo dormir mejor
+	doctors and sleeping better
+gastos y ahorro
+	spending and saving
+las clases particulares
+	private lessons
+la furgo y los viajes
+	the van and the trips
+lo que solo es suyo
+	what’s only Ada’s
+el telescopio casero
+	the home-made telescope
+¿Qué pasa con las franjas si separas las rendijas?
+	What happens to the fringes if you move the slits apart?
+Se juntan: la separación entre franjas va como 1/d
+	They get closer together: the spacing goes as 1/d
+¿Por qué el cielo es azul?
+	Why is the sky blue?
+La luz azul se dispersa más: va como 1/λ⁴
+	Blue light scatters more: it goes as 1/λ⁴
+Ley de Snell
+	Snell’s law
+n₁ sen θ₁ = n₂ sen θ₂
+	n₁ sin θ₁ = n₂ sin θ₂
+¿Cuándo hay reflexión total?
+	When is there total internal reflection?
+Al pasar a un medio de menor índice, a partir del ángulo límite
+	Going into a medium with a lower index, beyond the critical angle
+¿Qué hace un polarizador con luz natural?
+	What does a polarizer do to natural light?
+Deja pasar la mitad de la intensidad
+	It lets half the intensity through
+Primer principio
+	First law
+ΔU = Q − W: la energía se conserva
+	ΔU = Q − W: energy is conserved
+Rendimiento de Carnot
+	Carnot efficiency
+1 − T fría / T caliente, en kelvin
+	1 − T cold / T hot, in kelvin
+¿Qué no cambia en una expansión libre de un gas ideal?
+	What doesn’t change in the free expansion of an ideal gas?
+La temperatura: ni calor ni trabajo
+	The temperature: no heat and no work
+¿Qué mide la entropía?
+	What does entropy measure?
+De cuántas maneras puede estar el sistema por dentro
+	How many ways the system can be arranged inside
+Le entra mejor con un dibujo antes de la fórmula
+	A drawing before the formula works best
+Primero el dibujo y luego las letras. Ver [[ritmo]].
+	First the drawing and then the letters. See [[rhythm]].
+Rinde por la mañana; después de comer, cosas cortas
+	Best in the morning; after lunch, short things
+Lo difícil, antes de las doce.
+	The hard part, before noon.
+En Óptica se le olvidan los signos de las lentes
+	In Optics, forgets the signs of the lenses
+Que los escriba antes de empezar. Ver [[como-aprende]].
+	Write them down before starting. See [[how-ada-learns]].
+Los exámenes son a mano y sin calculadora
+	Exams are by hand and without a calculator
+Practicar igual. Ver [[optica-signos]].
+	Practise the same way. See [[optics-signs]].
+El laboratorio lo hace con Noa
+	Does the lab with Noa
+La memoria, a medias.
+	The report, half each.
+Tuvo un dedo tocado: calentar siempre
+	Had a sore finger: always warm up
+Diez minutos antes de escalar. Ver [[ritmo]].
+	Ten minutes before climbing. See [[rhythm]].
+Martes y jueves, rocódromo con Noa
+	Tuesdays and Thursdays, climbing gym with Noa
+Si hay examen, solo el jueves.
+	If there’s an exam, only on Thursday.
+El tubo está pensado para un espejo de 15 cm
+	The tube is designed for a 15 cm mirror
+Con uno mayor no cabe.
+	A bigger one doesn’t fit.
+No quiere pasar de 200 €
+	Doesn’t want to spend more than €200
+Contando los tornillos. Ver [[espejo-de-15]].
+	Counting the screws. See [[15-cm-mirror]].
+Quiere pulirlo en casa
+	Wants to polish it at home
+Le hace ilusión, aunque tarde más.
+	It’s part of the fun, even if it takes longer.
+La cama tiene que poder quitarse
+	The bed has to come out
+La usa también para mudanzas.
+	The van is also for moving house.
+Termodinámica, bloque 2: ciclos
+	Thermodynamics, block 2: cycles
+10:00, 2 h. El examen es en dos semanas y es lo que más pesa
+	10:00, 2 h. The exam is in two weeks and it’s what weighs most
+Telescopio: pedir el espejo
+	Telescope: order the mirror
+Vence mañana y son cinco minutos
+	Due tomorrow, and it takes five minutes
+Preparar la clase con Leo
+	Get the lesson with Leo ready
+A las 17:00
+	At 17:00
+Óptica, bloque 2: redes de difracción
+	Optics, block 2: diffraction gratings
+A las 16:00, 75 min. Es el examen más cercano
+	At 16:00, 75 min. It’s the nearest exam
+Elegir el espejo del telescopio
+	Choose the telescope mirror
+Se pide mañana: diez minutos y listo
+	It gets ordered tomorrow: ten minutes and done
+Telescopio
+	Telescope
+Preparar la mochila de escalar
+	Pack the climbing bag
+Antes de las 18:30
+	Before 18:30
+<<<
+# Revisión de la semana
+
+Una semana con dos exámenes a la vista y el telescopio avanzando. **Lo que más ha pesado:** Óptica.
+
+## Lo que has hecho
+- **Óptica**: el tema 1 entero, con su hoja
+- **Telescopio**: el tubo medido y la lista de piezas cerrada
+- Tres clases con Leo
+
+## Lo que se quedó por colocar
+- El bloque 1 de Termodinámica: cabe el lunes por la mañana
+- Pedir el espejo, que tarda una semana en llegar
+
+## La semana que viene
+
+| Día | Lo importante |
+|---|---|
+| Lunes | Termodinámica, bloque 2 |
+| Miércoles | Memoria de la práctica 4 |
+| Viernes | Refugio con Noa |
+
+> Una propuesta: el martes no tiene nada por la tarde. Déjalo así.
+
+===
+# Weekly review
+
+A week with two exams in sight and the telescope moving along. **What weighed most:** Optics.
+
+## What you’ve done
+- **Optics**: the whole of topic 1, with its sheet
+- **Telescope**: the tube measured and the parts list closed
+- Three lessons with Leo
+
+## What still needs a slot
+- Block 1 of Thermodynamics: it fits on Monday morning
+- Ordering the mirror, which takes a week to arrive
+
+## Next week
+
+| Day | What matters |
+|---|---|
+| Monday | Thermodynamics, block 2 |
+| Wednesday | Report on experiment 4 |
+| Friday | Mountain hut with Noa |
+
+> One suggestion: Tuesday afternoon is empty. Leave it that way.
+
+>>>
+) Tj T*
+	=
+BT /F1 13 Tf 60 770 Td 24 TL\n
+	=
+<</Type/Catalog/Pages 2 0 R>>
+	=
+<</Type/Pages/Kids[3 0 R]/Count 1>>
+	=
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>
+	=
+<</Length %d>>stream\n%s\nendstream
+	=
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+	=
+%PDF-1.4\n
+	=
+%d 0 obj%s\nendobj\n
+	=
+xref\n0 6\n0000000000 65535 f \n
+	=
+trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n
+	=
+Aula 3
+	Room 3
+Aula 1
+	Room 1
+📚 Óptica, bloque 2: redes de difracción
+	📚 Optics, block 2: diffraction gratings
+🧗 Escalar con Noa
+	🧗 Climbing with Noa
+Rocódromo
+	Climbing gym
+🍲 Cena en casa
+	🍲 Dinner at home
+📚 Termodinámica, bloque 1: calor y trabajo
+	📚 Thermodynamics, block 1: heat and work
+📚 Termodinámica, bloque 2: ciclos
+	📚 Thermodynamics, block 2: cycles
+💼 Clase con Leo
+	💼 Lesson with Leo
+📚 Óptica, bloque 3: polarización
+	📚 Optics, block 3: polarization
+🥾 Ruta por el cañón
+	🥾 Hike through the canyon
+# Plan\n**Examen:** %s\n\n## ▶️ Hoy toca\n\n**Bloque %d** · %s, %s\n\n| Día | Hora | Bloque | Tiempo | ✓ |\n|---|---|---|---|---|\n%s\n\n| # | Bloque | Tiempo |\n|---|---|---|\n%s\n
+	# Plan\n**Exam:** %s\n\n## ▶️ Today\n\n**Block %d** · %s, %s\n\n| Day | Time | Block | Length | ✓ |\n|---|---|---|---|---|\n%s\n\n| # | Block | Length |\n|---|---|---|\n%s\n
+| %s | %s | **%d** · %s | %d min | %s |
+	=
+| **%d** | %s | %d min |
+	=
+| [ ] | %s | 09:00 | 🧪 **EXAMEN FINAL de Óptica** | Aula magna | |\n| [ ] | %s | 12:00 | 🧪 **EXAMEN FINAL de Termodinámica** | Aula 1 | |\n| [ ] | %s | 23:59 | 📝 **Laboratorio: memoria de la práctica 4** | campus virtual | |\n
+	| [ ] | %s | 09:00 | 🧪 **Final exam: Optics** | Main hall | |\n| [ ] | %s | 12:00 | 🧪 **Final exam: Thermodynamics** | Room 1 | |\n| [ ] | %s | 23:59 | 📝 **Laboratory: report on experiment 4** | online | |\n
+Ondas y superposición
+	Waves and superposition
+Redes de difracción
+	Diffraction gratings
+Polarización
+	Polarization
+Instrumentos ópticos
+	Optical instruments
+Problemas de otros años
+	Past exam problems
+Calor y trabajo
+	Heat and work
+Ciclos
+	Cycles
+Entropía
+	Entropy
+Potenciales
+	Potentials
+universidad/termodinamica/examenes/%s-simulacro-final
+	university/thermodynamics/exams/%s-mock-final
+\n## Simulacro\n\n- 3 h, sin apuntes: [el que está preparado](%s/LEEME.md)\n
+	\n## Mock exam\n\n- 3 h, no notes: [the one that’s ready](%s/README.md)\n
+# Simulacro\n\n4 problemas, 10 puntos.\n\n**Reparto del tiempo:** P1 35 min · P2 45 · P3 45 · P4 35 · repasar 20.\n
+	# Mock exam\n\n4 problems, 10 points.\n\n**How to split the time:** P1 35 min · P2 45 · P3 45 · P4 35 · check 20.\n
+1. Un gas ideal se expande a temperatura constante hasta el doble de volumen. ¿Cuánto trabajo hace?
+	1. An ideal gas expands at constant temperature to twice its volume. How much work does it do?
+2. Rendimiento de un ciclo de Carnot entre 300 K y 500 K.
+	2. Efficiency of a Carnot cycle between 300 K and 500 K.
+3. Entropía de un kilo de hielo al fundirse.
+	3. Entropy of a kilo of ice as it melts.
+4. Demuestra que Cp - Cv = R.
+	4. Show that Cp - Cv = R.
+1. W = nRT ln 2
+	=
+3. S = mL/T = 1223 J/K
+	=
+4. Con H = U + PV y PV = RT, se deriva respecto a T.
+	4. With H = U + PV and PV = RT, differentiate with respect to T.
+Termodinámica: simulacro del final
+	Thermodynamics: mock final
+Soluciones
+	Solutions
+universidad/%s/apuntes/tarjetas.md
+	university/%s/notes/flashcards.md
+| Pregunta | Respuesta |\n|---|---|\n
+	| Question | Answer |\n|---|---|\n
+universidad/%s/apuntes/%s
+	university/%s/notes/%s
+---\nname: %s\ndescription: %s\n---\n\n%s\n
+	=
+| [ ] | %s | — | Telescopio: pedir el espejo | internet |\n| [ ] | %s | — | Furgoneta: pasar la ITV | taller |\n| [ ] | — | — | Comprar cuerda nueva | |\n
+	| [ ] | %s | — | Telescope: order the mirror | online |\n| [ ] | %s | — | Van: take it for its inspection | garage |\n| [ ] | — | — | Buy a new rope | |\n
+Óptica: problemas de difracción
+	Optics: diffraction problems
+Elegir el espejo
+	Choosing the mirror
+Rutina de dedos
+	Finger routine
+Factura de diciembre
+	December invoice
+Ruta de enero
+	January route
+¿De 15 o de 20 cm?
+	15 or 20 cm?
+hace 25 min
+	25 min ago
+Medidas del tubo y lista de piezas
+	Tube measurements and parts list
+Mapa con las vías del cañón
+	Map with the routes in the canyon
+Dibuja el patrón de una red de difracción
+	Draws the pattern of a diffraction grating
+Memoria de la práctica 3
+	Report on experiment 3
+Reservar el refugio
+	Book the mountain hut
+Factura de abril
+	April invoice
+El espejo de 15 cabe con el soporte nuevo
+	The 15 cm mirror fits with the new mount
+Fotos del primer montaje
+	Photos of the first assembly
+Un reloj de sol para la furgoneta
+	A sundial for the van
+Empezar por el cálculo de la sombra
+	Start by working out the shadow
+Fotografiar la Luna con el móvil
+	Photograph the Moon with a phone
+Calculadora de grados de escalada
+	Climbing grade converter
+Un cúmulo de galaxias, visto como nunca
+	A galaxy cluster, as never seen before
+Ejemplo
+	Example
+te gusta la astronomía
+	you like astronomy
+Guía para pulir un espejo en casa
+	A guide to polishing a mirror at home
+andas con el telescopio
+	you’re working on the telescope
+Becas de verano para estudiantes de ciencias
+	Summer grants for science students
+te toca como estudiante
+	it’s for students like you
+qué pasa si pongo más rendijas
+	what happens if I add more slits
+red de difracción
+	diffraction grating
+diffraction grating
+	grating
+máximos
+	maxima
+ya no está donde estaba
+	it isn’t where it was any more
+no me deja
+	it won’t let me
+Claude está sin cupo hasta dentro de un rato.
+	Claude’s quota has run out for a while.
+Soy la demostración, así que aquí no hay un Claude detrás 😊 Pero esto sí funciona:\n- «recoloca lo que se quedó atrás»\n- «/hoy» y «/plazos»\n- arrastrar algo en Semana
+	I’m the demo, so there’s no Claude behind this 😊 But these do work:\n- “reschedule what was left behind”\n- “/today” and “/deadlines”\n- dragging something in Week
+(?m)^([CM]\d+) · (.*)$
+	=
+En la demostración lo ordena una regla. En el tuyo, Claude.
+	In the demo, a rule puts it in order. In yours, Claude does.
+URSA_
+	=
+#!/bin/sh\necho \"$(basename \"$0\")\" >> \"$(dirname \"$0\")/llamados.txt\"\nexit 1\n
+	=
+✗ %s no está vacía: elige otra.
+	✗ %s isn’t empty: choose another one.
+Hoy, lo difícil por la mañana y la tarde para ti.
+	Today, the hard part in the morning and the afternoon for you.
+Mañana no hay clase de Termodinámica: la recuperan el lunes
+	No Thermodynamics class tomorrow: it moves to Monday
+La memoria del laboratorio se entrega un día antes, por Moodle
+	The lab report is due a day earlier, on Moodle
+El examen de Óptica pasa del aula magna a la 2.3
+	The Optics exam moves from the main hall to room 2.3
+aula 2.3
+	room 2.3
+# Correo · %s 09:05\n\n- NORMAL|Laboratorio de Óptica|El grupo B pasa al aula 5 a partir del lunes\n- NORMAL|Refugio: reserva confirmada|Entrada a las 17:00, llevar saco\n
+	# Email · %s 09:05\n\n- NORMAL|Optics lab|Group B moves to room 5 from Monday\n- NORMAL|Mountain hut: booking confirmed|Arrive at 17:00, bring a sleeping bag\n
+Listo. Para verla:\n  URSA_APP_RAIZ=%s URSA_APP_PANEL=http://127.0.0.1:9 app/hecha.noindex/UrsaOS.app/Contents/MacOS/UrsaOS
+	Ready. To see it:\n  URSA_APP_RAIZ=%s URSA_APP_PANEL=http://127.0.0.1:9 app/hecha.noindex/UrsaOS.app/Contents/MacOS/UrsaOS
+MacOS
+	=
+Construyendo la app en este Mac (un minuto, solo la primera vez)…
+	Building the app on this Mac (a minute, only the first time)…
+✗ La app no se ha podido construir:\n%s
+	✗ The app couldn’t be built:\n%s
+PlugIns
+	=
+Metadata.appintents
+	=
+CFBundleURLTypes
+	=
+CFBundleIdentifier
+	=
+~/Library
+	=
+Preferences/%s.plist
+	=
+Caches/%s
+	=
+HTTPStorages/%s
+	=
+Saved Application State/%s.savedState
+	=
+el panel de la demostración no arranca:\n
+	the demo’s panel doesn’t start:\n
+no se ha podido montar el Mac de Ada
+	Ada’s Mac couldn’t be set up
+Preparando una casa inventada…
+	Setting up a made-up home…
+Mis cosas/Universidad/Historia
+	My stuff/University/History
+Mis cosas/Gimnasio
+	My stuff/Gym
+Mis cosas/Recetas
+	My stuff/Recipes
+Mis cosas/Proyectos/blog
+	My stuff/Projects/blog
+Música vieja
+	Old music
+#!/bin/sh\ncase \"$*\" in *calendarios.js*) echo '[\"Personal\", \"Clases\", \"Trabajo\"]';; *) exit 1;; esac\n
+	#!/bin/sh\ncase \"$*\" in *calendarios.js*) echo '[\"Personal\", \"Classes\", \"Work\"]';; *) exit 1;; esac\n
+el instalador no arranca
+	the installer doesn’t start
+Contesta en la página que se acaba de abrir, como si este Mac fuera nuevo. Para dejarlo, Ctrl+C aquí.
+	Answer on the page that has just opened, as if this Mac were new. To stop, Ctrl+C here.
+Instalado de mentira: así se ve recién puesto. Ciérralo cuando quieras (⌘Q): no queda nada.
+	A pretend installation: this is how it looks when it’s new. Close it whenever you like (⌘Q): nothing is left behind.
+Preparando el Mac de Ada…
+	Setting up Ada’s Mac…
+intentos hacia el Mac, parados: %s
+	attempts to reach the Mac, stopped: %s
+Listo. Ciérrala cuando quieras (⌘Q): no queda nada.
+	Ready. Close it whenever you like (⌘Q): nothing is left behind.
+sí: %s
+	yes: %s
+cada cuánto sale una franja
+	how far apart are the fringes
+lo de cada noche, lo que sabe y las hojas: %s
+	the nightly things, what it knows and the sheets: %s
+reordenar y deshacer: %s
+	reorder and undo: %s
+chat: %s\nhoy: %s
+	chat: %s\ntoday: %s
+demostración
+	demo
+universidad
+	university
+estudi
+	study
+apunte
+	notes
+optica
+	optics
+termodinamica
+	thermodynamics
+laboratorio
+	laboratory
+organizador
+	organizer
+deporte
+	sport
+personal/deporte
+	personal/sport
+escal
+	climb
+entren
+	train
+salud
+	health
+personal/salud
+	personal/health
+medic
+	doctor
+dormir
+	sleep
+dinero
+	money
+personal/dinero
+	personal/money
+gasto
+	spen
+ahorr
+	sav
+trabajo
+	work
+alumno
+	student
+factura
+	invoice
+furgoneta
+	van
+personal/furgoneta
+	personal/van
+furgo
+	the van
+itv
+	inspection
+seguro
+	insurance
+diario
+	diary
+personal/diario
+	personal/diary
+telescopio
+	telescope
+proyectos/telescopio
+	projects/telescope
+espejo
+	mirror
+como-aprende
+	how-ada-learns
+ritmo
+	rhythm
+optica-signos
+	optics-signs
+examenes-a-mano
+	exams-by-hand
+grupo-de-laboratorio
+	lab-partner
+dedo-tocado
+	sore-finger
+rocodromo
+	climbing-gym
+espejo-de-15
+	15-cm-mirror
+presupuesto
+	budget
+pulir-en-casa
+	polish-at-home
+cama-plegable
+	folding-bed
+universidad/00-general/RECORDATORIOS.md
+	university/00-general/DEADLINES.md
+universidad/optica/plan-final.md
+	university/optics/plan-final.md
+universidad/termodinamica/plan-final.md
+	university/thermodynamics/plan-final.md
+termodinamica/
+	thermodynamics/
+/LEEME.md
+	/README.md
+enunciado
+	paper
+soluciones
+	solutions
+TAREAS.md
+	TASKS.md
+proyectos
+	=
+proyectos/
+	projects/
+cuaderno-de-rutas
+	route-notebook
+proyectos/cuaderno-de-rutas
+	projects/route-notebook
+franjas
+	fringes
+proyectos/ideas.md
+	projects/ideas.md
+vence
+	due
+recolocar: %s
+	reschedule: %s
+/api/hojas?asig=optica
+	/api/hojas?asig=optics
+hola
+	hi
+/hoy
+	/today
+--ver
+	--view
+--ensayar
+	--rehearse
+--clics
+	--clicks
+--hacer
+	--do
+--sin-abrir
+	--no-open
+<<<
+
+demo.py — UrsaOS con los datos de Ada, una persona inventada: para verlo sin instalarlo y para las capturas del README (24 dic 2026).
+
+  python3 pruebas/demo.py --ver                   → la app de verdad con los datos de Ada (lo que hace probar.command). Al cerrarla, se borra todo
+  python3 pruebas/demo.py --ensayar               → el instalador entero, como en un Mac nuevo: se contesta en el navegador y se abre la app recién instalada
+  python3 pruebas/demo.py --clics                 → la prueba de punta a punta: app, panel y calendario, con el ratón y sin ventana a la vista
+  python3 pruebas/demo.py CARPETA [AAAA-MM-DD]    → monta su Mac de mentira en CARPETA (vacía o de una demo anterior), para las fotos, como si fuera ese día:
+  URSA_APP_RAIZ=CARPETA URSA_APP_PANEL=http://127.0.0.1:9 app/hecha.noindex/UrsaOS.app/Contents/MacOS/UrsaOS     → la app, con eso
+
+No lee tu calendario, tus carpetas ni tus sesiones, y no se conecta a nada. Trabaja en una copia: si ya tienes UrsaOS, no lo toca.
+
+===
+
+demo.py — UrsaOS with the data of Ada, a made-up person: to see it without installing it, and for the README’s screenshots (24 Dec 2026).
+
+  python3 pruebas/demo.py --view                  → the real app with Ada’s data (what try-it.command does). When you close it, everything is deleted
+  python3 pruebas/demo.py --rehearse              → the whole installer, as on a new Mac: you answer in the browser and the freshly installed app opens
+  python3 pruebas/demo.py --clicks                → the end-to-end test: app, panel and calendar, with the mouse and no window in sight
+  python3 pruebas/demo.py FOLDER [YYYY-MM-DD]     → sets up Ada’s pretend Mac in FOLDER (empty, or from an earlier demo), for the photos, as if it were that day:
+  URSA_APP_RAIZ=FOLDER URSA_APP_PANEL=http://127.0.0.1:9 app/hecha.noindex/UrsaOS.app/Contents/MacOS/UrsaOS     → the app, with that
+
+It doesn’t read your calendar, your folders or your sessions, and it doesn’t connect to anything. It works on a copy: if you already have UrsaOS, it doesn’t touch it.
+
+>>>
+»"area": "proyectos"
+	»"area": "projects"

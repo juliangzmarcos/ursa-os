@@ -36,7 +36,7 @@ Lo que ya vale tal cual es el motor: `config.py`, el cálculo del día, los plan
 El primer paso, útil también en el Mac, es que el calendario sea una pieza que se cambia: quien la programe no debería tocar nada más.
 
 ### Otros
-- Más idiomas: hoy los textos van dentro del código.
+- Más idiomas. Ya está en inglés; otro es [una carpeta con sus textos](../idiomas/en/LEEME.md).
 - Que el chat pueda usar otra IA que no sea Claude.
 
 ## Lo que no

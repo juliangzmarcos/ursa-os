@@ -7,8 +7,8 @@
   <key>CFBundleDisplayName</key><string>UrsaOS</string>
   <key>CFBundleExecutable</key><string>Widgets</string>
   <key>CFBundlePackageType</key><string>XPC!</string>
-  <key>CFBundleShortVersionString</key><string>3.1</string>
-  <key>CFBundleVersion</key><string>12</string>
+  <key>CFBundleShortVersionString</key><string>3.2</string>
+  <key>CFBundleVersion</key><string>13</string>
   <key>CFBundleDevelopmentRegion</key><string>es</string>
   <key>CFBundleLocalizations</key><array><string>es</string></array>
   <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>

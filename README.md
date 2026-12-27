@@ -6,7 +6,7 @@
 
 Cada carpeta de tu vida es una habitación de una oficina, y en cada una hay un oso que lleva eso.
 
-[**Vídeo, 42 s**](https://juliangzmarcos.github.io/ursa-os/#video) · [**Verla en el navegador**](https://juliangzmarcos.github.io/ursa-os/) · [Instalar](#instalar) · [Cómo está hecha](#cómo-está-hecho) · [Privacidad](docs/PRIVACIDAD.md) · [Buzón de ideas](../../issues/new/choose) · [English](README.en.md)
+[**Vídeo, 42 s**](https://juliangzmarcos.github.io/ursa-os/#video) · [**Verla en el navegador**](https://juliangzmarcos.github.io/ursa-os/) · [Instalar](#instalar) · [Cómo está hecha](#cómo-está-hecho) · [Privacidad](docs/PRIVACIDAD.md) · [Buzón de ideas](../../issues/new/choose) · [**English**](https://github.com/juliangzmarcos/ursa-os/tree/en)
 
 [![Las pruebas](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml)
 
@@ -93,7 +93,7 @@ Se escribe dentro de Claude Code.
 ## En qué se basa
 
 1. **Tus carpetas mandan.** No hay base de datos ni nube. Lo que ves sale de ficheros de texto que puedes abrir, y del Calendario y los Recordatorios de Apple.
-2. **Mirar no cuesta.** El panel, la oficina, los avisos, el resumen de la mañana y las noticias se calculan en tu Mac, sin gastar nada de Claude. Solo se gasta cuando hablas con él.
+2. **Mirar no cuesta.** El panel, la oficina, los avisos, el resumen de la mañana y las noticias se calculan en tu Mac, sin gastar nada de Claude. Solo se gasta cuando hablas con él, y de noche si enciendes sus tareas.
 3. **Nada cambia sin tu «Sí».** Claude propone; lo que escribe en tu calendario es código normal, que comprueba la propuesta y se puede deshacer.
 4. **Lo privado se queda dentro.** Una carpeta marcada como privada ni se mira, ni sale en el buscador, ni en Telegram.
 5. **Ayudar sin agobiar.** Pocos avisos, sin recuentos de lo que no hiciste.
@@ -194,7 +194,7 @@ El recorrido entero, con el diagrama: [Cómo funciona](docs/COMO-FUNCIONA.md).
 
 ## Estado
 
-Nació como la herramienta de una persona y se ha abierto para que la use más gente. Funciona cada día en un Mac; en el tuyo puede salir algo que no he visto. Si pasa, [cuéntamelo](../../issues/new/choose). Está **en español** y necesita un Mac; la del iPhone va con él. Lo que viene (Windows, bajarse la del iPhone sin Xcode): [hoja de ruta](docs/HOJA-DE-RUTA.md).
+Nació como la herramienta de una persona y se ha abierto para que la use más gente. Funciona cada día en un Mac; en el tuyo puede salir algo que no he visto. Si pasa, [cuéntamelo](../../issues/new/choose). Está en español y [en inglés](https://github.com/juliangzmarcos/ursa-os/tree/en), y necesita un Mac; la del iPhone va con él. Lo que viene (Windows, bajarse la del iPhone sin Xcode): [hoja de ruta](docs/HOJA-DE-RUTA.md).
 
 El historial empieza en la 3.1: lo de antes lo hice con mis datos de verdad dentro, y esos no se publican. A partir de aquí, cada cambio se ve.
 

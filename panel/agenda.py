@@ -56,9 +56,7 @@ def calendario(desde, hasta):
 
 
 def semana_de(d):
-    """Lunes de la semana que se enseña. En domingo, la que empieza mañana: la de hoy ya pasó."""
-    if d.weekday() == 6:
-        return d + timedelta(days=1)
+    """El lunes de la semana de ese día. El domingo es de la que acaba: si se diera la que empieza, la app se quedaba sin lo de hoy (27 dic)."""
     return d - timedelta(days=d.weekday())
 
 

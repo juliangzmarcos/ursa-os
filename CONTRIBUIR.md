@@ -3,7 +3,7 @@
 Gracias por estar aquí 🐻 Hay tres formas, de menos a más:
 
 1. **Cuéntame algo.** Un fallo, una idea o qué te ha parecido: [el buzón](../../issues/new/choose). Desde la app, en Ayuda → «Mandar una idea o un fallo…», se rellena casi solo.
-2. **Mejora un texto o traduce.** Los textos están en el código, en español llano.
+2. **Mejora un texto o traduce.** Los textos están en el código, en español llano. Los de la edición inglesa, en [`idiomas/en`](idiomas/en/LEEME.md), cada uno debajo del suyo; otro idioma es otra carpeta como esa.
 3. **Cambia el código.** Para algo grande, abre antes una idea y lo hablamos.
 
 ## Empezar
@@ -32,6 +32,7 @@ URSA_CONFIG=pruebas/ursaos.json URSA_ESTADO=/tmp/ursa-prueba URSA_CLAUDE=/usr/bi
 | `automaticas/` | El motor que lo enciende todo (`motor.py`), el chat y el bot (`bot.py`, `conversacion.py`, `respuestas.py`), lo que hace a su hora, y los cambios del calendario (`cambios.py`) |
 | `ursa` | La orden de la terminal (`panel/orden.py`) |
 | `instalar/` | El instalador: `mirar.py` solo lee, `poner.py` solo crea y `ampliar.py` añade algo después. En `perfiles/`, para quién es, con sus skills |
+| `idiomas/` | La edición en inglés, que sale de este código: `traducir.py` y sus textos |
 | `pruebas/` | Todo lo anterior, con datos de mentira |
 
 ## Lo que no se negocia

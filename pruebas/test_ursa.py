@@ -473,7 +473,7 @@ date() { [ "$1" = "+%-H" ] && echo 22 || command date "$@"; }
             pon("automaticas/reordenar.py", "import os, sys\nprint(os.environ['DICE'])\nsys.exit(1)\n")
             shutil.copy(os.path.join(RAIZ, "automaticas", "borrador-manana.sh"), os.path.join(d, "automaticas"))
             if con_skill:
-                pon("organizador/.claude/skills/cierre-del-dia/SKILL.md", "")
+                pon("organizador/.claude/skills/cierre-del-dia/SKILL.md", "## El borrador automático de las 22:30\n")
             subprocess.run(["/bin/zsh", os.path.join(d, "automaticas", "borrador-manana.sh")], capture_output=True, timeout=30,
                            env=dict(os.environ, D=d, DE_VERDAD=RAIZ, DICE=dice, URSA_MOTOR=motor, URSA_OTRA_VEZ=van))
             return len(lee("veces")), lee("otra-vez-borrador.txt"), lee("registro")[-1], lee("avisos")
