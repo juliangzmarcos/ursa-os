@@ -1,0 +1,20 @@
+{
+ "nombre": "Estudio",
+ "emoji": "🎓",
+ "frase": "Clases, apuntes, trabajos y exámenes",
+ "areas": ["estudios", "personal/salud"],
+ "skills_en": "estudios",
+ "skills": {
+  "montar-el-curso": "de una foto del horario y las guías: asignaturas, notas y fechas",
+  "apuntes-de-clase": "los apuntes de una clase, con su material y lo que apuntaste",
+  "estudiar": "primero entenderlo, luego ejercicios de examen, y a tu manera",
+  "preparar-examen": "qué cae, el reparto de los días y un simulacro",
+  "hacer-un-trabajo": "de leer el enunciado a repasarlo con la rúbrica"
+ },
+ "ficheros": {
+  "00-general/formatos.md": ["montar-el-curso/formatos.md", "cómo se escriben los planes y los mapas para que la app los lea"]
+ },
+ "empezar": [
+  {"titulo": "Monta tu curso", "detalle": "Con una foto del horario y las guías. Salen las asignaturas, las notas y los exámenes.", "en": "estudios", "dile": "Vamos a montar mi curso (skill montar-el-curso). Dime qué te hace falta."}
+ ]
+}

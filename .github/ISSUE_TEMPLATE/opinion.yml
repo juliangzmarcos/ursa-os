@@ -1,0 +1,16 @@
+name: 💬 Qué te ha parecido
+description: Una recomendación, algo que te ha gustado o que te sobra
+title: "Opinión: "
+labels: [feedback]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Cuéntame
+      description: Lo que sea, también en una línea.
+    validations: { required: true }
+  - type: input
+    id: uso
+    attributes:
+      label: ¿Para qué lo usas?
+      placeholder: "Estudio, tengo una tienda, llevo tres proyectos…"

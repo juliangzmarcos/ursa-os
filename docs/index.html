@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrsaOS: un paseo por la app</title>
+<meta name="description" content="Tu día, tus carpetas y Claude Code, en una app para el Mac. El mismo día, en siete mundos, con fotos de la app de verdad.">
+<!-- La tarjeta que sale al compartir el enlace. La foto, con la dirección entera: si no, LinkedIn no la encuentra -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="UrsaOS: tu día, tus carpetas y Claude Code, en una app">
+<meta property="og:description" content="Cada carpeta de tu vida es una habitación de una oficina, y en cada una hay un oso que lleva eso. Un paseo por la app, sin instalar nada.">
+<meta property="og:url" content="https://juliangzmarcos.github.io/ursa-os/">
+<meta property="og:image" content="https://juliangzmarcos.github.io/ursa-os/fotos/tarjeta.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
+<style>
+  /* La página se viste del mundo que se abre: sus colores, su letra y sus botones salen de app/fuentes/mundos/estilo.swift */
+  body { --letra: system-ui, "Segoe UI", Roboto, sans-serif; --titulo: var(--letra); --curva: 14px; color-scheme: light; }
+  body[data-e=bosque]    { --fondo: #dfe5e2; --tinta: #15211a; --suave: #4d5a53; --acento: #2f7d4a; --raya: rgba(21,33,26,.16); --curva: 18px; }
+  body[data-e=papel]     { --fondo: #f4f3ef; --tinta: #1d2823; --suave: #5d6660; --acento: #24382e; --raya: rgba(29,40,35,.16); --curva: 10px; }
+  body[data-e=ciudad]    { --fondo: #14213d; --tinta: #f6ecd2; --suave: #aab8dc; --acento: #ffd35c; --raya: rgba(170,184,220,.28); --curva: 5px; --titulo: "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif; color-scheme: dark; }
+  body[data-e=periodico] { --fondo: #f0f0ec; --tinta: #121212; --suave: #57534b; --acento: #b3131b; --raya: rgba(20,18,15,.35); --curva: 0px; --letra: ui-serif, "New York", "Iowan Old Style", Georgia, serif; }
+  body[data-e=consola]   { --fondo: #0c0f0d; --tinta: #c8d3cb; --suave: #8ba693; --acento: #62e08a; --raya: rgba(95,224,138,.28); --curva: 0px; --letra: ui-monospace, "SF Mono", Consolas, monospace; color-scheme: dark; }
+  body[data-e=salidas]   { --fondo: #101114; --tinta: #f4f1e6; --suave: #b5b3aa; --acento: #ffc61a; --raya: rgba(244,241,230,.2); --curva: 6px; --letra: "Helvetica Neue", Helvetica, Arial, sans-serif; color-scheme: dark; }
+  body[data-e=carrete]   { --fondo: #eceeec; --tinta: #18181b; --suave: #55565b; --acento: #b23a5c; --raya: rgba(24,24,27,.18); --curva: 2px; --titulo: Futura, "Century Gothic", "Avenir Next", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.5 var(--letra); transition: background .45s, color .45s; --ancho: min(100vw - 40px, 1240px); --tira: 58px; --hueco: 6px; --grande: max(460px, min(calc(var(--ancho) - 6 * (var(--tira) + var(--hueco))), calc((100vh - 310px) / .75))); }
+  main { width: var(--ancho); margin: 0 auto; padding: 38px 0 70px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  a { color: inherit; text-decoration-color: var(--acento); text-underline-offset: 3px; }
+  header { display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font: 700 46px/1.05 var(--titulo); margin: 0; letter-spacing: -.02em; }
+  header p { margin: 0; font-size: 19px; color: var(--suave); }
+  .codigo { margin-left: auto; padding: 8px 16px; border-radius: var(--curva); background: var(--tinta); color: var(--fondo); font-size: 15px; font-weight: 600; text-decoration: none; }
+
+  /* Las partes de la app: cada mundo pinta su menú como en la app */
+  nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; counter-reset: n; }
+  nav button { padding: 6px 13px; font-size: 15px; font-weight: 500; white-space: nowrap; border-radius: 99px; counter-increment: n; }
+  nav button:hover { background: var(--raya); }
+  nav [aria-current=true], nav [aria-current=true]:hover { background: var(--tinta); color: var(--fondo); }
+  [data-e=papel] nav [aria-current=true] { background: none; color: inherit; font-weight: 700; box-shadow: inset 0 0 0 1.6px var(--tinta); border-radius: 48% 52% 46% 54% / 62% 48% 58% 44%; rotate: -1deg; }
+  [data-e=ciudad] nav button { font: 700 17px/1.4 var(--titulo); text-transform: uppercase; letter-spacing: .06em; border-radius: 4px; color: #b9c7ec; }
+  [data-e=ciudad] nav [aria-current=true] { background: none; color: var(--acento); text-shadow: 0 0 12px rgba(255,190,60,.75); }
+  [data-e=ciudad] h1 { text-transform: uppercase; letter-spacing: .02em; color: var(--acento); text-shadow: 0 0 22px rgba(255,180,50,.55); }
+  [data-e=periodico] main { border-top: 4px solid; padding-top: 34px; }
+  [data-e=periodico] nav { border-block: 1px solid; gap: 0; }
+  [data-e=periodico] nav button { border-radius: 0; font-weight: 700; padding: 6px 14px; }
+  [data-e=periodico] h1 { font-weight: 900; font-size: 60px; letter-spacing: -.035em; } [data-e=periodico] header p { font-style: italic; }
+  [data-e=consola] nav { background: var(--acento); color: #08110b; gap: 0; } [data-e=consola] nav button { border-radius: 0; font-size: 14px; padding: 5px 10px; text-transform: lowercase; }
+  [data-e=consola] nav button::before { content: counter(n) ":"; } [data-e=consola] nav [aria-current=true] { background: #08110b; color: var(--acento); } [data-e=consola] nav [aria-current=true]::after { content: "*"; }
+  [data-e=consola] h1 { font-size: 34px; letter-spacing: 0; } [data-e=consola] h1::before { content: "❯ "; color: var(--acento); } [data-e=consola] header p::before { content: "# "; }
+  [data-e=salidas] nav button { border-radius: 4px; padding: 3px 9px 3px 3px; font-weight: 600; font-size: 14px; } [data-e=salidas] nav button::before { content: "A" counter(n); display: inline-block; min-width: 27px; margin-right: 6px; padding: 2px 4px; text-align: center; border-radius: 3px; background: var(--acento); color: #101114; font-weight: 800; font-size: 12px; }
+  [data-e=salidas] nav [aria-current=true] { background: var(--acento); color: #101114; } [data-e=salidas] nav [aria-current=true]::before { background: #101114; color: var(--acento); }
+  /* La tira de negativos, con sus agujeros */
+  [data-e=carrete] nav { --agujeros: repeating-linear-gradient(90deg, var(--fondo) 0 8px, transparent 8px 17px); padding: 14px 7px; border-radius: 2px; color: #f3f0ea; background: var(--agujeros) 5px 4px / calc(100% - 10px) 5px no-repeat, var(--agujeros) 5px calc(100% - 4px) / calc(100% - 10px) 5px no-repeat, #131214; }
+  [data-e=carrete] nav button { border-radius: 2px; font-size: 14px; background: #29272c; } [data-e=carrete] nav button:hover { background: #3a373e; }
+  [data-e=carrete] nav [aria-current=true], [data-e=carrete] nav [aria-current=true]:hover { background: #f3f0ea; color: #18181b; box-shadow: 0 0 0 2.5px #ff9d7d; border-radius: 46% 54% 48% 52% / 58% 46% 54% 42%; }
+  [data-e=carrete] h1 { font-weight: 600; letter-spacing: -.01em; }
+  [data-e=salidas] h1 { background: var(--acento); color: #101114; padding: 6px 16px 8px; border-radius: 5px; align-self: center; font-size: 38px; } [data-e=salidas] header { align-items: center; }
+
+  /* Siete tiras de la misma pantalla. La foto no cambia de tamaño: la tira se abre, como una puerta */
+  .mundos { display: flex; gap: var(--hueco); height: calc(var(--grande) * .75); }
+  .tira { position: relative; flex: 1 1 var(--tira); overflow: hidden; border-radius: var(--curva); background: var(--raya); }
+  .ya .tira { transition: flex .55s cubic-bezier(.22,.8,.26,1); } .ya .tira span { transition: opacity .3s; }   /* al abrir la página, sin animar */
+  .tira.va { flex: 0 0 var(--grande); }
+  .tira img { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 4 / 3; max-width: none; translate: -50% 0; transition: opacity .25s; }
+  .tira button { position: absolute; inset: 0; z-index: 2; border-radius: inherit; outline-offset: -5px; }
+  .tira button span { position: absolute; inset: auto 0 0 0; height: 220px; display: flex; align-items: center; writing-mode: vertical-rl; rotate: 180deg; padding: 18px 0 0; color: #fff; font-size: 19px; font-weight: 700; background: linear-gradient(to bottom, rgba(0,0,0,.82) 45%, transparent); }
+  .tira button:hover span { letter-spacing: .04em; }
+  .tira.va button { pointer-events: none; } .tira.va button span { opacity: 0; }
+  .tira[data-m=ciudad] span { font-family: "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+  .tira[data-m=periodico] span { font-family: ui-serif, "New York", Georgia, serif; font-weight: 900; } .tira[data-m=consola] span { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-weight: 500; text-transform: lowercase; }
+  .tira[data-m=carrete] span { font-family: Futura, "Century Gothic", "Avenir Next", sans-serif; font-weight: 500; }
+
+  .pie { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: start; margin: 18px 0 0; min-height: 6em; }
+  .pie h2 { font: 700 27px/1.2 var(--titulo); margin: 0 0 4px; } .pie p { margin: 0; max-width: 46em; text-wrap: pretty; }
+  .pie div p + p { color: var(--suave); margin-top: 4px; }
+  .pasos { display: flex; gap: 6px; } .pasos button { width: 46px; height: 46px; font-size: 20px; border-radius: var(--curva); border: 1px solid var(--raya); } .pasos button:hover { background: var(--raya); }
+
+  dl { display: grid; grid-template-columns: minmax(210px, 1fr) 2.4fr; margin: 58px 0 0; border-bottom: 1px solid var(--raya); }
+  dt, dd { margin: 0; padding: 18px 0; border-top: 1px solid var(--raya); } dt { font: 700 20px/1.35 var(--titulo); padding-right: 24px; } dd { max-width: 46em; text-wrap: pretty; }
+  footer { margin-top: 30px; color: var(--suave); font-size: 15px; max-width: 54em; }
+  @media (max-width: 820px) {
+    body { --tira: 46px; --grande: calc(var(--ancho) * .75); --hueco: 5px; } main { padding-top: 24px; } h1 { font-size: 38px; } .codigo { margin: 6px 0 4px; }
+    nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .mundos { flex-direction: column; height: auto; } .tira { flex: 0 0 var(--tira); } .tira img { height: auto; width: 100%; }
+    .tira button span { writing-mode: horizontal-tb; rotate: none; height: 100%; inset: 0; padding: 0 0 0 16px; background: linear-gradient(to right, rgba(0,0,0,.82) 30%, transparent); }
+    .pie { grid-template-columns: 1fr; } .pasos { order: -1; justify-content: flex-end; margin-bottom: -46px; } .pie h2 { padding-right: 110px; min-height: 46px; }
+    dl { grid-template-columns: 1fr; } dd { border: 0; padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body data-e="bosque">
+<main>
+  <header><h1>UrsaOS</h1><p>Tu día, tus carpetas y Claude Code, en una app para el Mac.</p><!--github--><a class="codigo" href="https://github.com/juliangzmarcos/ursa-os">Ver el código en GitHub</a><!--/github--></header>
+  <nav id="partes" aria-label="Partes de la app"></nav>
+  <div class="mundos" id="mundos" role="group" aria-label="El mismo día, en siete mundos"></div>
+  <div class="pie">
+    <div aria-live="polite"><h2 id="que"></h2><p id="dice"></p><p id="mundo"></p></div>
+    <div class="pasos"><button id="atras" aria-label="Parte anterior">←</button><button id="alante" aria-label="Parte siguiente">→</button></div>
+  </div>
+  <dl aria-label="En qué se basa">
+    <dt>Tus carpetas mandan</dt><dd>No hay base de datos ni nube. Lo que ves sale de ficheros de texto que puedes abrir y de tu calendario.</dd>
+    <dt>Mirar no cuesta</dt><dd>Tu día, la oficina y las noticias se calculan en tu Mac. Solo se gasta IA cuando hablas con ella.</dd>
+    <dt>Nada cambia sin tu «Sí»</dt><dd>Claude propone. Lo que toca tu calendario es código normal, que lo comprueba y sabe deshacerlo.</dd>
+  </dl>
+  <footer>
+    <!--github--><p><a href="https://github.com/juliangzmarcos/ursa-os#instalar">Cómo instalarla</a> · <a href="https://github.com/juliangzmarcos/ursa-os">Ver el código, en GitHub</a></p><!--/github-->
+    <p>La hace Julián González Marcos, estudiante de Inteligencia Artificial en la UC3M. <a href="https://www.linkedin.com/in/juliangonzalezmarcos">LinkedIn</a></p>
+    <p>Son fotos de la app de verdad, con los datos de Ada, una persona inventada. Con las flechas se cambia de parte, y con los números del 1 al 7, de mundo. Esta página no guarda ni envía nada y se abre en cualquier ordenador o móvil; la app necesita un Mac con chip de Apple y macOS 26.</p>
+  </footer>
+</main>
+<script>
+const DENTRO = null;   // las fotos, si van dentro de la página (publicar/paseo.sh --unico)
+const MUNDOS = [
+  ['bosque', 'Bosque', 'Tu día es un sendero. Amanece, nieva y se hace de noche contigo.'],
+  ['papel', 'Papel', 'Un cuaderno bueno: tinta, papel y notas al margen escritas a mano.'],
+  ['ciudad', 'Ciudad', 'Una torre de noche: cada cosa del día, en una habitación con la luz encendida.'],
+  ['periodico', 'Periódico', 'Tu día en portada, con su titular, su foto y sus clasificados.'],
+  ['consola', 'Consola', 'Una terminal de verdad: todo en texto y sin soltar el teclado.'],
+  ['salidas', 'Salidas', 'El panel de un aeropuerto: a qué hora sale cada cosa y si vas con tiempo.'],
+  ['carrete', 'Carrete', 'La mesa de un fotógrafo, con tus fotos. La app coge los colores de la que elijas.'],
+];
+const PARTES = [
+  ['hoy', 'Hoy', 'Una cosa cada vez', 'Lo que toca ahora, el día por orden y lo que vence. Si algo se quedó sin hacer, te busca otro hueco.'],
+  ['oficina', 'Oficina', 'Un oso por cada carpeta', 'Cada parte de tu vida es una habitación del edificio. Escribes lo que necesitas y el organizador va andando hasta quien lo lleva.'],
+  ['claude', 'Claude', 'Propone, y tú dices que sí', '«Pasa Óptica a las cinco.» Enseña el cambio con su botón, avisa si choca con algo, y se puede deshacer.'],
+  ['semana', 'Semana', 'Todo en su hora', 'Tu calendario y tus ratos de estudio juntos. Se arrastran con el ratón, y pregunta antes de moverlos.'],
+  ['plazos', 'Plazos', 'Lo que tiene fecha', 'De los estudios y de fuera, en una sola lista. Lo lejano se queda plegado para no agobiar.'],
+  ['uni', 'Uni', 'El camino hasta el examen', 'Cuánto falta, qué bloque va cada día y qué nota necesitas. Si no estudias, esta parte no sale.'],
+  ['hojas', 'Fórmulas', 'Lo que hay que saberse', 'Las fórmulas y los pasos de cada tema, sacados de tus apuntes. Se tapan las respuestas y las dices antes de mirar.'],
+  ['duda', 'Apuntes', 'Lo buscas con tus palabras', 'Escribes lo que no te sale y te lleva al apartado de tus apuntes donde está. No contesta por ti: te enseña lo que escribiste.'],
+  ['repaso', 'Repaso', 'Tarjetas de tus apuntes', 'Vuelven antes cuanto más cerca está el examen. Y un test corto con preguntas de tu temario.'],
+  ['proyectos', 'Proyectos', 'Dónde lo dejaste', 'Cómo va cada carpeta de código, qué tiene sin guardar y las ideas para después.'],
+  ['mesa', 'Modo mesa', 'Para mirarlo desde la silla', 'El Mac a pantalla completa mientras estudias en papel: la hora, lo que queda y lo que viene. Cada mundo tiene su reloj.'],
+  ['cierre', 'Cierre', 'Dos minutos y a descansar', 'Lo que has hecho y mañana ya preparado. Quitas lo que no quieras y listo. Lo que no hiciste no se cuenta.'],
+  ['cielo', 'Cielo', 'Lo que Claude sabe de ti', 'Cada carpeta es una constelación: lo que recuerda y lo que sabe hacer. Lo privado no se mira.'],
+];
+let e = 0, p = 0;
+const $ = id => document.getElementById(id), foto = (p, e) => { const n = PARTES[p][0] + '-' + MUNDOS[e][0]; return DENTRO ? DENTRO[n] : 'paseo/' + n + '.webp'; };
+const lee = h => { const [a, b] = h.slice(1).split('/'), i = PARTES.findIndex(x => x[0] === a), j = MUNDOS.findIndex(x => x[0] === b); if (i >= 0) p = i; if (j >= 0) e = j; };
+const crea = (que, dentro, ...hijos) => { const x = document.createElement(que); x.append(...hijos); dentro.append(x); return x; };
+const botones = PARTES.map((x, i) => { const b = crea('button', $('partes'), x[1]); b.onclick = () => { p = i; pinta(); }; return b; });
+const tiras = MUNDOS.map((m, i) => {
+  const t = crea('div', $('mundos')); t.className = 'tira'; t.dataset.m = m[0];
+  const b = crea('button', t); crea('span', b, m[1]); b.setAttribute('aria-label', m[1]); b.onclick = () => { e = i; pinta(); };
+  return t;
+});
+function pinta() {
+  document.body.dataset.e = MUNDOS[e][0];
+  botones.forEach((b, i) => { b.setAttribute('aria-current', i === p); if (i === p && innerWidth <= 820) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  tiras.forEach((t, i) => {
+    t.classList.toggle('va', i === e); t.firstChild.setAttribute('aria-pressed', i === e); t.firstChild.tabIndex = i === e ? -1 : 0;
+    // La foto nueva se pone encima cuando ya ha llegado: así nunca se ve un hueco
+    const im = new Image(); im.alt = i === e ? PARTES[p][1] + ', en ' + MUNDOS[i][1] : ''; im.dataset.r = foto(p, i).slice(-60);
+    im.onload = () => { if (im.dataset.r !== foto(p, i).slice(-60)) return; t.querySelectorAll('img').forEach(x => x.remove()); t.append(im); };
+    im.src = foto(p, i);
+  });
+  $('que').textContent = PARTES[p][2]; $('dice').textContent = PARTES[p][3]; $('mundo').textContent = MUNDOS[e][1] + '. ' + MUNDOS[e][2];
+  try { history.replaceState(null, '', '#' + PARTES[p][0] + '/' + MUNDOS[e][0]); } catch (_) {}
+}
+const mueve = n => { p = (p + n + PARTES.length) % PARTES.length; pinta(); };
+$('atras').onclick = () => mueve(-1); $('alante').onclick = () => mueve(1);
+addEventListener('keydown', x => { if (x.metaKey || x.ctrlKey || x.altKey) return; if (x.key === 'ArrowRight') mueve(1); if (x.key === 'ArrowLeft') mueve(-1); if (x.key >= '1' && x.key <= '7') { e = x.key - 1; pinta(); } });
+addEventListener('hashchange', () => { lee(location.hash); pinta(); });
+lee(location.hash); pinta(); setTimeout(() => $('mundos').classList.add('ya'), 80);
+</script>
+</body>
+</html>

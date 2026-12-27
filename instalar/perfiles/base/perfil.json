@@ -1,0 +1,17 @@
+{
+ "nombre": "Para todo el mundo",
+ "emoji": "🧭",
+ "frase": "El día, la semana y tus carpetas",
+ "siempre": true,
+ "areas": ["trabajo", "personal/casa", "personal/salud"],
+ "skills_en": "organizador",
+ "skills": {
+  "organizar": "qué toca ahora, la semana y lo que se quedó sin hacer",
+  "cierre-del-dia": "lo que has hecho y la primera cosa de mañana, en cinco minutos",
+  "nueva-area": "una carpeta nueva, con sus instrucciones y su habitación",
+  "nueva-skill": "convertir algo que repites en una skill"
+ },
+ "empezar": [
+  {"titulo": "Cuéntale a tu organizador qué tienes esta semana", "detalle": "Monta la agenda y las listas, preguntándote.", "en": "organizador", "dile": "¡Hola! Acabo de instalar UrsaOS. Pregúntame qué tengo esta semana y ayúdame a organizarlo."}
+ ]
+}

@@ -1,0 +1,31 @@
+name: pruebas
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    name: El panel, el bot y el instalador
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: /usr/bin/python3 -m unittest discover -s pruebas
+  app:
+    name: La app
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: app/construir.sh --rapido
+      # El de aquí puede ser más listo que el de quien se la instale: con el primero de macOS 26 no compilaba (27 dic)
+      - name: También con el compilador más antiguo que haya
+        shell: zsh -e {0}
+        run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode_26.*.app | sort -V | head -1)/Contents/Developer"
+          swiftc --version
+          cd app && swiftc -typecheck -swift-version 5 -module-name UrsaOS -target arm64-apple-macos26.0 fuentes/**/*.swift

@@ -1,0 +1,4 @@
+#!/bin/sh
+# ursa — UrsaOS desde la terminal, y para el Claude de cualquier carpeta. Sin nada detrás dice todo lo que sabe hacer (panel/orden.py).
+yo="$0"; while [ -L "$yo" ]; do d=$(readlink "$yo"); case "$d" in /*) yo="$d" ;; *) yo="$(dirname "$yo")/$d" ;; esac; done
+exec /usr/bin/python3 "$(cd "$(dirname "$yo")" && pwd)/panel/orden.py" "$@"

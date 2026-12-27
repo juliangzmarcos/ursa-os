@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+# Lo tuyo: tus ajustes, lo que calcula el panel y lo que apunta el bot. Nunca al repo
+/ursaos.json
+/ursaos.json.*
+estado/
+panel/cache/
+# La app ya construida: se hace con app/construir.sh
+app/hecha.noindex/

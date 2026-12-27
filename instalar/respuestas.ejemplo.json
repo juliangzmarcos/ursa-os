@@ -1,0 +1,19 @@
+{
+ "nombre": "Ada",
+ "sobre": "2.º de Historia",
+ "perfiles": ["estudiante"],
+ "raiz": "~/dev",
+ "areas": [
+  {"nombre": "organizador", "sala": "recepcion"},
+  {"nombre": "universidad", "letrero": "Universidad", "emoji": "🎓", "carpeta": "universidad", "para": "estudiar, apuntes y exámenes", "sala": "biblioteca", "palabras": ["estudi", "apunte", "exam", "clase", "trabajo de"]},
+  {"nombre": "dinero", "emoji": "💶", "carpeta": "personal/dinero", "para": "gastos y ahorro", "sala": "banco", "privacidad": "privada"}
+ ],
+ "estudios": "universidad",
+ "asignaturas": ["Historia del Arte", "Paleografía"],
+ "tiempo": {"ciudad": "Soria", "lat": 41.764, "lon": -2.468, "zona": "Europe/Madrid"},
+ "calendarios": {"Universidad": "uni", "Personal": "personal"},
+ "cambiar": ["Personal", "Universidad"],
+ "temas": ["arqueología"],
+ "mundo": "Papel",
+ "app": true
+}

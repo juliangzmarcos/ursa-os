@@ -1,0 +1,11 @@
+[
+ {"carpeta": "estudios", "letrero": "Estudios", "emoji": "🎓", "para": "estudiar, apuntes, exámenes y trabajos", "sala": "biblioteca", "palabras": ["estudi", "apunte", "exam", "clase", "ejercicio", "asignatura", "profe", "entrega", "nota"]},
+ {"carpeta": "proyectos", "letrero": "Proyectos", "emoji": "🛠️", "para": "lo que estás construyendo", "sala": "taller", "palabras": ["proyecto", "codigo", "programa", "repo", "web"]},
+ {"carpeta": "trabajo", "letrero": "Trabajo", "emoji": "💼", "para": "el trabajo, los clientes y las reuniones", "sala": "despacho", "palabras": ["trabajo", "reunion", "cliente", "jefe", "cv", "linkedin", "entrevista"]},
+ {"carpeta": "personal/salud", "letrero": "Salud", "emoji": "🩺", "para": "médicos, medicinas y cómo estás de salud", "sala": "enfermeria", "privacidad": "discreta", "palabras": ["salud", "medic", "pastilla", "dentista", "fisio", "analitic", "dormir"]},
+ {"carpeta": "personal/dinero", "letrero": "Dinero", "emoji": "💶", "para": "gastos, ahorro y papeles", "sala": "banco", "privacidad": "privada", "palabras": ["dinero", "gasto", "ahorr", "banco", "factura", "presupuest", "impuesto"]},
+ {"carpeta": "personal/deporte", "letrero": "Deporte", "emoji": "🏋️", "para": "entrenar y las rutinas", "sala": "gimnasio", "palabras": ["deporte", "entren", "gimnas", "gym", "correr", "pesas", "rutina"]},
+ {"carpeta": "personal/casa", "letrero": "Casa", "emoji": "🏠", "para": "la casa, las compras y las averías", "sala": "salon", "palabras": ["casa", "piso", "compra", "alquiler", "averia", "recibo"]},
+ {"carpeta": "personal/coche", "letrero": "Coche", "emoji": "🚗", "para": "el coche", "sala": "garaje", "palabras": ["coche", "taller", "itv", "seguro", "aparca"]},
+ {"carpeta": "personal/mente", "letrero": "Mente", "emoji": "🧠", "para": "cómo te sientes", "sala": "salon", "privacidad": "privada", "palabras": ["me siento", "animo", "ansiedad", "agobi", "triste"]}
+]

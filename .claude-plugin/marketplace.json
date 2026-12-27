@@ -1,0 +1,21 @@
+{
+ "name": "ursaos",
+ "owner": {
+  "name": "UrsaOS"
+ },
+ "metadata": {
+  "description": "Las skills de UrsaOS, sueltas: valen en cualquier ordenador, sin instalar la app."
+ },
+ "plugins": [
+  {
+   "name": "estudiante",
+   "source": "./instalar/perfiles/estudiante",
+   "description": "Estudiar con Claude: monta el curso con una foto del horario, hace los apuntes, prepara los exámenes y estudia contigo sin darte la solución a la primera."
+  },
+  {
+   "name": "desarrollador",
+   "source": "./instalar/perfiles/desarrollador",
+   "description": "Programar con cabeza: empezar bien un proyecto, buscar un fallo con método, repasar antes de subir, entender el código de una IA y saber contarlo."
+  }
+ ]
+}

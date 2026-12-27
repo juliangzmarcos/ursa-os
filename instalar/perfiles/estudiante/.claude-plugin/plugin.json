@@ -1,0 +1,17 @@
+{
+ "name": "estudiante",
+ "version": "1.0.0",
+ "description": "Estudiar con Claude: monta el curso con una foto del horario, hace los apuntes, prepara los exámenes y estudia contigo sin darte la solución a la primera.",
+ "author": {
+  "name": "UrsaOS"
+ },
+ "homepage": "https://github.com/juliangzmarcos/ursa-os",
+ "license": "MIT",
+ "keywords": [
+  "español",
+  "estudiar",
+  "universidad",
+  "apuntes",
+  "exámenes"
+ ]
+}

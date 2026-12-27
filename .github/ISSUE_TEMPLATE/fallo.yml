@@ -1,0 +1,27 @@
+name: 🐛 Algo no va
+description: Un fallo, algo raro o que no se entiende
+title: "Fallo: "
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado?
+      description: Qué hacías, qué esperabas y qué ha salido. Una captura ayuda mucho; tapa lo personal.
+    validations: { required: true }
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde?
+      options: [La app del Mac, La oficina, El chat, Telegram, Al instalarlo, El panel en el navegador, Otro sitio]
+  - type: textarea
+    id: comprobar
+    attributes:
+      label: Lo que dice la comprobación
+      description: "En la Terminal, desde la carpeta de UrsaOS: python3 instalar/instalar.py --comprobar. Míralo antes de pegarlo: pueden salir nombres de carpetas."
+      render: text
+  - type: input
+    id: mac
+    attributes:
+      label: Tu Mac
+      placeholder: "MacBook Air M2, macOS 26.4"

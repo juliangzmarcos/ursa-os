@@ -1,0 +1,4 @@
+#!/bin/zsh
+# ursaos-bot — arranca el bot. Con zsh delante a propósito: macOS apunta los permisos (Calendario, Recordatorios) a quien arranca
+# el programa, y el bot ya los tiene así. Sin esto, los volvería a pedir.
+/usr/bin/python3 "${0:A:h}/bot.py"

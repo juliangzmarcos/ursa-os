@@ -1,0 +1,17 @@
+{
+ "name": "desarrollador",
+ "version": "1.0.0",
+ "description": "Programar con cabeza: empezar bien un proyecto, buscar un fallo con método, repasar antes de subir, entender el código de una IA y saber contarlo.",
+ "author": {
+  "name": "UrsaOS"
+ },
+ "homepage": "https://github.com/juliangzmarcos/ursa-os",
+ "license": "MIT",
+ "keywords": [
+  "español",
+  "programar",
+  "git",
+  "portafolio",
+  "depurar"
+ ]
+}

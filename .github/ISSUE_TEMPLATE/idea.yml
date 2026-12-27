@@ -1,0 +1,21 @@
+name: 💡 Una idea
+description: Algo que te gustaría que hiciera
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+    validations: { required: true }
+  - type: textarea
+    id: para
+    attributes:
+      label: ¿Para qué te serviría?
+      description: Un momento de tu día en el que lo usarías. Esto es lo que más ayuda.
+  - type: checkboxes
+    id: mano
+    attributes:
+      label: ¿Te animas?
+      options:
+        - label: Podría ayudar a hacerlo o a probarlo

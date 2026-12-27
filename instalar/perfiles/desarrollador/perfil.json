@@ -1,0 +1,17 @@
+{
+ "nombre": "Programo",
+ "emoji": "🛠️",
+ "frase": "Proyectos, git y contar lo que haces",
+ "areas": ["proyectos", "trabajo"],
+ "skills_en": "siempre",
+ "skills": {
+  "nuevo-proyecto": "empezarlo bien: la carpeta, git, el README y la versión más pequeña que ya sirve",
+  "buscar-el-fallo": "por qué falla, con método, y una prueba para que no vuelva",
+  "antes-de-subir": "claves, restos, pruebas y un mensaje que se entienda",
+  "entender-el-codigo": "un mapa, seguir un dato y saber contarlo, también lo que hizo una IA",
+  "contar-el-proyecto": "el README, la ficha del portafolio y el CV, sin inventar nada"
+ },
+ "empezar": [
+  {"titulo": "Trae un proyecto, o empieza uno", "detalle": "Lo que tenga git en tu carpeta sale solo en Proyectos.", "en": "proyectos", "dile": "Quiero empezar un proyecto, o poner en orden uno que ya tengo (skill nuevo-proyecto)."}
+ ]
+}
