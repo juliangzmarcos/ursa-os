@@ -13,6 +13,8 @@
 <meta property="og:image" content="https://juliangzmarcos.github.io/ursa-os/fotos/tarjeta.png">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:locale" content="es_ES">
+<link rel="alternate" hreflang="es" href="https://juliangzmarcos.github.io/ursa-os/">
+<link rel="alternate" hreflang="en" href="https://juliangzmarcos.github.io/ursa-os/en/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <style>
@@ -34,7 +36,7 @@
   header { display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 20px; }
   h1 { font: 700 46px/1.05 var(--titulo); margin: 0; letter-spacing: -.02em; }
   header p { margin: 0; font-size: 19px; color: var(--suave); }
-  header a:first-of-type { margin-left: auto; font-size: 15px; font-weight: 600; }
+  header a:not(.codigo) { font-size: 15px; font-weight: 600; } header a:first-of-type { margin-left: auto; }
   .codigo { padding: 8px 16px; border-radius: var(--curva); background: var(--tinta); color: var(--fondo); font-size: 15px; font-weight: 600; text-decoration: none; }
 
   /* Las partes de la app: cada mundo pinta su menú como en la app */
@@ -102,7 +104,7 @@
 </head>
 <body data-e="bosque">
 <main>
-  <header><h1>UrsaOS</h1><p>Tu día, tus carpetas y Claude Code, en una app para el Mac.</p><!--github--><a href="#video">▶︎ Vídeo, 42 s</a><a class="codigo" href="https://github.com/juliangzmarcos/ursa-os">Ver el código en GitHub</a><!--/github--></header>
+  <header><h1>UrsaOS</h1><p>Tu día, tus carpetas y Claude Code, en una app para el Mac.</p><!--github--><a href="#video">▶︎ Vídeo, 42 s</a><a href="en/" lang="en">In English</a><a class="codigo" href="https://github.com/juliangzmarcos/ursa-os">Ver el código en GitHub</a><!--/github--></header>
   <nav id="partes" aria-label="Partes de la app"></nav>
   <div class="mundos" id="mundos" role="group" aria-label="El mismo día, en siete mundos"></div>
   <div class="pie">
