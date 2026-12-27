@@ -256,7 +256,7 @@ def plan(r):
                 pasos[-1]["lista"] = [[x["titulo"], x["para"]] for x in suyas]
     pon("ajustes", config.FICHERO, "lo que has elegido aquí" + (" (guardo una copia del que hay)" if os.path.exists(config.FICHERO) else ""), True)
     if s["app"]:
-        pon("app", APP, "la app, construida en este Mac (uno o dos minutos)" + (". Cambia la que hay" if os.path.isdir(APP) else ""), True)
+        pon("app", APP, "la app, construida en este Mac (unos minutos)" + (". Cambia la que hay" if os.path.isdir(APP) else ""), True)
         pon("marcha", APP, "la abre, y con eso UrsaOS ya está en marcha", True)
     return pasos, s
 
@@ -483,7 +483,7 @@ def actualizar(di=print):
     nuevos = _git("log", "--format=· %s", "%s..HEAD" % antes)[1]
     di("Lo nuevo:\n" + nuevos if nuevos else "Ya tenías lo último.")
     if os.path.isdir(APP) and version_de_la_app() != version_del_codigo():
-        di("Construyo la app otra vez (uno o dos minutos)…")
+        di("Construyo la app otra vez (unos minutos)…")
         ok, porque = construir_app(lambda _, t: None)
         if not ok:
             di("La app nueva no ha salido, y sigue la de antes: " + porque)

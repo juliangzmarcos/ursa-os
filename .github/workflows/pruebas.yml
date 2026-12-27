@@ -15,6 +15,32 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: /usr/bin/python3 -m unittest discover -s pruebas
+  instalar:
+    name: Instalarla entera en un Mac limpio
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      # Lo mismo que hace quien se la pone: la línea del README, con respuestas de ejemplo. Sin Xcode, que es lo normal
+      - name: Ponerla
+        run: |
+          sudo xcode-select -s /Library/Developer/CommandLineTools
+          URSA_REPO="file://$GITHUB_WORKSPACE" sh instalar.sh --hacer "$GITHUB_WORKSPACE/instalar/respuestas.ejemplo.json"
+      # Aquí no hay Claude Code ni nadie que conteste al permiso del calendario: lo demás tiene que ir
+      - name: Ver que funciona
+        run: |
+          cd ~/ursa-os; codesign --verify --deep --strict ~/Applications/UrsaOS.app
+          for i in $(seq 12); do sleep 10; python3 instalar/instalar.py --comprobar > ~/como-va.txt || true; [ "$(grep -v '^✅' ~/como-va.txt | grep -vc 'Claude Code')" = 0 ] && break; done
+          cat ~/como-va.txt; screencapture -x ~/pantalla.png || true; ./ursa hoy
+          [ "$(grep -c '^✅' ~/como-va.txt)" -ge 9 ] && [ "$(grep -v '^✅' ~/como-va.txt | grep -vc 'Claude Code')" = 0 ]
+      - name: Quitarla, y que no quede nada en marcha
+        run: |
+          python3 ~/ursa-os/instalar/instalar.py --quitar < /dev/null; sleep 3
+          if pgrep -fl "UrsaOS.app|ursa-os/(automaticas|panel)"; then exit 1; fi
+          [ ! -e ~/Applications/UrsaOS.app ] && [ -f ~/dev/TAREAS.md ] && [ -d ~/dev/universidad ]
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: pantalla, path: ~/pantalla.png, retention-days: 7 }
   app:
     name: La app
     runs-on: macos-26

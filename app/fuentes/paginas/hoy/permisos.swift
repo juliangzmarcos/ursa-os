@@ -14,9 +14,11 @@ struct AvisosDeHoy: View {
                 HayVersionNueva()
                 if avisador.permiso == .sinPedir { PideAvisos() } else if avisador.preguntaInicio { PideInicio() }
             }
+        #endif
+        if m.dia.sinCalendario { SinCalendario() }  // antes que los primeros pasos: sin él no sale nada
+        #if os(macOS)
             Bienvenida()
         #endif
-        if m.dia.sinCalendario { SinCalendario() }
         if let v = m.viejo {
             let dice =
                 movil
@@ -77,7 +79,7 @@ struct SinCalendario: View {
                 Text(
                     movil
                         ? "Se arregla en tu Mac: Ajustes del Sistema → Privacidad y seguridad → Calendarios."
-                        : "Por eso no sale nada. Activa «Python» (o «osascript») en la lista, y en unos minutos aparece."
+                        : "Por eso no sale nada. Activa «python3» (o «Python») en la lista, y en unos minutos aparece."
                 ).font(.callout).foregroundStyle(.secondary)
             }
             Spacer()

@@ -6,7 +6,7 @@
 
 Cada carpeta de tu vida es una habitación de una oficina, y en cada una hay un oso que lleva eso.
 
-[**Verla en el navegador**](https://juliangzmarcos.github.io/ursa-os/) · [Instalar](#instalar) · [Cómo está hecha](#cómo-está-hecho) · [Privacidad](docs/PRIVACIDAD.md) · [Buzón de ideas](../../issues/new/choose) · [English](README.en.md)
+[**Vídeo, 42 s**](https://juliangzmarcos.github.io/ursa-os/#video) · [**Verla en el navegador**](https://juliangzmarcos.github.io/ursa-os/) · [Instalar](#instalar) · [Cómo está hecha](#cómo-está-hecho) · [Privacidad](docs/PRIVACIDAD.md) · [Buzón de ideas](../../issues/new/choose) · [English](README.en.md)
 
 [![Las pruebas](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml)
 
@@ -25,6 +25,10 @@ Si usas [Claude Code](https://claude.com/claude-code) para algo más que program
 - **¿Qué ha pasado?** Quién está trabajando, quién espera una respuesta tuya y qué has hecho hoy.
 
 Y para lo rápido hay un chat (en la app y, si quieres, en Telegram) que habla con tu **organizador**: «pasa Física a las cinco», «recuérdame llamar mañana a las diez». Enseña el cambio y **no toca nada hasta que pulsas «Sí»**.
+
+<a href="https://juliangzmarcos.github.io/ursa-os/#video"><img src="docs/fotos/video.webp" width="860" alt="Cinco momentos del vídeo: 47 cosas en la cabeza, el único mensaje que importa de un grupo, un plan que espera tu sí, una IA que no se acuerda de nada y el edificio donde cada cosa tiene su habitación. Pulsa para verlo"></a>
+
+<sub>Cuatro líos de una tarde cualquiera y cómo se quitan de en medio, en 42 segundos. Se entiende también sin sonido.</sub>
 
 <table>
 <tr>
@@ -112,7 +116,7 @@ En la Terminal:
 curl -fsSL https://raw.githubusercontent.com/juliangzmarcos/ursa-os/main/instalar.sh | sh
 ```
 
-Baja UrsaOS a `~/ursa-os` y abre una página en tu navegador que te pregunta quién eres, para qué lo quieres, si **empiezas una carpeta nueva o usas una que ya tienes**, y qué habitaciones quieres en la oficina. Antes de tocar nada ves la lista de lo que se va a crear. **Nunca cambia ni borra un fichero tuyo.**
+Baja UrsaOS a `~/ursa-os` y abre una página en tu navegador que te pregunta quién eres, para qué lo quieres, si **empiezas una carpeta nueva o usas una que ya tienes**, y qué habitaciones quieres en la oficina. Antes de tocar nada ves la lista de lo que se va a crear. **Nunca cambia ni borra un fichero tuyo.** La app se construye en tu Mac, en unos minutos; al abrirla, macOS te preguntará si «python3» puede ver tu calendario: es UrsaOS.
 
 <img src="docs/fotos/instalar.png" width="860" alt="El instalador: un oso avanza por un sendero hasta su casa mientras eliges para qué lo quieres y se construye tu oficina, piso a piso">
 

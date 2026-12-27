@@ -2,7 +2,7 @@
 
 **Your day, your folders and Claude Code, in one Mac app.** *(The interface is in Spanish for now.)*
 
-[**See it in your browser**](https://juliangzmarcos.github.io/ursa-os/) · [Install](#install) · [How it's built](#how-its-built) · [Español](README.md)
+[**Video, 42 s**](https://juliangzmarcos.github.io/ursa-os/#video) · [**See it in your browser**](https://juliangzmarcos.github.io/ursa-os/) · [Install](#install) · [How it's built](#how-its-built) · [Español](README.md)
 
 [![Tests](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juliangzmarcos/ursa-os/actions/workflows/pruebas.yml)
 
@@ -42,7 +42,7 @@ You need an Apple silicon Mac with macOS 26 or later, and Claude Code on a paid 
 curl -fsSL https://raw.githubusercontent.com/juliangzmarcos/ursa-os/main/instalar.sh | sh
 ```
 
-It downloads UrsaOS to `~/ursa-os` and opens a page that asks whether to start a new folder or use one you already have, shows you the full list of what it will create, and never changes or deletes your files. To update, double-click `actualizar.command`. To uninstall: `python3 instalar/instalar.py --quitar`.
+It downloads UrsaOS to `~/ursa-os` and opens a page that asks whether to start a new folder or use one you already have, shows you the full list of what it will create, and never changes or deletes your files. The app is built on your Mac, in a few minutes; when it opens, macOS asks whether “python3” may see your calendar: that's UrsaOS. To update, double-click `actualizar.command`. To uninstall: `python3 instalar/instalar.py --quitar`.
 
 Prefer your AI to do it? Paste [INSTALAR-CON-IA.md](INSTALAR-CON-IA.md) into Claude Code or Codex.
 

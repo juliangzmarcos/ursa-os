@@ -13,7 +13,7 @@ struct Pantalla: View {
                     titulo: movil ? "Todavía no tengo tu día" : "Preparando tu día",
                     texto: movil
                         ? "Voy a por él a tu Mac."
-                        : "La primera vez tarda unos segundos: estoy leyendo tu calendario, tus plazos y tus carpetas.",
+                        : "La primera vez tarda unos segundos: leo tu calendario, tus plazos y tus carpetas. Si el Mac te pregunta por «python3», soy yo: dale permiso.",
                     siTarda: movil
                         ? "No llego a tu Mac. En cuanto esté encendido y con conexión, lo traigo."
                         : "Tarda más de lo normal. Apaga UrsaOS con ⌘Q y ábrela otra vez; si sigue igual, en Ajustes (⌘ y coma) se ve qué no arranca.",

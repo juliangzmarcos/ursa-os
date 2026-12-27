@@ -41,7 +41,7 @@ PASOS
    Pregúntame si adelante. Si quiero cambiar algo, vuelve al paso 4.
 6. Con mi sí:
    python3 instalar/instalar.py --hacer ~/ursa-respuestas.json
-   Tarda uno o dos minutos, porque la app se construye aquí. macOS me pedirá permiso para el Calendario: avísame antes.
+   Tarda unos minutos, porque la app se construye aquí. macOS me pedirá permiso para el Calendario a nombre de «python3», que es con lo que lo lee UrsaOS: avísame antes.
 7. Comprueba que va:
    python3 instalar/instalar.py --comprobar
    Si sale algún ⚠️, arréglalo o dime qué tengo que hacer yo. Luego borra ~/ursa-respuestas.json, que es tuyo.
