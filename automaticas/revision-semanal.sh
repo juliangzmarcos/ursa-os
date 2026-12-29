@@ -1,14 +1,13 @@
 #!/bin/zsh
-# revision-semanal.sh — el domingo a las 20:00 PREPARA la revisión semanal (skill «organizar» § 6, si su organizador la tiene)
-# y el repaso del diario, sin cambiar nada: lo deja en estado/revision-AAAA-MM-DD.md para hacerla con Claude.
+# revision-semanal.sh — el domingo a las 20:00 PREPARA la revisión semanal (skill «organizar» § 6, si su organizador la tiene),
+# sin cambiar nada: lo deja en estado/revision-AAAA-MM-DD.md para hacerla con Claude.
 TAREA=revision
 source "$(dirname "$0")/lib.sh"
 
 HOY=$(date '+%F')
 ENCARGO="Tarea automática de UrsaOS: $NOMBRE NO está delante y no se cambia nada.
 Prepara la revisión semanal de la skill organizar (§ 6, en .claude/skills/organizar/6-revision-semanal.md) en MODO SOLO LECTURA: qué se hizo esta
-semana, qué quedó por colocar, qué viene la semana que viene. Añade, si hay entradas en
-${${DIARIO:-su diario}/#$HOME/~}/, tres líneas: lo que fue bien, lo que se repite y una propuesta.
+semana, qué quedó por colocar, qué viene la semana que viene. Su diario no se lee: es suyo.
 Sin sermones ni listas de lo que no hizo. Responde solo con el texto en markdown (máximo 25
 líneas), empezando por '# Revisión de la semana'.
 Los scripts, siempre con su ruta literal y desde esta carpeta (p. ej. bash .claude/skills/organizar/scripts/plazos.sh 7),

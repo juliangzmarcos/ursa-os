@@ -6,7 +6,7 @@
 
 URSA="${0:A:h:h}"
 # Quién es, sus carpetas, dónde está Claude y qué le importa del correo: todo sale de ursaos.json
-NOMBRE="" RAIZ="" ORGANIZADOR="" ESTUDIOS="" DIARIO="" CLAUDE="" PRIVADO="" ZONA="" CORREO="" CORREO_BUSCA="" CORREO_URGENTE="" CORREO_OTRO=""
+NOMBRE="" RAIZ="" ORGANIZADOR="" ESTUDIOS="" DIARIO="" CLAUDE="" PRIVADO="" VEDADO="" ZONA="" CORREO="" CORREO_BUSCA="" CORREO_URGENTE="" CORREO_OTRO=""
 eval "$(/usr/bin/python3 "$URSA/panel/config.py" --tareas)"
 # Para que los hooks de Claude Code de sus carpetas no corran en las tareas: no les sirven y gastan tokens (5 oct).
 export URSA_AUTOMATICA=1
@@ -56,6 +56,9 @@ for _s in claude_ai_Gmail $CORREO_OTRO; do
   for _h in $GMAIL_ESCRIBE; do PROHIBIDAS+=("mcp__${_s}__${_h}"); done
 done
 unset _s _h
+# Lo privado y el diario (29 dic): no basta con no dárselo ni con pedirle que no lo lea. Con esto no puede abrirlo.
+for _p in ${(f)VEDADO}; do PROHIBIDAS+=("Read(/$_p/**)"); done
+unset _p
 # Y las escrituras en Apple (24 nov): los permisos de la carpeta (el settings.local.json del organizador, como antes
 # el de universidad) dejan usar clases.js y recordatorios.js enteros, y también valen en `claude -p`. Las tareas
 # solo miran, así que se les cierran los modos que escriben. El aviso urgente lo crea el script (abajo), no Claude.
@@ -127,7 +130,7 @@ estado_gmail() {
 # claude_solo_lee <carpeta> <encargo> [herramientas Bash extra permitidas…]
 # Lo que responde sale por la salida estándar: es el script quien lo guarda, no Claude.
 # LEER=nada (antes de cargar lib.sh o de llamar): sin carpetas extra. El correo lee mensajes de cualquiera y no necesita
-# ninguna (20 dic: hasta entonces podía leer también el diario).
+# ninguna. El diario no se le da a nadie (29 dic).
 claude_solo_lee() {
   esperar_despierto
   esperar_api
@@ -136,7 +139,6 @@ claude_solo_lee() {
   local leer_tambien=() dirs=()
   if [ "${LEER:-todo}" != nada ]; then
     leer_tambien=("$URSA")                           # estado/ (hoy.json, borradores de mañana…)
-    [ -n "$DIARIO" ] && [ -d "$DIARIO" ] && leer_tambien+=("$DIARIO")
     # Las tareas corren en el organizador (24 nov): lo de los estudios (RECORDATORIOS.md, estudio.md…) se lee de allí. Nunca lo
     # personal entero: hay carpetas privadas.
     [ -n "$ESTUDIOS" ] && [ "$carpeta" != "$ESTUDIOS" ] && leer_tambien+=("$ESTUDIOS")

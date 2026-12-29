@@ -191,7 +191,7 @@ class Dudas(unittest.TestCase):
 
 class Titulos(unittest.TestCase):
     def test_sin_adornos(self):
-        for t, n in (("0. 🎯 Resumen para el examen *(23 dic 2026)*", "Resumen para el examen"), ("3. ✍️ `=` no copia una lista", "= no copia una lista"),
+        for t, n in (("0. 🎯 Resumen para el examen *(12 may 2027)*", "Resumen para el examen"), ("3. ✍️ `=` no copia una lista", "= no copia una lista"),
                      ("3.1 `∫ t sin t dt` — el clásico", "∫ t sin t dt — el clásico"), ("(a), (b) — con `n`", "(a), (b) — con n"), ("— ¿Qué?", "¿Qué?"),
                      ("4. ② 🔑 *Rolle's theorem*", "② Rolle's theorem"), ("los `__` de los *setters* y `__init__`", "los __ de los setters y __init__")):
             self.assertEqual(hojas._nombre(t), n)

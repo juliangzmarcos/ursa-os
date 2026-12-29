@@ -537,6 +537,8 @@ El equipo
 	The team
 
 == app/fuentes/mac/fichas-de-mesa.swift
+Te espera
+	Waiting for you
 Ver menos
 	See less
 Hoy
@@ -889,10 +891,10 @@ Llevárselo a \(toca?.letrero ?? "Organizador") ›
 	 is working
  están trabajando
 	 are working
- te espera
-	 is waiting for you
- te esperan
-	 are waiting for you
+tienes una pregunta por contestar
+	you have one question to answer
+tienes \(n(esperan)) preguntas por contestar
+	you have \(n(esperan)) questions to answer
 Todo tranquilo. Pulsa una habitación para hablar con su Claude.
 	All quiet. Press a room to talk to its Claude.
 uno
@@ -2164,6 +2166,12 @@ Te espera
 	Waiting for you
 hace \(d) días
 	\(d) days ago
+1 pregunta
+	1 question
+\(preguntas.count) preguntas
+	\(preguntas.count) questions
+Trabaja · \(faltan)
+	Working · \(faltan)
 Con \(trabajan) cosas
 	On \(trabajan) things
 Trabajando

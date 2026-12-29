@@ -10,6 +10,33 @@ extension Pruebas {
         igual(Mesa.para("el COCHE hace un ruido al frenar", ms2)?.id, "coche", "oficina: de quién es")
         igual(Mesa.para("comprar pan", ms2)?.id, nil, "oficina: si no está claro, de nadie")
         igual(Mesa.para("estudio en el coche", ms2)?.id, nil, "oficina: ni si empatan")
+        // Una trabaja y otra, en la misma habitación, pregunta: se ven las dos cosas (29 dic: solo salía la que trabajaba)
+        let q = { (n: Int) in J(v: ["id": "local_\(n)", "titulo": "El examen", "pide": "¿Sigue en pie el del viernes?", "cuando": "2026-12-24 09:00"]) },
+            mesa = { (estado: String, n: Int) in
+                Mesa(J(v: ["nombre": "uni", "estado": estado, "id": "local_9", "titulo": "Los ejercicios", "trabajan": 1, "preguntas": (0..<n).map { q($0).v! }]))
+            }, dos = mesa("trabaja", 1)
+        igual(
+            [dos.como(t("12:00")), mesa("trabaja", 2).como(t("12:00")), mesa("trabaja", 0).como(t("12:00")), mesa("espera", 2).como(t("12:00"))],
+            ["Trabaja · 1 pregunta", "Trabaja · 2 preguntas", "Trabajando", "2 preguntas"], "oficina: el cartel de quien trabaja y pregunta")
+        igual([dos.dice(t("12:00")), dos.sesion, dos.preguntas[0].id], ["¿Sigue en pie el del viernes?", "local_9", "local_0"], "oficina: cada cosa, con su conversación")
+        igual(
+            [VistaOficina.frase([dos]), VistaOficina.frase([dos, mesa("espera", 2)]), VistaOficina.frase([mesa("trabaja", 0)])],
+            [
+                "Uno está trabajando y tienes una pregunta por contestar.", "Uno está trabajando y tienes tres preguntas por contestar.",
+                "Uno está trabajando.",
+            ], "oficina: se cuentan las preguntas, no las habitaciones")
+        igual(
+            [Quehacer.plan(dos, ancho: 200, ahora: t("12:00"), recibe: false)].map { [$0.pasos[0].gesto == .saluda, $0.pasos.contains { $0.gesto == .teclea }] },
+            [[true, true]], "edificio: quien trabaja y pregunta se levanta a saludar y sigue")
+        igual(
+            Mesa(J(v: ["nombre": "x", "estado": "espera", "id": "local_3", "pide": "¿Vienes?"])).preguntas.map(\.id), ["local_3"],
+            "oficina: con un panel de antes, también")
+        let callada = Mesa(
+            Panel.sinDetalle(
+                J(v: ["nombre": "uni", "estado": "trabaja", "id": "local_9", "titulo": "Un secreto", "pide": "Un secreto", "preguntas": [q(1).v!]])))
+        igual(
+            [callada.titulo, callada.pide, callada.preguntas[0].titulo, callada.preguntas[0].pide, callada.preguntas[0].id], ["", "", "", "", "local_1"],
+            "oficina: en modo discreto se ve que pregunta, no qué")
         // El edificio: todas caben, ninguna pisa a otra y nadie se sale de la suya, haya las carpetas que haya y sea como sea la ventana
         var fuera = 0, encima = 0, saltos = 0, estrechas = 0
         for n in [1, 2, 3, 5, 9, 10, 11, 14, 23] {

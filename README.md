@@ -146,7 +146,7 @@ Lo para todo y la app va a la Papelera. Para apagarlo solo un rato, ⌘Q. Tus ca
 
 | | |
 |---|---|
-| 🏢 **La oficina** | Un edificio cortado por la mitad, con una habitación por carpeta. Los osos teclean, suben en ascensor, levantan la pata si te esperan o duermen. |
+| 🏢 **La oficina** | Un edificio cortado por la mitad, con una habitación por carpeta. Los osos teclean, suben en ascensor, levantan la pata si tienen algo que preguntarte, aunque estén a medias de otra cosa, o duermen. |
 | ☀️ **Hoy** | Lo de ahora, el día por orden, el tiempo y lo que vence. Con widgets y aviso antes de cada cosa. |
 | 💬 **Claude** | Una sola conversación con tu organizador, en la app y en Telegram. También por voz. |
 | 🌙 **El cierre del día** | Dos minutos por la noche: lo que has hecho y mañana ya preparado. Sin gastar nada, y sin contar lo que no hiciste. |

@@ -21,8 +21,9 @@ And that’s it. **There’s no UrsaOS server, no accounts and no usage statisti
 
 - **Normal**: everything can be seen.
 - **Discreet** (health, family): you can see that it exists and whether someone’s working there. No titles and no content.
-- **Private** (a diary, your accounts): UrsaOS doesn’t open that folder. It doesn’t show up in the search, the chat or Telegram. One exception, and only if
-  you want it: at the end of the day, the line you write in “Something good about today” is saved in your diary. To do that it looks at that day’s file.
+- **Private** (a diary, your accounts): UrsaOS doesn’t open that folder. It doesn’t show up in the search, the chat or Telegram, and the Claude that runs
+  the automatic tasks isn’t allowed to read it. Your diary has two exceptions. At the end of the day, the line you write in “Something good about today” is saved
+  in it, and to do that it looks at that day’s file. And for the morning plan and summary it checks whether there’s a file for the day before, without opening it.
 
 In `delicado` you can also list words you never want to see on Telegram, wherever they are.
 

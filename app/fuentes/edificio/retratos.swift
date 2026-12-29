@@ -46,7 +46,7 @@ struct RetratoDeSala: View {
                     return
                 }
                 guard mesa.estado != .vacia else { return }
-                let gesto: Gesto = duerme ? .duerme : mesa.estado == .espera ? .saluda : mesa.sala.gesto
+                let gesto: Gesto = duerme ? .duerme : mesa.pregunta ? .saluda : mesa.sala.gesto
                 var d = c
                 d.translateBy(x: w * 0.5, y: h - 8); d.scaleBy(x: 1.15, y: 1.15)
                 OsoEntero.dibuja(d, mesa.disfraz, Rutina.Sitio(p: .zero, gesto: gesto, hacia: 0, lleva: 1), t: quieto ? 1 : t, gorro: gorro)

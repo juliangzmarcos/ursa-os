@@ -91,6 +91,10 @@ grep -qs "El borrador automático de las 22:30"
 	grep -qs "The automatic 22:30 draft"
 avisar cierre "🌙 Cierre del día" "Dos minutos: lo de hoy, y mañana ya preparado. Está en la app; y si prefieres hablarlo, en el organizador."
 	avisar cierre "🌙 End of the day" "Two minutes: how today went, and tomorrow ready to go. It’s in the app; and if you’d rather talk it through, in the organizer."
+HUBO="hoy no hay nada en la bitácora"
+	HUBO="there’s nothing in today’s log"
+HUBO="hoy sí hay cosas en la bitácora"
+	HUBO="there are things in today’s log"
 log "empieza"
 	log "starting"
 log "${r:-borrador guardado}"
@@ -101,7 +105,7 @@ log "falló: ${r:-sin respuesta}"
 ENCARGO="Tarea automática de UrsaOS: $NOMBRE NO está delante.
 Sigue ${CIERRE/#$HOME/~}, § «El borrador automático de las 22:30»:
 solo la parte de mañana de los pasos 1 y 4 (el plan, sin promesa), para el $MANANA. No preguntes nada, no
-toques el calendario${PRIVADO:+ y no leas ${PRIVADO/#$HOME/~}}. Responde SOLO con el JSON del formato del paso 5.1,
+toques el calendario${PRIVADO:+ y no leas ${PRIVADO/#$HOME/~}}.${DIARIO:+ Su diario tampoco se lee; con saber esto basta: $HUBO.} Responde SOLO con el JSON del formato del paso 5.1,
 pero sin las claves \"confirmado\" y \"levantarse\" (con \"frase\": la lee él esa mañana en el resumen, así
 que escríbela para hoy, «Hoy…», no «Mañana…»).
 Los scripts, siempre con su ruta literal y desde esta carpeta (p. ej. bash .claude/skills/organizar/scripts/plazos.sh 3),
@@ -110,7 +114,7 @@ sin \$S, cd ni variables: si no, el permiso no casa y se deniega."
 ENCARGO="Automatic UrsaOS task: $NOMBRE is NOT here.
 Follow ${CIERRE/#$HOME/~}, § “The automatic 22:30 draft”:
 only tomorrow’s part of steps 1 and 4 (the plan, without a promise), for $MANANA. Don’t ask anything, don’t
-touch the calendar${PRIVADO:+ and don’t read ${PRIVADO/#$HOME/~}}. Answer ONLY with the JSON in the format of step 5.1,
+touch the calendar${PRIVADO:+ and don’t read ${PRIVADO/#$HOME/~}}.${DIARIO:+ Don’t read their diary either; knowing this is enough: $HUBO.} Answer ONLY with the JSON in the format of step 5.1,
 but without the keys \"confirmado\" and \"levantarse\" (with \"frase\": they read it that morning in the summary, so
 write it for today, “Today…”, not “Tomorrow…”). The keys stay in Spanish; the texts, in English.
 The scripts, always with their literal path and from this folder (e.g. bash .claude/skills/organize/scripts/plazos.sh 3),
@@ -1425,8 +1429,7 @@ log "no se pudo mandar, se intenta en 5 min: $(
 <<<
 ENCARGO="Tarea automática de UrsaOS: $NOMBRE NO está delante y no se cambia nada.
 Prepara la revisión semanal de la skill organizar (§ 6, en .claude/skills/organizar/6-revision-semanal.md) en MODO SOLO LECTURA: qué se hizo esta
-semana, qué quedó por colocar, qué viene la semana que viene. Añade, si hay entradas en
-${${DIARIO:-su diario}/#$HOME/~}/, tres líneas: lo que fue bien, lo que se repite y una propuesta.
+semana, qué quedó por colocar, qué viene la semana que viene. Su diario no se lee: es suyo.
 Sin sermones ni listas de lo que no hizo. Responde solo con el texto en markdown (máximo 25
 líneas), empezando por '# Revisión de la semana'.
 Los scripts, siempre con su ruta literal y desde esta carpeta (p. ej. bash .claude/skills/organizar/scripts/plazos.sh 7),
@@ -1435,8 +1438,7 @@ Recordatorios de Apple, solo con recordatorios.js 7 (lo vencido y lo próximo)."
 ===
 ENCARGO="Automatic UrsaOS task: $NOMBRE is NOT here and nothing gets changed.
 Prepare the weekly review from the organize skill (§ 6, in .claude/skills/organize/6-weekly-review.md) in READ-ONLY MODE: what got done this
-week, what still needs a slot, what’s coming next week. If there are entries in
-${${DIARIO:-their diary}/#$HOME/~}/, add three lines: what went well, what keeps coming back and one suggestion.
+week, what still needs a slot, what’s coming next week. Don’t read their diary: it’s theirs.
 No lectures and no lists of what they didn’t do. Answer only with the text in markdown (25 lines
 at most), in English, starting with '# Weekly review'.
 The scripts, always with their literal path and from this folder (e.g. bash .claude/skills/organize/scripts/plazos.sh 7),

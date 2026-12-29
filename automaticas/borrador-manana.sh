@@ -26,10 +26,13 @@ if ! grep -qs "El borrador automático de las 22:30" "$CIERRE"; then
   aviso_del_cierre; exit 0
 fi
 
+# Del diario, solo si hoy hay fichero (se crea al apuntar algo): qué pone no se mira, y Claude no puede abrirlo (lib.sh)
+HUBO="hoy no hay nada en la bitácora"
+[ -f "$DIARIO/$(date -v-${TARDE}d '+%F').md" ] && HUBO="hoy sí hay cosas en la bitácora"
 ENCARGO="Tarea automática de UrsaOS: $NOMBRE NO está delante.
 Sigue ${CIERRE/#$HOME/~}, § «El borrador automático de las 22:30»:
 solo la parte de mañana de los pasos 1 y 4 (el plan, sin promesa), para el $MANANA. No preguntes nada, no
-toques el calendario${PRIVADO:+ y no leas ${PRIVADO/#$HOME/~}}. Responde SOLO con el JSON del formato del paso 5.1,
+toques el calendario${PRIVADO:+ y no leas ${PRIVADO/#$HOME/~}}.${DIARIO:+ Su diario tampoco se lee; con saber esto basta: $HUBO.} Responde SOLO con el JSON del formato del paso 5.1,
 pero sin las claves \"confirmado\" y \"levantarse\" (con \"frase\": la lee él esa mañana en el resumen, así
 que escríbela para hoy, «Hoy…», no «Mañana…»).
 Los scripts, siempre con su ruta literal y desde esta carpeta (p. ej. bash .claude/skills/organizar/scripts/plazos.sh 3),

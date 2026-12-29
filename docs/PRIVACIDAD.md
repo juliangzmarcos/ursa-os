@@ -21,8 +21,9 @@ Y ya. **No hay servidor de UrsaOS, ni cuentas, ni estadísticas de uso.** Quien 
 
 - **Normal**: se ve todo.
 - **Discreta** (salud, familia): se ve que existe y si hay alguien trabajando. Ni títulos ni contenido.
-- **Privada** (diario, cuentas): UrsaOS no abre esa carpeta. No sale en el buscador, ni en el chat, ni en Telegram. Una excepción, y solo si
-  tú quieres: en el cierre del día, la línea que escribas en «Algo bueno de hoy» se guarda en tu diario. Para eso mira el fichero de ese día.
+- **Privada** (diario, cuentas): UrsaOS no abre esa carpeta. No sale en el buscador, ni en el chat, ni en Telegram, y el Claude de las tareas automáticas
+  tiene prohibido leerla. Con tu diario hay dos excepciones. En el cierre del día, la línea que escribas en «Algo bueno de hoy» se guarda en él, y para eso
+  mira el fichero de ese día. Y para el plan y el resumen de la mañana se fija en si hay fichero de la víspera, sin abrirlo.
 
 En `delicado` puedes poner además palabras que no quieres ver nunca en Telegram, estén donde estén.
 

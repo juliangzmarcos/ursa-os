@@ -124,14 +124,10 @@ def mandado_hoy(hoy):
 
 def ayer_vacio(hoy):
     """True si ayer no hay rastro de nada: ni bitácora ni cierre en el diario, ni ✓ en el panel, ni sesiones
-    de Claude (las tareas automáticas no dejan sesión). Solo mira si hay algo; no lee qué."""
+    de Claude (las tareas automáticas no dejan sesión). Del diario solo mira si está el fichero de ayer, que se crea al apuntar algo: no lo abre."""
     ayer = (hoy - timedelta(days=1)).isoformat()
-    try:
-        with open(os.path.join(DIARIO, ayer + ".md"), encoding="utf-8") as f:
-            if any(l.lstrip().startswith("- ") for l in f):
-                return False
-    except OSError:
-        pass
+    if config.C["diario"] and os.path.exists(os.path.join(DIARIO, ayer + ".md")):
+        return False
     if ayer in json.dumps(leer_json(os.path.join(ESTADO, "hechos.json")) or []):
         return False
     desde = datetime.fromisoformat(ayer).timestamp()

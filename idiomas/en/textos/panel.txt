@@ -1639,12 +1639,6 @@ ya trasteado
 	already tinkered with
 idea nueva
 	new idea
-Bien|Ha ido bien
-	Good|It went well
-Cost[oó]|Me ha costado
-	Hard|It was hard
-Mejorar|A mejorar
-	Improve|To improve
 ^\s*a las (\d{1,2})[:.](\d{2}),?\s*
 	^\s*at (\d{1,2})[:.](\d{2}),?\s*
 --since=%s 00:00

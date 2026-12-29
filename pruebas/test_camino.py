@@ -157,6 +157,24 @@ class Oficina(unittest.TestCase):
             ("deporte", "Título 7", False), ("otro", "Título 5", True), ("salud", "Salud", True), ("universidad", "Título 1", True)])
         self.assertEqual((m["universidad"]["sala"], m["otros proyectos"]["sala"]), ("biblioteca", "taller"))
 
+    def test_trabaja_una_y_pregunta_otra(self):
+        """29 dic: en la misma habitación, la que trabajaba tapaba la pregunta de la otra (lo encontró una revisión de fuera)."""
+        t = datetime(2026, 12, 24, 12, 0)
+        ms = lambda m: int(datetime(2026, 12, 24, 11, m).timestamp() * 1000)
+        f = lambda n, cwd, **k: dict({"sessionId": "local_%08d-0000-0000-0000-000000000000" % n, "cwd": os.path.join(sesiones.DEV, cwd), "lastActivityAt": ms(n), "title": "Título %d" % n}, **k)
+        pide = lambda n, cwd, q: f(n, cwd, lastAssistantUuid="u", lastTurnEdgeAt=ms(n), postTurnSummary={"summarizes_uuid": "u", "needs_action": q})
+        lista = [f(9, "universidad", turnOpenAt=ms(9)), pide(1, "universidad", "¿Sigue en pie el examen?"), pide(2, "universidad", "¿Y el lunes?"), pide(3, "personal/salud", "Algo suyo"),
+                 pide(4, "personal/mente", "Algo privado")]
+        with mock.patch.object(sesiones, "fichas", lambda: lista):
+            m = {x["nombre"]: x for x in sesiones.oficina(t)["mesas"]}
+            self.assertEqual(len(sesiones.bandeja(t)["esperan"]), 3)
+        uni = m["universidad"]
+        self.assertEqual((uni["estado"], uni["trabajan"], uni["id"], uni["titulo"]), ("trabaja", 1, lista[0]["sessionId"], "Título 9"))
+        self.assertEqual([(q["id"], q["titulo"], q["pide"]) for q in uni["preguntas"]], [
+            (lista[2]["sessionId"], "Título 2", "¿Y el lunes?"), (lista[1]["sessionId"], "Título 1", "¿Sigue en pie el examen?")])
+        self.assertEqual([(q["titulo"], q["pide"]) for q in m["salud"]["preguntas"]], [("", "")])      # de lo discreto, que te espera y nada más
+        self.assertEqual((m["mente"]["estado"], m["mente"]["preguntas"], m["organizador"]["preguntas"]), ("privada", [], []))
+
     def test_la_habitacion_de_cada_carpeta(self):
         for nombre, palabras, sala in (("coche", "", "garaje"), ("escuela-de-música", "", "biblioteca"), ("mi-moto", "", "garaje"), ("cosas", "gimnasio|pesas", "gimnasio"), ("cosas", "", "oficina")):
             self.assertEqual(sesiones.sala_de(nombre, palabras), sala, nombre)

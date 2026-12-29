@@ -43,8 +43,8 @@ struct Instante {
                 : vida.sitio(x.id, plan.clave, plan.pasos, entra: puerta, t: t, prisa: plan.prisa) { torre.ruta(i, x.sala, de: $0, a: $1) }
             habitacion(c, i, x, s, t)
             let pies = torre.punto(i, s.p)
-            if s.gesto == .saluda, plan.clave == "espera" {
-                bocadillos.append { bocadillo($0, x.pide.isEmpty ? "¿Vienes un momento?" : x.pide, pies, h) }
+            if s.gesto == .saluda, plan.clave != "recibe", let p = x.preguntas.first {
+                bocadillos.append { bocadillo($0, p.pide.isEmpty ? "¿Vienes un momento?" : p.pide, pies, h) }
             }
             if s.gesto == .teclea { bocadillos.append { Self.puntos($0, CGPoint(x: pies.x + 21, y: pies.y - 47), t) } }
             if !quieto, let f = vida.fiesta(x.id, trabaja: x.estado == .trabaja, t: t) { bocadillos.append { Self.confeti($0, pies, f) } }

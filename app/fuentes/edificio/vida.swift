@@ -77,6 +77,14 @@ enum Quehacer {
             centro = CGPoint(x: w * 0.46, y: 12)
         if recibe && x.estado != .vacia { return ("recibe", [Paso(p: CGPoint(x: w * 0.5, y: 7), dura: 60, gesto: .saluda)], 2.2) }
         switch x.estado {
+        case .trabaja where x.pregunta:  // sigue con lo suyo, pero se levanta cada poco: hay otra conversación que te espera
+            return (
+                "trabaja-y-pregunta",
+                [
+                    Paso(p: CGPoint(x: w * 0.34, y: 7), dura: 12, gesto: .saluda),
+                    Paso(p: silla, dura: 16, gesto: s.conMesa ? .teclea : s.gesto),
+                ], 1.6
+            )
         case .trabaja:
             let teclea: Gesto = s.conMesa ? .teclea : s.gesto
             return (

@@ -138,7 +138,7 @@ It stops everything and the app goes to the Trash. To switch it off just for a w
 
 | | |
 |---|---|
-| 🏢 **The office** | A building cut in half, with a room for each folder. The bears type, take the lift, raise a paw if they’re waiting for you, or sleep. |
+| 🏢 **The office** | A building cut in half, with a room for each folder. The bears type, take the lift, raise a paw if they have something to ask you, even halfway through something else, or sleep. |
 | ☀️ **Today** | What’s on now, the day in order, the weather and what’s due. With widgets, and an alert before each thing. |
 | 💬 **Claude** | A single conversation with your organizer, in the app and on Telegram. By voice too. |
 | 🌙 **End of the day** | Two minutes at night: what you’ve done, and tomorrow already prepared. It uses nothing, and it doesn’t count what you didn’t do. |

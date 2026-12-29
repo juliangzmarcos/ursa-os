@@ -79,7 +79,7 @@ struct Edificio<F: View, N: View>: View {
                 case .vacia: .vacia
                 case .privada: .privada
                 }
-            return Cuarto(id: x.id, sala: x.sala, nombre: x.letrero, dice: x.como(ahora), luz: luz)
+            return Cuarto(id: x.id, sala: x.sala, nombre: x.letrero, dice: x.como(ahora), luz: luz, pregunta: x.pregunta ? x.faltan : "")
         }
             + (mesas.count..<max(mesas.count, t.habitaciones.count)).map {
                 Cuarto(
