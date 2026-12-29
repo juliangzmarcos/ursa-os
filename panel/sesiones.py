@@ -201,7 +201,8 @@ def terminado_hoy(todas, piden, ahora):
 
 def oficina(ahora=None):
     """Cada carpeta, una mesa (la app, 24 dic): qué hace ahora su Claude. estado: trabaja · espera (te pide algo) · libre · vacia (sin
-    sesión abierta) · privada (mente: ni se mira). Con `id`, la sesión que se abre al pulsarla."""
+    sesión abierta) · privada (mente: ni se mira). Con `id`, la sesión que se abre al pulsarla. En `preguntas`, todas las que esperan algo suyo,
+    aunque otra de la misma carpeta esté trabajando (29 dic: ese rato solo se veía la que trabajaba, y la pregunta no)."""
     ahora = ahora or datetime.now()
     todas, b = fichas(), bandeja(ahora)
     if todas is None:
@@ -218,7 +219,7 @@ def oficina(ahora=None):
     out, vestidas = [], set()
     palabras = {m[1]: m[4] for m in MESAS}
     for e, n, carpeta, para, l in mesas:
-        x = {"emoji": e, "nombre": n, "carpeta": carpeta, "para": para, "estado": "vacia", "id": "", "titulo": "", "pide": "", "cuando": "", "sesiones": len(l), "trabajan": 0, "palabras": palabras.get(n, ""),
+        x = {"emoji": e, "nombre": n, "carpeta": carpeta, "para": para, "estado": "vacia", "id": "", "titulo": "", "pide": "", "cuando": "", "sesiones": len(l), "trabajan": 0, "preguntas": [], "palabras": palabras.get(n, ""),
              "sala": sala_de(n, palabras.get(n, "")), "letrero": (suya.get(n) or {}).get("letrero", ""), "ejemplos": (suya.get(n) or {}).get("ejemplos", [])}
         # Cómo va vestido su oso: de lo de su sala, si es el primero de ella. Los demás, cada uno con su color
         x["disfraz"] = "" if x["sala"] in vestidas or n not in suya else x["sala"]
@@ -231,7 +232,9 @@ def oficina(ahora=None):
             esperan = [y for y in l if y[1]["sessionId"] in pide]
             cuando, d, discreta = (trabajan or esperan or l)[0]
             x.update(estado="trabaja" if trabajan else "espera" if esperan else "libre", id=d["sessionId"], cuando=cuando.strftime("%Y-%m-%d %H:%M"), trabajan=len(trabajan),
-                     titulo="" if discreta else str(d.get("title") or "")[:80], pide=pide.get(d["sessionId"], ""))
+                     titulo="" if discreta else str(d.get("title") or "")[:80], pide=pide.get(d["sessionId"], ""),
+                     preguntas=[{"id": q["sessionId"], "titulo": "" if tapada else str(q.get("title") or "")[:80], "pide": "" if tapada else pide[q["sessionId"]],
+                                 "cuando": c.strftime("%Y-%m-%d %H:%M")} for c, q, tapada in esperan])
         out.append(x)
     return {"mesas": out, "hoy": terminado_hoy(todas, pide, ahora)}
 

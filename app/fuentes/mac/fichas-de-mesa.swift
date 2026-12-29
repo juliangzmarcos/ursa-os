@@ -19,22 +19,17 @@
                         Text(Texto.mayuscula(mesa.para)).font(.callout).foregroundStyle(.secondary).fixedSize(
                             horizontal: false, vertical: true)
                     }
-                    if !mesa.pide.isEmpty {
-                        Text(con: "«\(mesa.pide)»").fixedSize(horizontal: false, vertical: true).frame(
-                            maxWidth: .infinity, alignment: .leading
-                        ).hueco(Tono.plazo)
-                    }
-                    if !mesa.sesion.isEmpty {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Button {
-                                cerrar(); m.hacer(Accion(icono: "", texto: "", nombre: "sesion", p: ["ruta": mesa.sesion]))
-                            } label: {
-                                Text(mesa.estado == .espera ? "Reply ›" : "Carry on where you left off ›")
-                            }.buttonStyle(BotonPanel(fuerte: true))
-                            if !mesa.titulo.isEmpty {
-                                Text("\(mesa.titulo) · \(cuando)").font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                            }
+                    ForEach(mesa.preguntas.prefix(4)) { p in
+                        if !p.pide.isEmpty {
+                            Text(con: "«\(p.pide)»").fixedSize(horizontal: false, vertical: true).frame(
+                                maxWidth: .infinity, alignment: .leading
+                            ).hueco(Tono.plazo)
                         }
+                        conversacion("Reply ›", p.id, p.titulo, Mesa.hace(p.cuando.map { max(0, Fechas.dias(de: $0, a: m.ahora)) } ?? 0), true)
+                    }
+                    // La que está en marcha, o la última si nadie te espera
+                    if !mesa.sesion.isEmpty, !mesa.preguntas.contains(where: { $0.id == mesa.sesion }) {
+                        conversacion("Carry on where you left off ›", mesa.sesion, mesa.titulo, cuando, !mesa.pregunta)
                     }
                     Button("Start something new") {
                         cerrar(); Claude.abrir(mesa.carpeta)
@@ -58,6 +53,19 @@
                 .padding(18)
             }
             .frame(width: 320, alignment: .leading)
+        }
+        /// El botón que abre una conversación y, debajo, cuál es.
+        private func conversacion(_ boton: String, _ sesion: String, _ titulo: String, _ cuando: String, _ fuerte: Bool) -> some View {
+            VStack(alignment: .leading, spacing: 5) {
+                Button {
+                    cerrar(); m.hacer(Accion(icono: "", texto: "", nombre: "sesion", p: ["ruta": sesion]))
+                } label: {
+                    Text(boton)
+                }.buttonStyle(BotonPanel(fuerte: fuerte)).disabled(sesion.isEmpty)
+                if !titulo.isEmpty {
+                    Text("\(titulo) · \(cuando)").font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                }
+            }
         }
     }
 
@@ -87,23 +95,28 @@
         @Environment(Modelo.self) var m
         @State private var todo = false
         private struct Nota: Identifiable {
-            let id: String, quien: String, titulo: String, pie: String, cuando: String, sesion: String, color: Color?, pide: Bool
+            let id: String, quien: String, titulo: String, pie: String, cuando: String, sesion: String, color: Color?
         }
         private var notas: [Nota] {
-            let deMesa = { (x: Mesa) in
+            let preguntan = m.mesas.flatMap { x in
+                x.preguntas.map { p in
+                    Nota(
+                        id: "pregunta-" + x.id + p.id, quien: x.disfraz, titulo: [p.pide, p.titulo, x.letrero].first { !$0.isEmpty } ?? "",
+                        pie: x.letrero, cuando: "Waiting for you", sesion: p.id, color: Tono.plazo)
+                }
+            }
+            let trabajan = m.mesas.filter { $0.estado == .trabaja }.map { x in
                 Nota(
-                    id: "mesa-" + x.id, quien: x.disfraz,
-                    titulo: x.estado == .espera && !x.pide.isEmpty ? x.pide : x.titulo.isEmpty ? x.letrero : x.titulo, pie: x.letrero,
-                    cuando: x.como(m.ahora), sesion: x.sesion, color: x.color,
-                    pide: x.estado == .espera)
+                    id: "mesa-" + x.id, quien: x.disfraz, titulo: x.titulo.isEmpty ? x.letrero : x.titulo, pie: x.letrero,
+                    cuando: x.trabajo, sesion: x.sesion, color: Tono.personal)
             }
             let hechas = m.hechoHoy.sorted { ($0.cuando ?? .distantPast) > ($1.cuando ?? .distantPast) }.map { h in
                 let x = m.mesas.first { $0.nombre == h.area }
                 return Nota(
                     id: h.id, quien: x?.disfraz ?? h.area, titulo: h.titulo, pie: x?.letrero ?? Texto.mayuscula(h.area),
-                    cuando: h.cuando.map(Fechas.hora) ?? "", sesion: h.sesion, color: nil, pide: false)
+                    cuando: h.cuando.map(Fechas.hora) ?? "", sesion: h.sesion, color: nil)
             }
-            return m.mesas.filter { $0.estado == .espera }.map(deMesa) + m.mesas.filter { $0.estado == .trabaja }.map(deMesa) + hechas
+            return preguntan + trabajan + hechas
         }
         var body: some View {
             let l = notas, n = todo ? 40 : 6

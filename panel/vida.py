@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-vida.py — lo de fuera de clase: tareas, captura rápida, ideas, diario, promesas y proyectos. Solo lee.
+vida.py — lo de fuera de clase: tareas, captura rápida, ideas, promesas y proyectos. Solo lee.
 
-🔒 De las promesas y del diario sale lo justo para la tarjeta de «Hoy»; lo demás de esas carpetas ni se abre.
+🔒 De las promesas sale lo justo para la tarjeta de «Hoy»; lo demás de esa carpeta ni se abre. El diario, nunca (29 dic 2026: hasta ese día se
+leía entero y lo último quedaba en cache/estado.json; lo encontró una revisión de fuera). Lo vigila pruebas/test_diario.py.
 """
 import glob
 import json
@@ -81,33 +82,6 @@ def ideas():
                           "fase": "new idea", "prioridad": es_prioridad(item)})
     lista.sort(key=lambda i: not i["prioridad"])
     return {"lista": lista}
-
-
-def campos_diario(texto):
-    campos = {}
-    for clave in ("bien", "costo", "mejorar"):
-        m = re.search(r"^\*\*(?:%s)[^*]*\*\*:?\s*(.+)$" % {"bien": "Good|It went well", "costo": "Hard|It was hard",
-                                                            "mejorar": "Improve|To improve"}[clave], texto, re.M | re.I)
-        campos[clave] = nucleo.sin_markdown(m.group(1))[:160] if m else ""
-    return campos
-
-
-def diario(hoy):
-    """Desde el 11 oct cada fichero del día tiene la bitácora (de cualquier sesión) y el Cierre del día: solo
-    cuentan como entrada del diario los que tienen el cierre (Bien, Costó o Mejorar)."""
-    carpeta = nucleo.RUTAS["diario"]
-    entradas = []
-    for f in sorted(glob.glob(os.path.join(carpeta, "????-??-??.md"))):
-        campos = campos_diario(nucleo.leer(f))
-        if any(campos.values()):
-            entradas.append((os.path.basename(f)[:10], campos))
-    if not entradas:
-        return {"ultima": None, "esta_semana": 0, "carpeta": os.path.relpath(carpeta, nucleo.DEV)}
-    lunes = hoy - timedelta(days=hoy.weekday())
-    fecha, campos = entradas[-1]
-    return {"ultima": {"fecha": fecha, **campos},
-            "esta_semana": sum(1 for e in entradas if e[0] >= lunes.isoformat()), "total": len(entradas),
-            "carpeta": os.path.relpath(carpeta, nucleo.DEV)}
 
 
 def promesas(hoy):

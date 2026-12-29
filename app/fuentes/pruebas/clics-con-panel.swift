@@ -60,7 +60,9 @@ extension Clics {
         _ = hasta(8) { botones(v).contains { $0.nombre.contains("Examen de ") } }
         if let d = botones(v).first(where: { $0.nombre.contains("Examen de ") }) {
             clic(v, d.sitio);
-            igual(hasta(6) { cosas(v.contentView!).contains { $0.nombre.hasPrefix("Semana del") } }, true, "pulsar un día abre su semana")
+            igual(
+                hasta(6) { cosas(v.contentView!).contains { $0.nombre.hasPrefix("Semana del") || $0.nombre == "La semana que viene" } },
+                true, "pulsar un día abre su semana")
         }
     }
     /// Lo que hay que saberse de un tema: leerlo, taparlo, decirlo y llevárselo a tarjetas.

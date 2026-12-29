@@ -6,12 +6,13 @@
         @Environment(Modelo.self) var m
         let mesas: [Mesa], toca: Mesa?
         @State private var abierta: String?
-        /// Primero quien te espera, luego quien trabaja.
+        /// Primero quien te pregunta algo, luego quien trabaja.
         private static let orden: [Mesa.Estado] = [.espera, .trabaja, .libre, .vacia, .privada]
+        private static func turno(_ x: Mesa) -> Int { x.pregunta ? 0 : orden.firstIndex(of: x.estado)! }
 
         var body: some View {
             let l = mesas.enumerated().sorted {
-                (Self.orden.firstIndex(of: $0.element.estado)!, $0.offset) < (Self.orden.firstIndex(of: $1.element.estado)!, $1.offset)
+                (Self.turno($0.element), $0.offset) < (Self.turno($1.element), $1.offset)
             }.map(\.element)
             Tarjeta(titulo: "The team") {
                 VStack(spacing: 0) {

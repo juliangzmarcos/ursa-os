@@ -11,7 +11,7 @@ struct VistaOficina: View {
     /// Para el GIF de la portada: se escribe solo, letra a letra, y se ve al organizador ir hasta quien toca.
     var guion = ""
     var body: some View {
-        let toca = texto.count < 3 ? nil : Mesa.para(texto, m.mesas), n = { (e: Mesa.Estado) in m.mesas.filter { $0.estado == e }.count }
+        let toca = texto.count < 3 ? nil : Mesa.para(texto, m.mesas)
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(alignment: .firstTextBaseline) {
@@ -19,7 +19,7 @@ struct VistaOficina: View {
                         "The office",
                         texto.count >= 3 && toca == nil
                             ? "I’m not sure whose this is: the organizer keeps it and passes it on."
-                            : m.mesas.isEmpty ? "" : Self.frase(n(.trabaja), n(.espera)));
+                            : m.mesas.isEmpty ? "" : Self.frase(m.mesas));
                     Spacer(minLength: 8)
                     PilaDeLaOficina()
                     UnaDeVarias("How it looks", [false, true], $enLista) { $0 ? "List" : "Building" }.fixedSize()
@@ -89,10 +89,12 @@ struct VistaOficina: View {
         let t = texto.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }
         Claude.abrir(toca?.carpeta ?? Persona.yo.organizador, t); texto = ""
     }
-    static func frase(_ trabajan: Int, _ esperan: Int) -> String {
+    /// Cuántos trabajan y cuántas preguntas hay: una habitación puede estar en las dos cuentas.
+    static func frase(_ mesas: [Mesa]) -> String {
+        let trabajan = mesas.filter { $0.estado == .trabaja }.count, esperan = mesas.reduce(0) { $0 + $1.preguntas.count }
         let n = { (x: Int) in x < 6 ? ["", "one", "two", "three", "four", "five"][x] : "\(x)" }
         let a = trabajan == 0 ? "" : n(trabajan) + (trabajan == 1 ? " is working" : " are working"),
-            b = esperan == 0 ? "" : n(esperan) + (esperan == 1 ? " is waiting for you" : " are waiting for you")
+            b = esperan == 0 ? "" : esperan == 1 ? "you have one question to answer" : "you have \(n(esperan)) questions to answer"
         return a.isEmpty && b.isEmpty
             ? "All quiet. Press a room to talk to its Claude."
             : Texto.mayuscula([a, b].filter { !$0.isEmpty }.joined(separator: " and ")) + "."

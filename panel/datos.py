@@ -155,7 +155,6 @@ def todo(lunes=None, reusar=None):
         "tareas": _seguro("tareas", vida.tareas, hoy),
         "captura": _seguro("captura", vida.captura),
         "ideas": _seguro("ideas", vida.ideas),
-        "diario": _seguro("diario", vida.diario, hoy),
         "proyectos": _seguro("proyectos", vida.proyectos),
         "hecho_semana": _seguro("hecho_semana", vida.hecho_semana, hoy),
         "repaso": _seguro("repaso", estudios.repaso, hoy, 6, ex),

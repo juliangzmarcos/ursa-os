@@ -223,6 +223,7 @@ def para_tareas():
     co = {k: v for k, v in C["correo"].items() if isinstance(v, str)}
     si = lambda que: en(que) if C[que] else ""      # noqa: E731
     return {"NOMBRE": quien("the person who uses this Mac"), "RAIZ": RAIZ, "ORGANIZADOR": en("organizador"), "ESTUDIOS": si("estudios"), "DIARIO": si("diario"), "CLAUDE": claude(),
+            "VEDADO": "\n".join(os.path.join(RAIZ, c) for c in dict.fromkeys(privadas() + ((C["diario"],) if C["diario"] else ()))),      # una por línea: lib.sh se lo prohíbe a Claude
             "PRIVADO": os.path.join(RAIZ, os.path.dirname(C["promesas"])) if C["promesas"] else "", "ZONA": str(C["tiempo"].get("zona") or "").split("/")[-1].replace("_", " "),
             "CORREO": co.get("cual", ""), "CORREO_BUSCA": co.get("busca") or "a date that moves, an appointment, a deadline, or someone asking you for something that can’t wait",
             "CORREO_URGENTE": co.get("urgente_de", ""), "CORREO_OTRO": co.get("conector", "")}

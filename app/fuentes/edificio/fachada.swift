@@ -6,6 +6,8 @@ import SwiftUI
 struct Cuarto: Identifiable, Equatable {
     enum Luz { case trabaja, espera, libre, duerme, vacia, privada }
     let id: String, sala: Sala, nombre: String, dice: String, luz: Luz
+    /// Lo que te pregunta, en corto, para cuando el letrero no da para más. Vacío si no pregunta nada.
+    var pregunta = ""
 }
 
 /// Los colores de fuera, de día y de noche.
@@ -117,28 +119,32 @@ struct Fachada: View, Equatable {
         d.stroke(Path { $0.addLines([q[3], q[2], q[1]]) }, with: .color(.white.opacity(noche ? 0.4 : 0.8)), lineWidth: 16)
     }
 
-    /// El nombre y, a la derecha, cómo está. A quien te espera se le enciende el letrero.
+    /// El nombre y, a la derecha, cómo está. A quien te pregunta algo se le enciende el letrero, aunque también esté trabajando.
     private func letrero(_ a: Alzado, _ n: Int, _ h: Torre.Habitacion) {
         let q = cuartos[n], izq = h.lado == .derecha ? h.desde : h.desde + h.ancho, d = a.plano(h.lado, izq, a.p.alto + torre.losa)
-        let espera = q.luz == .espera, caja = CGRect(x: 0, y: 2.4, width: h.ancho, height: torre.losa - 4.8), t = torre.losa * 0.66
+        let espera = !q.pregunta.isEmpty, caja = CGRect(x: 0, y: 2.4, width: h.ancho, height: torre.losa - 4.8), t = torre.losa * 0.66
         if espera { d.fill(Path(roundedRect: caja, cornerRadius: 2), with: .color(Materiales.c(0xffc53d))) }
         let k = espera ? Materiales.c(0x2a1c00) : noche ? Materiales.c(0xf6ecd2) : Materiales.c(0x1d2540)
-        let como = d.resolve(
-            Text(q.dice).font(.system(size: t * 0.88, weight: .semibold).width(.condensed)).foregroundStyle(k.opacity(espera ? 1 : 0.8)))
-        let l = como.measure(in: CGSize(width: h.ancho, height: 40)), y = torre.losa / 2, hay = h.ancho - l.width - 26
+        let cartel = { (s: String) in
+            d.resolve(Text(s).font(.system(size: t * 0.88, weight: .semibold).width(.condensed)).foregroundStyle(k.opacity(espera ? 1 : 0.8)))
+        }
+        let nombre = { (ancho: Font.Width) in
+            d.resolve(Text(q.nombre.uppercased()).font(.system(size: t, weight: .heavy).width(ancho)).kerning(0.5).foregroundStyle(k))
+        }
+        let todo = CGSize(width: 900, height: 40), sitio = { (x: GraphicsContext.ResolvedText) in h.ancho - x.measure(in: todo).width - 26 }
+        // Si con las dos cosas no cabe el nombre, manda la pregunta: que trabaja ya lo dice el punto verde
+        let entero = cartel(q.dice), corto = espera && nombre(.compressed).measure(in: todo).width > sitio(entero)
+        let como = corto ? cartel(q.pregunta) : entero, l = como.measure(in: todo), y = torre.losa / 2, hay = sitio(como)
         d.draw(como, at: CGPoint(x: h.ancho - 6, y: y), anchor: .trailing)
         if q.luz == .trabaja {
             d.fill(
                 Path(ellipseIn: CGRect(x: h.ancho - 14 - l.width, y: y - 2.4, width: 4.8, height: 4.8)),
-                with: .color(Materiales.c(noche ? 0x8dfa8a : 0x2f8f3f)))
+                with: .color(Materiales.c(espera ? 0x1f7a30 : noche ? 0x8dfa8a : 0x2f8f3f)))
         }
         // El nombre se aprieta antes que cortarse
         for ancho in [Font.Width.standard, .condensed, .compressed] {
-            let
-                x = d.resolve(
-                    Text(q.nombre.uppercased()).font(.system(size: t, weight: .heavy).width(ancho)).kerning(0.5).foregroundStyle(k)),
-                m = x.measure(in: CGSize(width: 900, height: 40))
-            if m.width <= hay || ancho == .compressed {
+            let x = nombre(ancho)
+            if x.measure(in: todo).width <= hay || ancho == .compressed {
                 var e = d; e.clip(to: Path(CGRect(x: 0, y: 0, width: hay + 8, height: torre.losa)));
                 e.draw(x, at: CGPoint(x: 7, y: y), anchor: .leading); return
             }

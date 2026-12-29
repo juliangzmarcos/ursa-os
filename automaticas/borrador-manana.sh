@@ -26,10 +26,13 @@ if ! grep -qs "The automatic 22:30 draft" "$CIERRE"; then
   aviso_del_cierre; exit 0
 fi
 
+# Del diario, solo si hoy hay fichero (se crea al apuntar algo): qué pone no se mira, y Claude no puede abrirlo (lib.sh)
+HUBO="there’s nothing in today’s log"
+[ -f "$DIARIO/$(date -v-${TARDE}d '+%F').md" ] && HUBO="there are things in today’s log"
 ENCARGO="Automatic UrsaOS task: $NOMBRE is NOT here.
 Follow ${CIERRE/#$HOME/~}, § “The automatic 22:30 draft”:
 only tomorrow’s part of steps 1 and 4 (the plan, without a promise), for $MANANA. Don’t ask anything, don’t
-touch the calendar${PRIVADO:+ and don’t read ${PRIVADO/#$HOME/~}}. Answer ONLY with the JSON in the format of step 5.1,
+touch the calendar${PRIVADO:+ and don’t read ${PRIVADO/#$HOME/~}}.${DIARIO:+ Don’t read their diary either; knowing this is enough: $HUBO.} Answer ONLY with the JSON in the format of step 5.1,
 but without the keys \"confirmado\" and \"levantarse\" (with \"frase\": they read it that morning in the summary, so
 write it for today, “Today…”, not “Tomorrow…”). The keys stay in Spanish; the texts, in English.
 The scripts, always with their literal path and from this folder (e.g. bash .claude/skills/organize/scripts/plazos.sh 3),

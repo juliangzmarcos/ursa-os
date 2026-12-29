@@ -6,7 +6,12 @@ struct Mesa: Identifiable, Equatable {
     enum Estado: String { case trabaja, espera, libre, vacia, privada }
     let nombre: String, emoji: String, carpeta: String, para: String, estado: Estado, sesion: String, titulo: String, pide: String,
         cuando: Date?, sesiones: Int, trabajan: Int, palabras: String, sala: Sala, letrero: String, ejemplos: [String], disfraz: String
+    /// Las conversaciones que esperan algo suyo. Puede haberlas aunque otra de la misma habitación esté trabajando.
+    let preguntas: [Pregunta]
     var id: String { nombre }
+    struct Pregunta: Identifiable, Equatable {
+        let id: String, titulo: String, pide: String, cuando: Date?
+    }
     init(_ j: J) {
         nombre = j["nombre"].s; emoji = j["emoji"].s; carpeta = j["carpeta"].s; para = j["para"].s;
         estado = Estado(rawValue: j["estado"].s) ?? .vacia
@@ -15,6 +20,8 @@ struct Mesa: Identifiable, Equatable {
         // El letrero y lo que se le puede pedir, con sus palabras, salen de ursaos.json
         letrero = j["letrero"].s.isEmpty ? Texto.mayuscula(nombre) : j["letrero"].s; ejemplos = j["ejemplos"].l.map(\.s);
         disfraz = j["disfraz"].s.isEmpty ? nombre : j["disfraz"].s
+        let l = j["preguntas"].l.map { Pregunta(id: $0["id"].s, titulo: $0["titulo"].s, pide: $0["pide"].s, cuando: Fechas.lee($0["cuando"].s)) }
+        preguntas = l.isEmpty && estado == .espera ? [Pregunta(id: sesion, titulo: titulo, pide: pide, cuando: cuando)] : l
     }
     /// Cuánto pega lo que ha escrito con esta mesa: cuántas de sus palabras salen.
     func pega(_ texto: String) -> Int {
@@ -33,22 +40,29 @@ struct Mesa: Identifiable, Equatable {
 
 extension Mesa {
     func dias(_ ahora: Date) -> Int { cuando.map { max(0, Fechas.dias(de: $0, a: ahora)) } ?? 99 }
-    func hace(_ ahora: Date) -> String { let d = dias(ahora); return d == 0 ? "today" : d == 1 ? "yesterday" : "\(d) days ago" }
-    var color: Color { estado == .espera ? Tono.plazo : estado == .trabaja ? Tono.personal : .primary }
-    /// En su cartel, en una palabra.
+    func hace(_ ahora: Date) -> String { Self.hace(dias(ahora)) }
+    static func hace(_ d: Int) -> String { d == 0 ? "today" : d == 1 ? "yesterday" : "\(d) days ago" }
+    var pregunta: Bool { !preguntas.isEmpty }
+    var color: Color { pregunta ? Tono.plazo : estado == .trabaja ? Tono.personal : .primary }
+    var faltan: String { preguntas.count == 1 ? "1 question" : "\(preguntas.count) questions" }
+    /// Lo que tiene entre manos, sin contar lo que pregunta.
+    var trabajo: String { trabajan > 1 ? "On \(trabajan) things" : "Working" }
+    /// En su cartel, en una palabra. Si trabaja y además pregunta, las dos cosas.
     func como(_ ahora: Date) -> String {
         switch estado {
-        case .trabaja: trabajan > 1 ? "On \(trabajan) things" : "Working"
-        case .espera: "Waiting for you"
+        case .trabaja: pregunta ? "Working · \(faltan)" : trabajo
+        case .espera: preguntas.count > 1 ? faltan : "Waiting for you"
         case .libre: Texto.mayuscula(hace(ahora))
         case .vacia: "Empty"
         case .privada: "Private"
         }
     }
     func dice(_ ahora: Date) -> String {
-        switch estado {
+        // La pregunta va delante: es lo único que no sigue sin él
+        if let p = preguntas.first { return p.pide.isEmpty ? "Waiting for you" : p.pide }
+        return switch estado {
         case .trabaja: trabajan > 1 ? "On \(trabajan) things at once" : titulo.isEmpty ? "Working" : titulo
-        case .espera: pide.isEmpty ? "Waiting for you" : pide
+        case .espera: "Waiting for you"
         case .libre: "Free · \(hace(ahora))"
         case .vacia: "Nobody yet"
         case .privada: "Just between you two"
@@ -69,7 +83,13 @@ extension Panel {
     static func oficina() async throws -> [Mesa] { try await laOficina().mesas }
     static func laOficina() async throws -> (mesas: [Mesa], hoy: [Hecho]) {
         let j = try await oficinaJ(), tapa = Discreto.si  // en modo discreto se ve quién trabaja, no en qué
-        let sin = { (x: J) in J(v: (x.v as? [String: Any] ?? [:]).merging(["titulo": "", "pide": ""]) { a, b in tapa ? b : a }) }
-        return (j["mesas"].l.map { Mesa(sin($0)) }, tapa ? [] : j["today"].l.map(Hecho.init))
+        return (j["mesas"].l.map { Mesa(tapa ? sinDetalle($0) : $0) }, tapa ? [] : j["today"].l.map(Hecho.init))
+    }
+    /// La mesa, sin de qué va nada: ni lo que hace ni lo que pregunta.
+    static func sinDetalle(_ x: J) -> J {
+        guard var d = x.v as? [String: Any] else { return x }
+        d["titulo"] = ""; d["pide"] = ""
+        d["preguntas"] = x["preguntas"].l.map { ["id": $0["id"].s, "cuando": $0["cuando"].s] }
+        return J(v: d)
     }
 }

@@ -127,7 +127,9 @@ extension Clics {
             Mesa(
                 J(v: [
                     "nombre": $0.0, "carpeta": $0.0, "estado": $0.1, "sala": $0.2, "pide": $0.1 == "espera" ? "Los milímetros" : "",
-                    "para": "lo suyo", "cuando": "2026-12-24 09:00",
+                    "para": "lo suyo", "cuando": "2026-12-24 09:00", "id": $0.1 == "trabaja" ? "local_6" : "",
+                    "titulo": $0.1 == "trabaja" ? "Los ejercicios de hoy" : "",
+                    "preguntas": $0.1 == "trabaja" ? [["id": "local_7", "pide": "¿Sigue en pie el examen?", "titulo": "El calendario"]] : [],
                 ]))
         }
         m.hechoHoy = [
@@ -142,6 +144,29 @@ extension Clics {
         igual(
             [botones(v).first { $0.nombre.contains("Archivada") }?.vale, botones(v).first { $0.nombre.contains("Se puede abrir") }?.vale],
             [false, true], "el tablón: lo archivado no se abre")
+        igual(
+            ["¿Sigue en pie el examen?", "Los ejercicios de hoy", "Los milímetros"].map { q in botones(v).contains { $0.nombre.contains(q) } },
+            [true, true, true], "el tablón: la pregunta sale aunque en esa habitación se esté trabajando")
+        foto(v, "oficina-pregunta")
+        pulsa(v, "Universidad:"); espera(0.5)
+        let ficha = NSApp.windows.filter { $0 !== v && $0.isVisible }.flatMap { cosas($0.contentView!) }.map(\.nombre)
+        igual(
+            ["Contestarle ›", "Seguir donde lo dejasteis ›"].map { q in ficha.contains { $0.hasPrefix(q) } }, [true, true],
+            "su ficha: contestar a una y seguir con la otra")
+        // Con muchas habitaciones y la ventana estrecha, el letrero se queda con la pregunta y deja sitio al nombre
+        if ProcessInfo.processInfo.environment["URSA_CLICS_FOTOS"] != nil {
+            let antes = v.frame.size, suyas = m.mesas
+            m.mesas = (0..<9).map { i in
+                Mesa(
+                    J(v: [
+                        "nombre": "sala \(i)", "letrero": i == 1 ? "Ordenadores antiguos" : "Sala \(i)", "estado": i % 3 == 1 ? "trabaja" : "libre",
+                        "sala": Sala.allCases[i].rawValue, "cuando": "2026-12-24 09:00",
+                        "preguntas": i % 3 == 1 ? (0...(i % 2)).map { ["id": "local_\($0)", "pide": "¿Sigue en pie el examen?"] } : [],
+                    ]))
+            }
+            for ancho in [640.0, 900] { v.setContentSize(CGSize(width: ancho, height: 1300)); espera(0.6); foto(v, "oficina-\(Int(ancho))") }
+            m.mesas = suyas; v.setContentSize(antes); espera(0.4)
+        }
         m.mesas = []; m.hechoHoy = []; m.leer()
         ve(.proyectos); if hay("Ver las") { pulsa(v, "Ver las"); igual(hay("Ver menos"), true, "Proyectos: todas las ideas") }
         ve(.avisos)
